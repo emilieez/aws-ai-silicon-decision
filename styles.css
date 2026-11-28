@@ -191,3 +191,31 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .verdict p{margin:12px 0 0;font-size:13px;line-height:1.6;color:#d5dceb}
 .verdict.good{border-color:#2f7a5a}.verdict.bad{border-color:#7a3a26}.verdict.mixed{border-color:#7a6326}
 @media(max-width:900px){.your-call{grid-template-columns:1fr}.frame-grid,.value-chain,.compare-row,.verdict-grid,.pr-values{grid-template-columns:1fr}.value-chain li:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:none}.map-wrap,.signal-lab,.dq-wrap,.dq-chart,.priority-result{grid-template-columns:1fr}.signal-controls,.dq-controls{border-right:0;border-bottom:1px solid var(--line)}.map-grid .cell{height:18px;font-size:8px}.map-grid{font-size:8px}.strategy-detail{grid-template-columns:1fr}}
+
+/* Pick feedback */
+.your-call{transition:border-color .25s,background .25s,box-shadow .25s}
+.your-call.picked{border-style:solid;border-color:#2474ff;background:#f1f6ff;box-shadow:0 10px 30px rgba(36,116,255,.10)}
+.your-call.picked .kicker{color:#08784a}
+.pick-row button{display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s,transform .15s}
+.pick-row button:hover{border-color:#9cb8ea;transform:translateY(-1px)}
+.pick-row .tick{display:none;width:14px;height:14px;border-radius:50%;background:white;position:relative}
+.pick-row .tick:after{content:"";position:absolute;left:4px;top:2px;width:4px;height:7px;border:solid #2474ff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick-row button.active .tick{display:inline-block}
+.your-call.picked .pick-row button:not(.active){opacity:.7}
+.call-feedback{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;border-top:1px solid #d6e3fb}
+.call-feedback p{margin:0;font-size:13px;line-height:1.6;color:#3d4757}.call-feedback b{color:var(--ink)}
+.call-links{display:flex;gap:14px;flex:none}.call-links a{font-size:12px;font-weight:700;text-decoration:none}
+.your-call.pulse{animation:pickpulse .6s ease}
+@keyframes pickpulse{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
+.pick-chip{display:flex;flex-direction:column;align-items:flex-start;margin-left:18px;padding:5px 12px;border-radius:16px;background:#2474ff;color:white;text-decoration:none;line-height:1.15}
+.pick-chip small{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em;opacity:.85}.pick-chip b{font-size:12px}
+.pick-chip.pulse{animation:pickpulse .6s ease}
+.pick-chip[hidden],.call-feedback[hidden]{display:none}
+.your-badge{display:none;position:absolute;left:24px;top:22px;padding:3px 8px;border-radius:10px;background:#2474ff;color:white;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em}
+.strategy-card.mine .your-badge{display:block}
+.ev-row.mine>span:after{content:" · you";color:var(--blue);font-weight:800}
+#matrix tr.mine th:after{content:" · you";color:var(--blue);font-weight:800}
+@media(max-width:900px){.call-feedback{flex-direction:column;align-items:flex-start}.pick-chip{margin-left:auto}}
+.ev-row{grid-template-columns:160px 1fr 70px}
+@media(max-width:900px){.ev-row{grid-template-columns:118px 1fr 62px}.ev-row.mine>span:after{content:" · you";display:block}}
+@media(max-width:900px){.call-links{flex-direction:column;gap:6px}}

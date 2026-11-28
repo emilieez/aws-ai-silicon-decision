@@ -26,7 +26,7 @@ A simulated AWS investment committee decides how to split new AI-chip capital fo
 
 **Recommendation:** approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.
 
-**Your pick.** Visitors choose A, B or C before reading. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
+**Your pick.** Visitors choose A, B or C before reading. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the Lab 1 and Lab 2 charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
 
 ## 01. How we got here (history timeline)
 

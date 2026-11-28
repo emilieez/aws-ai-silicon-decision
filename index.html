@@ -27,6 +27,7 @@
       <a href="#questions" class="nav-link">Questions</a>
       <a href="#plan" class="nav-link">90 days</a>
     </nav>
+    <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>YOUR PICK</small><b id="pickChipName">—</b></a>
   </header>
 
   <main>
@@ -43,11 +44,15 @@
         <article><span>03</span><div><small>CHOICE</small><strong>Both paths already exist</strong><p>AWS sells <a href="https://aws.amazon.com/nvidia/">Nvidia instances</a> and Trainium. This decision sets the mix.</p></div></article>
       </div>
       <div class="your-call" id="yourCall">
-        <div><span class="kicker">BEFORE YOU SCROLL</span><strong>Which policy would you fund?</strong><small>Pick one. At the end we compare your call with the analysis.</small></div>
-        <div class="pick-row" role="group" aria-label="Your pick">
-          <button data-pick="A">A · GPU-led</button>
-          <button data-pick="B">B · Custom-first</button>
-          <button data-pick="C">C · Adaptive</button>
+        <div><span class="kicker" id="callKicker">BEFORE YOU SCROLL</span><strong id="callTitle">Which policy would you fund?</strong><small id="callSub">Pick one. At the end we compare your call with the analysis.</small></div>
+        <div class="pick-row" role="radiogroup" aria-label="Your pick">
+          <button data-pick="A" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>A · GPU-led</button>
+          <button data-pick="B" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>B · Custom-first</button>
+          <button data-pick="C" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>C · Adaptive</button>
+        </div>
+        <div class="call-feedback" id="callFeedback" aria-live="polite" hidden>
+          <p id="callMsg"></p>
+          <div class="call-links"><a href="#choice">See your policy's numbers ↓</a><a href="#verdict">Jump to the verdict ↓</a></div>
         </div>
       </div>
       <div class="recommendation"><span>OUR RECOMMENDATION</span><strong>Approve Policy C as direction + 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
@@ -111,6 +116,7 @@
       <div class="strategy-grid">
         <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
+          <span class="your-badge">YOUR PICK</span>
           <h3>GPU-led</h3>
           <p class="card-tag">Prioritize commercial accelerators</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:20%"></i></div><b>20% throughout</b></div>
@@ -118,6 +124,7 @@
         </button>
         <button class="strategy-card" data-strategy="B">
           <div class="card-num">B</div>
+          <span class="your-badge">YOUR PICK</span>
           <h3>Custom-first</h3>
           <p class="card-tag">Accelerate Amazon silicon</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:70%"></i></div><b>70% throughout</b></div>
@@ -125,6 +132,7 @@
         </button>
         <button class="strategy-card selected" data-strategy="C">
           <div class="card-num">C</div>
+          <span class="your-badge">YOUR PICK</span>
           <h3>Adaptive dual-track</h3>
           <p class="card-tag">Rebalance after a pilot signal</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:35%"></i></div><b>35% in 2027 → 70% or 10%</b></div>

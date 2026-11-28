@@ -24,9 +24,28 @@ function placeTicks(id,input,marks){
 
 // ---------- Your call (hero) ----------
 const pickButtons=[...document.querySelectorAll('[data-pick]')];
-function renderPick(){pickButtons.forEach(b=>b.classList.toggle('active',b.dataset.pick===state.pick));}
-pickButtons.forEach(b=>b.addEventListener('click',()=>{state.pick=b.dataset.pick;store.set('silicon-pick',state.pick);renderPick();renderVerdict();}));
-renderPick();
+const PICK_MSG={
+  A:'<b>The safest bet in a downturn.</b> At base-case assumptions our analysis prefers C, but A wins for a cautious committee. Lab 1 in the Risk section shows exactly where.',
+  B:'<b>The biggest upside.</b> B wins only if a Shock is unlikely (below about 10%). Lab 2 in the Risk section shows the threshold.',
+  C:'<b>Same as our recommendation.</b> Keep scrolling to see what could change it: a cautious committee favors A, and a low chance of Shock favors B.'
+};
+function renderPick(animate){
+  const k=state.pick;
+  pickButtons.forEach(b=>{const on=b.dataset.pick===k;b.classList.toggle('active',on);b.setAttribute('aria-checked',on);});
+  document.querySelectorAll('.strategy-card').forEach(c=>c.classList.toggle('mine',c.dataset.strategy===k));
+  document.querySelectorAll('.ev-row[data-policy], #matrix tbody tr').forEach(r=>r.classList.toggle('mine',r.dataset.policy===k));
+  const box=$('yourCall'), chip=$('pickChip');
+  if(!k){box.classList.remove('picked');$('callFeedback').hidden=true;chip.hidden=true;return;}
+  box.classList.add('picked');
+  $('callKicker').textContent='LOCKED IN · PICK ANOTHER TO CHANGE';
+  $('callTitle').textContent=`You'd fund ${NAMES[k]}`;
+  $('callSub').textContent='We mark it as "you" in every chart below and test it at the end.';
+  $('callMsg').innerHTML=PICK_MSG[k];
+  $('callFeedback').hidden=false;
+  chip.hidden=false; $('pickChipName').textContent=NAMES[k];
+  if(animate){box.classList.remove('pulse');void box.offsetWidth;box.classList.add('pulse');chip.classList.remove('pulse');void chip.offsetWidth;chip.classList.add('pulse');}
+}
+pickButtons.forEach(b=>b.addEventListener('click',()=>{state.pick=b.dataset.pick;store.set('silicon-pick',state.pick);renderPick(true);renderVerdict();}));
 
 // ---------- Frame sorter ----------
 const chips=[...document.querySelectorAll('#frameChips button')];
@@ -294,7 +313,7 @@ function renderVerdict(){
 }
 
 // ---------- Initial render ----------
-updateSensitivity();updateRisk();renderPriority();renderRule();renderVerdict();
+updateSensitivity();updateRisk();renderPriority();renderRule();renderPick(false);renderVerdict();
 
 // ---------- Active nav link ----------
 const sections=[...document.querySelectorAll('main section')];
