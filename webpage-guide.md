@@ -1,18 +1,34 @@
 # AWS AI Silicon Decision: Webpage Guide
 
-This guide explains the exhibit section by section: what each interaction means and how every displayed number is derived. The page follows the team briefing deck, *Amazon Custom Silicon: a C-suite capital allocation decision under uncertainty*.
+This guide explains the exhibit section by section: what each interaction does and how every displayed number is derived. The page follows the team deck *Amazon_Custom_Silicon_CSuite_Briefing_v2.pptx*, and each section carries a slide tag (for example "SLIDES 11–13") so presenters and the audience can follow along.
 
-**Data disclaimer.** All model figures (policy cash flows, scenario probabilities, NPVs, Monte Carlo results, risk tolerances) are synthetic teaching values from the team workbook. They are not Amazon forecasts or Amazon internal data. Facts in the opening section and the history timeline are public and linked on the page.
+**Data disclaimer.** All model figures (policy cash flows, scenario probabilities, NPVs, Monte Carlo results, risk tolerances, decision-quality scores) are synthetic teaching values from the team workbook. They are not Amazon forecasts or Amazon internal data. Facts in the opening section and the history timeline are public and linked on the page.
 
-## Context: the decision in November 2026
+## Slide map
 
-The page is framed as a simulated AWS investment committee in November 2026. AWS already sells Nvidia GPU instances and builds its own Trainium chips, so the question is not whether to make custom silicon. It is how to split new AI-accelerator capital for 2027–2031.
+| Page section | Slides | Interaction |
+|---|---|---|
+| Opening | 1–3 | "Which policy would you fund?" pick (saved in your browser) |
+| 01 How we got here | 4 | — |
+| 02 Decision frame | 5 | Decision-or-uncertainty chips |
+| 03 The choice | 6–7 | Policy cards with NPV-by-future bars; highlights the matrix row |
+| 04 Engineering economics | 8–10 | — (value chain, payoff matrix, scorecard) |
+| 05 Risk | 11–13 | Lab 1 risk tolerance · Lab 2 P(Shock) · Lab 3 winner map |
+| 06 Real options & information | 14–15 | Pilot-signal explorer (Bayes) |
+| 07 Decision quality | 16–17 | Five-rules stepper · decision-quality spider |
+| 08 Trade-off synthesis | 18 | Priority picker |
+| 09 Case questions | 19 | — |
+| 10 Decision request | 20 | Sequential gates · "Your call vs the analysis" |
 
-Three public facts set the stakes (from the Amazon Q3 2026 earnings release): AWS Q3 2026 sales of $45.98B (+39% year over year), AWS operating income of $17.77B, and Amazon consolidated trailing free cash flow of −$42.4B. The free-cash-flow figure is company-wide, not AWS-only.
+## Opening: the decision in November 2026
 
-**Recommendation:** approve Policy C (adaptive dual-track) as the direction and authorize a 90-day validation. Do not release the full $3.48B initial capital now.
+A simulated AWS investment committee decides how to split new AI-chip capital for 2027–2031 between Nvidia GPUs and Amazon's own chips. Public stakes: AWS Q3 2026 sales $45.98B (+39%), AWS operating income $17.77B, Amazon consolidated trailing free cash flow −$42.4B.
 
-## 1. How we got here (history timeline)
+**Recommendation:** approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.
+
+**Your pick.** Visitors choose A, B or C before reading. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
+
+## 01. How we got here (history timeline)
 
 Public, cited events:
 
@@ -30,23 +46,21 @@ Public, cited events:
 
 The callout explains why the captive customer mattered: each chip generation has a large fixed design and software cost, so deployed volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. The same dependence is now a risk, which is why losing an anchor customer is part of the Shock future.
 
-## 2. The choice: three policies, three futures
 
-**Policies** (what AWS controls), defined by custom-chip share of new capacity:
+## 02. Decision frame
 
-- **A, GPU-led:** 20% custom throughout.
-- **B, Custom-first:** 70% custom throughout.
-- **C, Adaptive dual-track:** 35% custom in 2027 with a pilot, then 70% after a positive pilot signal or 10% after a negative one.
+Four boxes mirror slide 5: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.
 
-**Futures** (what AWS does not control), with synthetic probabilities:
+## 03. The choice: three policies, three futures
 
-- **Scale (32%):** high demand, high utilization, favorable custom adoption.
-- **Mixed (38%):** moderate growth, uneven adoption, margin pressure.
-- **Shock (30%):** weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.
+- **A, GPU-led:** 20% custom throughout. **B, Custom-first:** 70% throughout. **C, Adaptive:** 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.
+- **Futures:** Scale 32%, Mixed 38%, Shock 30% (Shock includes loss of an anchor customer, CUDA lock-in and TSMC disruption).
 
-Clicking a policy card updates the detail panel with where it wins, its worst-future NPV, and its decision rule. The cards are presentation aids; they do not change any calculation.
+Clicking a card shows that policy's NPV in each future as bars (★ marks the futures it wins; negative values are orange), its strengths and its decision rule, and outlines its row in the payoff matrix. Cards don't change any calculation.
 
-## 3. Engineering economics: payoff matrix, scorecard and sensitivity
+## 04. Engineering economics
+
+The value chain mirrors slide 8: revenue → EBITDA → free cash flow → NPV at 10%. A note explains why custom chips need volume (fixed design cost per generation; Rainier ≈ 500,000 chips).
 
 ### Payoff matrix (NPV by future, $B, 10% discount rate)
 
@@ -84,15 +98,50 @@ B wins in Scale; A wins in Mixed and Shock; C wins on expected NPV. C leads A by
 
 Cash ROI is undiscounted five-year net cash profit divided by total five-year capex. IRR is computed on the probability-weighted cash-flow stream. A high IRR can sit beside a lower NPV because investment size and timing differ. EBITDA is not cash flow.
 
-### Sensitivity lab: P(Shock)
 
-The slider sets s = P(Shock) from 0% to 68%. P(Scale) stays at 32% and P(Mixed) = 0.68 − s. For each policy:
+## 05. Risk, risk attitude and sensitivity
+
+### Monte Carlo (12,000 paired synthetic trials)
+
+| Measure | A | B | C |
+|---|---|---|---|
+| P(NPV < 0) | 19.4% | 29.5% | 25.2% |
+| 10th percentile NPV | −$1.58B | −$4.91B | −$2.78B |
+| Average of the worst 10% | −$3.15B | −$6.54B | −$4.42B |
+| 90th percentile NPV | +$13.35B | +$17.10B | +$16.51B |
+
+Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.
+
+
+### Lab 1: risk tolerance (slide 12)
+
+With exponential utility \(U(x) = -e^{-x/R}\), the certainty equivalent of each policy is
+
+\[
+CE = -R \ln \sum_i p_i\, e^{-\text{NPV}_i / R}
+\]
+
+using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means more risk aversion; as R grows, CE approaches expected NPV.
+
+
+| R | A | B | C | Preferred |
+|---|---|---|---|---|
+| $10B | 4.66 | 3.07 (workbook 3.06) | 4.15 | A |
+| $50B | 5.56 | 5.11 | 5.65 | C |
+
+**Flip point.** At the base probabilities, C's certainty equivalent exceeds A's for R ≥ about **$33B**; below that A is preferred. A marker on the slider shows the flip.
+
+**Risk cost** = expected NPV − CE, drawn as a hatched segment after each bar. At R = $50B: C 6.07 − 5.65 ≈ $0.41B, A 5.78 − 5.56 ≈ $0.23B.
+
+### Lab 2: chance of a Shock (slide 13)
+
+The slider sets s = P(Shock) from 0% to 68%, holding P(Scale) at 32% and P(Mixed) = 0.68 − s:
 
 \[
 E[\text{NPV}](s) = 0.32\,\text{NPV}_{\text{Scale}} + (0.68 - s)\,\text{NPV}_{\text{Mixed}} + s\,\text{NPV}_{\text{Shock}}
 \]
 
-The bars, the winner label, and the C − A and C − B gaps update live.
+Markers show the base case (30%) and the B↔C crossover. The live gaps are labelled "rounded inputs" because they use the rounded matrix (C − B shows +$0.39B; the workbook's +$0.40B is quoted in the static note).
 
 **Crossover.** B and C tie where
 
@@ -106,46 +155,28 @@ The team workbook, using unrounded NPVs, gives 9.8%. Below the crossover B has t
 
 At s = 5%: A 7.40, B 7.84, C 7.74 (B leads). At s = 30%: A 5.78, B 5.67, C 6.07.
 
-## 4. Risk and risk attitude
 
-### Monte Carlo (12,000 paired synthetic trials)
+### Lab 3: winner map
 
-| Measure | A | B | C |
-|---|---|---|---|
-| P(NPV < 0) | 19.4% | 29.5% | 25.2% |
-| 10th percentile NPV | −$1.58B | −$4.91B | −$2.78B |
-| 90th percentile NPV | +$13.35B | +$17.10B | +$16.51B |
+A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current Lab 1 and Lab 2 settings; clicking a cell moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.
 
-Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.
+## 06. Real options and value of information
 
-### Certainty equivalents
-
-With exponential utility \(U(x) = -e^{-x/R}\), the certainty equivalent of each policy is
+**Pilot-signal explorer.** The pilot reads positive with P(positive | Scale) = 0.90, P(positive | Mixed) = 0.45, P(positive | Shock) = 0.10, so
 
 \[
-CE = -R \ln \sum_i p_i\, e^{-\text{NPV}_i / R}
+P(\text{positive}) = 0.32(0.90) + 0.38(0.45) + 0.30(0.10) = 0.489, \quad P(\text{negative}) = 0.511
 \]
 
-using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means more risk aversion; as R grows, CE approaches expected NPV.
+Bayes' rule updates the committee's beliefs: P(future | signal) = P(signal | future) × P(future) ÷ P(signal).
 
-| R | A | B | C | Preferred |
+| Pilot | Scale | Mixed | Shock | C's custom target |
 |---|---|---|---|---|
-| $10B | 4.66 | 3.07 (workbook 3.06) | 4.15 | A |
-| $50B | 5.56 | 5.11 | 5.65 | C |
+| Before pilot | 32.0% | 38.0% | 30.0% | 35% |
+| Positive | 58.9% | 35.0% | 6.1% | 70% |
+| Negative | 6.3% | 40.9% | 52.8% | 10% |
 
-The toggle buttons set R to $10B or $50B; the slider covers $5B–$100B. The badge shows whether risk aversion flips the choice away from the expected-NPV winner. These R values are illustrative; the committee's real risk tolerance has not been elicited and must be before anyone calls a policy the risk-adjusted optimum.
-
-## 5. Real option and value of information
-
-Policy B locks in 70% custom. Policy C starts at 35% with a pilot, then moves to 70% after a positive signal or 10% after a negative one. The reveal button shows C's path. Compared with B, C gives up 15.34 − 14.61 = $0.73B in Scale to reduce the Shock loss by −1.70 − (−3.72) = $2.02B.
-
-**Probability of a positive pilot signal.** The signal is noisy: P(positive | Scale) = 0.90, P(positive | Mixed) = 0.45, P(positive | Shock) = 0.10.
-
-\[
-P(\text{positive}) = 0.32(0.90) + 0.38(0.45) + 0.30(0.10) = 0.288 + 0.171 + 0.030 = 0.489
-\]
-
-so P(negative) = 0.511.
+This shows why C expands after a positive pilot and cuts back after a negative one. Compared with B, C gives up $0.73B in Scale to reduce the Shock loss by $2.02B.
 
 **Expected value of perfect information (EVPI).** If the future were known before choosing, AWS would pick B in Scale, A in Mixed and A in Shock:
 
@@ -159,7 +190,27 @@ so P(negative) = 0.511.
 
 EVPI is a ceiling on the gross value of perfect information, not a pilot budget and not the value of the imperfect pilot. Information is worth buying only if it can change the action: matched unit economics, workload eligibility, contract exposure and switching cost.
 
-## 6. Case questions
+
+## 07. Decision quality
+
+**Five rules stepper.** Steps through probability (32/38/30), order (best +$15.34B, worst −$3.72B), equivalence (needs the committee's risk preference, illustrated with Lab 1's R), substitution (each policy's CE at the current R) and choice (the highest CE). Steps 4 and 5 update when Lab 1 changes.
+
+**Decision-quality spider.** Six sliders, preset to the team's illustrative self-assessment (Lecture 1 elements): frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. "Reset to team scores" restores the defaults.
+
+## 08. Trade-off synthesis
+
+The priority picker mirrors slide 18:
+
+| Priority | Favored | Values (A / B / C) |
+|---|---|---|
+| Highest expected NPV | C | $5.79B / $5.67B / $6.07B |
+| Smallest Shock loss | A | −$0.53B / −$3.72B / −$1.70B |
+| Lowest chance of loss | A | 19.4% / 29.5% / 25.2% |
+| Largest upside | B | +$11.54B / +$15.34B / +$14.61B |
+| Fastest payback | A | 1.7 / 2.1 / 2.0 years |
+| Highest EBITDA | C | $17.96B / $19.05B / $19.47B |
+
+## 09. Case questions
 
 1. **Microsoft comparison:** same real-options logic. Microsoft partners with OpenAI and builds Maia; AWS buys Nvidia and builds Trainium. Both pay to keep a switch option, which is Policy C.
 2. **Captive customer:** Anthropic and Project Rainier supplied the volume that fixed-cost chip programs need. Going forward, that dependence is the concentration risk in the Shock future.
@@ -169,16 +220,19 @@ EVPI is a ceiling on the gross value of perfect information, not a pilot budget 
 
 **Fact-check:** the case says Meta adopted Trainium. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The answer to Q3 holds either way.
 
-## 7. Decision request: 90-day plan
+
+## 10. Decision request: 90-day plan
 
 - **Days 0–30, validate the inputs:** CFO and AWS finance reconcile demand, price, capex and contracted commitments.
 - **Days 30–60, test the economics:** matched cost per workload; portability, capacity and switching costs.
 - **Days 60–90, release by gates:** recompute NPV and risk under an agreed risk tolerance; stage spending only if thresholds pass.
 
-Clicking a gate marks it passed. The gates start open and are display aids; they do not verify evidence. They are proposed case-study criteria, not Amazon policy.
+Gates must be passed in order: later gates stay locked until earlier ones pass, and un-passing a gate re-locks the ones after it. The status bar moves from "Validation not started · $0 released" to "All gates passed · committee may release capital in stages". Clicking simulates the gate; it verifies no evidence. The gates are proposed case-study criteria, not Amazon policy.
 
-What would reverse the choice: P(Shock) below about 10% (favors B), a committee as risk averse as R ≈ $10B (favors A), or validated unit economics that replace the synthetic numbers.
+**Your call vs the analysis** compares the visitor's opening pick with three tests at their current settings: the expected-NPV winner at their P(Shock) (Lab 2), the certainty-equivalent winner at their R and P(Shock) (Labs 1–2), and the winner for their chosen priority (section 08). It reports how many of the three favor their pick.
+
+What would reverse the choice: P(Shock) below about 10% (favors B), a committee more risk-averse than R ≈ $33B (favors A), or validated unit economics that replace the synthetic numbers.
 
 ## Using the exhibit in a presentation
 
-Use the slides for the narrative and the webpage for live what-ifs. Two moments work best: move the P(Shock) slider below 10% to show B overtaking C, and switch R from $50B to $10B to show A becoming preferred. Both make the point that the recommendation depends on probabilities and risk attitude the committee must own.
+Use the slides for the narrative and the webpage for live what-ifs. In slide order: on slide 12, switch Lab 1 from Bold to Cautious and watch A take over; on slide 13, drag Lab 2 below the 10% marker and watch B overtake C; on slide 14, click "Negative" in the pilot explorer to show Shock jumping to 53%. The winner map (Lab 3) is a good Q&A visual for "what would change your answer?"
