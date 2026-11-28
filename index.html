@@ -13,250 +13,327 @@
   <header class="topbar">
     <a class="brand" href="#context" aria-label="Back to context">
       <span class="brand-mark">AWS</span>
-      <span><strong>AI silicon</strong><small>Decision exhibit · Aug 2023</small></span>
+      <span><strong>AI silicon</strong><small>Investment committee · Nov 2026</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#context" class="nav-link active">Context</a>
-      <a href="#economics" class="nav-link">Economics</a>
-      <a href="#strategies" class="nav-link">Strategies</a>
-      <a href="#uncertainty" class="nav-link">Uncertainty</a>
+      <a href="#context" class="nav-link active">Decision</a>
+      <a href="#history" class="nav-link">History</a>
+      <a href="#choice" class="nav-link">Policies</a>
+      <a href="#value" class="nav-link">Value</a>
+      <a href="#risk" class="nav-link">Risk</a>
       <a href="#option" class="nav-link">Option</a>
-      <a href="#outcome" class="nav-link">Outcome</a>
+      <a href="#questions" class="nav-link">Questions</a>
+      <a href="#plan" class="nav-link">90 days</a>
     </nav>
   </header>
 
   <main>
     <section id="context" class="hero section-wrap">
       <div class="hero-copy">
-        <p class="eyebrow">BOARD BRIEFING · AUGUST 2023</p>
-        <h1>Build, buy,<br><em>or both?</em></h1>
-        <p class="lede">AWS should reduce Nvidia dependence without giving up Nvidia's performance or customer choice.</p>
-        <p class="section-note">This exhibit follows the decision from its 2023 assumptions through the later outcome. “Illustrative” figures are model inputs, not AWS-reported costs.</p>
+        <p class="eyebrow">SIMULATED INVESTMENT COMMITTEE · NOVEMBER 2026</p>
+        <h1>Next dollar:<br><em>GPU or chip?</em></h1>
+        <p class="lede">AWS already builds Trainium and buys Nvidia. The question is how to split new AI-accelerator capital for 2027–2031.</p>
+        <p class="section-note">Public facts are cited. <strong>All model figures (policy cash flows, scenario probabilities, NPVs, simulations) are synthetic teaching values</strong>, not Amazon forecasts or internal data.</p>
       </div>
       <div class="pressures">
-        <article><span>01</span><div><small>SUPPLY</small><strong>H100s rationed</strong><p>Availability constrains cloud growth.</p></div></article>
-        <article><span>02</span><div><small>COST</small><strong>GPU margin rises</strong><p>AWS pays the supplier margin on its fastest-growing input.</p></div></article>
-        <article><span>03</span><div><small>GROWTH</small><strong>12% AWS growth</strong><p>The slowest rate since reporting began.</p></div></article>
+        <article><span>01</span><div><small>GROWTH · PUBLIC</small><strong>$45.98B AWS Q3 2026 sales</strong><p>+39% year over year; AWS operating income $17.77B. <a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">Q3 2026 release</a></p></div></article>
+        <article><span>02</span><div><small>CASH · PUBLIC</small><strong>−$42.4B trailing free cash flow</strong><p>Amazon consolidated, not AWS-only. Capital has to be allocated, not assumed.</p></div></article>
+        <article><span>03</span><div><small>CHOICE</small><strong>Both paths already exist</strong><p>AWS sells <a href="https://aws.amazon.com/nvidia/">Nvidia instances</a> and Trainium. This decision sets the mix.</p></div></article>
       </div>
-      <div class="recommendation"><span>RECOMMENDATION</span><strong>Dual-track + anchor customer</strong><small>Keep Nvidia · stage Trainium · scale only when gates pass</small></div>
+      <div class="recommendation"><span>RECOMMENDATION</span><strong>Approve Policy C as direction + 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
     </section>
 
-    <section id="economics" class="section section-wrap">
+    <section id="history" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">01 · ENGINEERING ECONOMICS</p><h2>The volume threshold</h2></div>
-        <p>Custom silicon is a fixed-cost bet. Savings across enough deployed chips turn its economics positive.</p>
+        <div><p class="eyebrow">01 · HOW WE GOT HERE</p><h2>Eleven years of building a second source</h2></div>
+        <p>Every entry below is public and linked. None of these figures come from our model.</p>
       </div>
-      <p class="section-note">Read the chart as deployed volume versus the break-even line. Change the assumptions to see the threshold and net result update live.</p>
-
-      <div class="calc-grid">
-        <aside class="control-panel">
-          <div class="control-title"><span>Assumption lab</span><span class="live-dot">LIVE</span></div>
-          <label><span>Fixed cost per generation</span><output id="fixedOut">$3.0B</output></label>
-          <input id="fixedCost" type="range" min="1" max="6" step="0.1" value="3">
-
-          <label><span>GPU-equivalent 4-year cost</span><output id="gpuOut">$50k</output></label>
-          <input id="gpuCost" type="range" min="30" max="100" step="5" value="50">
-
-          <label><span>Custom-chip saving</span><output id="savingOut">40%</output></label>
-          <input id="savingRate" type="range" min="10" max="60" step="5" value="40">
-
-          <label><span>Chips deployed</span><output id="volumeOut">250k</output></label>
-          <input id="volume" type="range" min="0" max="600" step="10" value="250">
-        </aside>
-
-        <div class="chart-panel">
-          <div class="chart-head">
-            <div><small>BREAK-EVEN VOLUME</small><strong id="breakEven">150,000 chips</strong></div>
-            <div id="statusBadge" class="status positive">PROGRAM POSITIVE</div>
-          </div>
-          <div class="formula">Fixed cost ÷ saving per chip = <span id="formulaText">$3.0B ÷ $20k</span></div>
-          <div class="volume-chart">
-            <div class="chart-axis"><span>600k</span><span>450k</span><span>300k</span><span>150k</span><span>0</span></div>
-            <div class="plot">
-              <div class="threshold" id="thresholdLine"><span id="thresholdLabel">150k threshold</span></div>
-              <div class="bar custom-bar" id="customBar"></div>
-              <div class="volume-marker" id="volumeMarker"><span id="volumeMarkerLabel">250k deployed</span></div>
-            </div>
-          </div>
-          <div class="results-row">
-            <div><small>Savings generated</small><strong id="generatedSavings">$5.0B</strong></div>
-            <div><small>Net before switching costs</small><strong id="netResult">+$2.0B</strong></div>
-            <div><small>Margin vs threshold</small><strong id="marginResult">+100k chips</strong></div>
-          </div>
-        </div>
+      <ol class="history">
+        <li><small>JAN 2015</small><strong>Annapurna Labs</strong><p>Amazon buys the Israeli chip designer for about $350M. <a href="https://en.globes.co.il/en/article-amazon-acquires-annapurna-labs-for-350m-1001003315">Globes</a></p></li>
+        <li><small>DEC 2019</small><strong>Inferentia</strong><p>First AWS inference chip ships in EC2 Inf1. <a href="https://aws.amazon.com/about-aws/whats-new/2019/12/introducing-amazon-ec2-inf1-instances-high-performance-and-the-lowest-cost-machine-learning-inference-in-the-cloud">AWS</a></p></li>
+        <li><small>OCT 2022</small><strong>Trainium</strong><p>EC2 Trn1 instances become generally available. <a href="https://press.aboutamazon.com/2022/10/aws-announces-general-availability-of-amazon-ec2-trn1-instances-powered-by-aws-designed-trainium-chips">Amazon</a></p></li>
+        <li><small>SEP 2023 – NOV 2024</small><strong>Anthropic, $8B</strong><p>Amazon invests in stages; AWS becomes Anthropic's primary training partner. <a href="https://www.aboutamazon.com/news/aws/amazon-invests-additional-4-billion-anthropic-ai">Amazon</a></p></li>
+        <li><small>DEC 2024</small><strong>Trainium2</strong><p>30–40% better price-performance than comparable GPU instances (an AWS claim). <a href="https://aws.amazon.com/ec2/instance-types/trn2">Trn2 page</a> · <a href="https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders">letter (~30%)</a></p></li>
+        <li><small>JUN 2025</small><strong>GPU prices fall</strong><p>AWS cuts Nvidia H100 instance prices by up to 45%. <a href="https://aws.amazon.com/blogs/aws/announcing-up-to-45-price-reduction-for-amazon-ec2-nvidia-gpu-accelerated-instances">AWS</a></p></li>
+        <li><small>OCT 2025</small><strong>Project Rainier</strong><p>About 500,000 Trainium2 chips live on an $11B Indiana campus. <a href="https://siliconangle.com/2025/10/29/aws-opens-11b-project-rainier-data-center-campus-built-anthropic/">SiliconANGLE</a></p></li>
+        <li><small>DEC 2025</small><strong>Trainium3</strong><p>3nm Trainium3 UltraServers become available. <a href="https://press.aboutamazon.com/2025/12/trainium3-ultraservers-now-available-enabling-customers-to-train-and-deploy-ai-models-faster-at-lower-cost">Amazon</a></p></li>
+        <li class="now"><small>APR 2026</small><strong>&gt;$20B run rate</strong><p>Amazon's chips business passes a $20B annual run rate. <a href="https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-amazon-chips-business-q1-2026-earnings">Amazon</a> · <a href="https://www.theregister.com/2026/04/29/amazon_chips_20b_business/">The Register</a></p></li>
+      </ol>
+      <div class="callout">
+        <small>WHY THE CAPTIVE CUSTOMER MATTERED</small>
+        <p>Each chip generation carries a large fixed design and software cost, so volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. Going forward, the same dependence is a risk: losing an anchor customer is part of our Shock future.</p>
       </div>
-
-      <div class="presets">
-        <span>View scenario</span>
-        <button data-preset="pessimistic">Pessimistic · 80k / 20%</button>
-        <button data-preset="likely" class="active">Likely · 250k / 40%</button>
-        <button data-preset="optimistic">Optimistic · 500k / 50%</button>
-        <button data-preset="rainier">Project Rainier · 500k / 40%</button>
-      </div>
-      <details class="calculation-note">
-        <summary>How the estimate is calculated</summary>
-        <p><strong>Savings per chip</strong> = GPU-equivalent cost × custom saving = <span id="savingPerChipCalc">$50k × 40% = $20k</span>.</p>
-        <p><strong>Break-even volume</strong> = fixed cost ÷ savings per chip = <span id="breakEvenCalc">$3.0B ÷ $20k = 150,000 chips</span>.</p>
-        <p><strong>Net before switching costs</strong> = deployed chips × savings per chip − fixed cost. This simplified model excludes porting and other costs.</p>
-      </details>
     </section>
 
-    <section id="strategies" class="section dark section-wrap">
+    <section id="choice" class="section dark section-wrap">
       <div class="section-heading inverse">
-        <div><p class="eyebrow">02 · THE CHOICE</p><h2>One strategy hedges twice</h2></div>
-        <p>Select a strategy to inspect its trade-off.</p>
+        <div><p class="eyebrow">02 · THE CHOICE</p><h2>Three policies, three futures</h2></div>
+        <p>Select a policy to see where it wins and where it loses. No policy wins every criterion.</p>
       </div>
-      <p class="section-note inverse-note">Expected NPV weights each possible outcome by its probability. Card bars are qualitative: performance · cost efficiency · supply resilience · execution risk (higher risk is less desirable).</p>
+      <p class="section-note inverse-note">Policies are what AWS controls. Futures are what it does not. Each policy faces the same three futures with a different financial response.</p>
       <div class="strategy-grid">
-        <button class="strategy-card" data-strategy="nvidia">
+        <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
-          <h3>Nvidia only</h3>
-          <p class="card-tag">Maximum performance</p>
-          <div class="metric"><small>EXPECTED NPV</small><strong id="cardNvidiaEV">−$2.0B</strong></div>
-          <div class="mini-radar" data-values="90,30,20,85"><i></i><i></i><i></i><i></i></div>
+          <h3>GPU-led</h3>
+          <p class="card-tag">Prioritize commercial accelerators</p>
+          <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:20%"></i></div><b>20% throughout</b></div>
+          <div class="metric"><small>EXPECTED NPV</small><strong>$5.79B</strong></div>
         </button>
-        <button class="strategy-card selected" data-strategy="dual">
-          <div class="card-num">D</div>
-          <h3>Dual-track + anchor</h3>
-          <p class="card-tag">Choice · flexibility · volume</p>
-          <div class="metric"><small>EXPECTED NPV</small><strong id="cardDualEV">+$3.15B</strong></div>
-          <div class="mini-radar" data-values="75,75,82,78"><i></i><i></i><i></i><i></i></div>
+        <button class="strategy-card" data-strategy="B">
+          <div class="card-num">B</div>
+          <h3>Custom-first</h3>
+          <p class="card-tag">Accelerate Amazon silicon</p>
+          <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:70%"></i></div><b>70% throughout</b></div>
+          <div class="metric"><small>EXPECTED NPV</small><strong>$5.67B</strong></div>
         </button>
-        <button class="strategy-card" data-strategy="custom">
-          <div class="card-num">E</div>
-          <h3>All-in custom</h3>
-          <p class="card-tag">Maximum upside, tail risk</p>
-          <div class="metric"><small>EXPECTED NPV</small><strong id="cardCustomEV">+$0.30B</strong></div>
-          <div class="mini-radar" data-values="55,90,55,25"><i></i><i></i><i></i><i></i></div>
+        <button class="strategy-card selected" data-strategy="C">
+          <div class="card-num">C</div>
+          <h3>Adaptive dual-track</h3>
+          <p class="card-tag">Rebalance after a pilot signal</p>
+          <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:35%"></i></div><b>35% in 2027 → 70% or 10%</b></div>
+          <div class="metric"><small>EXPECTED NPV</small><strong>$6.07B</strong></div>
         </button>
       </div>
       <div class="strategy-detail" id="strategyDetail">
-        <div><small>WHY IT WINS</small><p>Nvidia protects immediate performance while an anchor customer resolves demand uncertainty and lowers break-even risk.</p></div>
-        <div><small>DOWNSTREAM RISK</small><strong>−$3B if the chip fails</strong></div>
-        <div><small>DECISION RULE</small><strong>Scale only after gates pass</strong></div>
+        <div><small>WHERE IT WINS</small><p>Highest expected NPV ($6.07B) and five-year EBITDA ($19.47B). Keeps the right, not the obligation, to shift the mix after the 2027 pilot.</p></div>
+        <div><small>WORST FUTURE</small><strong>−$1.70B in Shock</strong></div>
+        <div><small>DECISION RULE</small><strong>Start at 35%; move to 70% or 10% on the signal</strong></div>
       </div>
-      <details class="calculation-note dark-note">
-        <summary>How baseline expected NPV is calculated</summary>
-        <p>These examples use the starting probabilities shown when the page loads.</p>
-        <p>Nvidia only: (50% × −$4B) + (50% × $0B) = <strong>−$2.0B</strong>.</p>
-        <p>Dual-track: 75% × [(60% × $8B) + (40% × $1B)] + 25% × (−$3B) = <strong>+$3.15B</strong>.</p>
-        <p>All-in custom: 75% × [(60% × $10B) + (40% × −$4B)] + 25% × (−$12B) = <strong>+$0.30B</strong>.</p>
-      </details>
+
+      <div class="futures">
+        <article><small>SCALE · OPTIMISTIC</small><strong>32%</strong><p>High demand, high utilization, favorable custom adoption.</p></article>
+        <article><small>MIXED · BASE</small><strong>38%</strong><p>Moderate growth, uneven adoption, margin pressure.</p></article>
+        <article class="shock"><small>SHOCK · PESSIMISTIC</small><strong>30%</strong><p>Weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.</p></article>
+      </div>
+      <p class="micro-note inverse-note">Probabilities are synthetic judgments for classroom modeling, not forecasts. The committee should challenge them; the sensitivity lab below shows what happens when it does.</p>
     </section>
 
-    <section id="uncertainty" class="section section-wrap">
+    <section id="value" class="section option-section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">03 · DECISION ANALYSIS</p><h2>How an anchor customer changes the bet</h2></div>
-        <p>Roll back the tree to see the expected value of each strategy.</p>
+        <div><p class="eyebrow">03 · ENGINEERING ECONOMICS</p><h2>Adaptive leads on expected NPV, narrowly</h2></div>
+        <p>Same five-year horizon, same futures, 10% discount rate. The return metrics disagree, and that is the decision.</p>
       </div>
-      <p class="section-note">The tree separates AWS’s choices from uncertain outcomes. Adjust the probabilities to see how expected values change.</p>
+      <p class="section-note">NPV by future ($B, synthetic). Expected NPV = 0.32 × Scale + 0.38 × Mixed + 0.30 × Shock. Green marks the best policy in each column.</p>
 
-      <div class="tree-layout">
-        <aside class="prob-panel">
-          <label><span>Chip works</span><output id="worksOut">75%</output></label>
-          <input id="worksProb" type="range" min="25" max="95" step="5" value="75">
-          <label><span>High adoption if it works</span><output id="adoptionOut">60%</output></label>
-          <input id="adoptionProb" type="range" min="20" max="90" step="5" value="60">
-          <button id="resetTree">Reset probabilities</button>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead><tr><th>Policy</th><th>Scale · 32%</th><th>Mixed · 38%</th><th>Shock · 30%</th><th>Expected NPV</th></tr></thead>
+          <tbody>
+            <tr><th>A · GPU-led</th><td>+11.54</td><td class="best">+5.92</td><td class="best">−0.53</td><td>5.79</td></tr>
+            <tr><th>B · Custom-first</th><td class="best">+15.34</td><td>+4.95</td><td>−3.72</td><td>5.67</td></tr>
+            <tr><th>C · Adaptive</th><td>+14.61</td><td>+5.00</td><td>−1.70</td><td class="best">6.07</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="scorecard">
+          <thead><tr><th>Five-year metric</th><th>A · GPU-led</th><th>B · Custom-first</th><th>C · Adaptive</th></tr></thead>
+          <tbody>
+            <tr><th>Initial capital</th><td class="best">$3.14B</td><td>$3.71B</td><td>$3.48B</td></tr>
+            <tr><th>Total 5-year capital</th><td class="best">$6.30B</td><td>$6.70B</td><td>$6.73B</td></tr>
+            <tr><th>EBITDA</th><td>$17.96B</td><td>$19.05B</td><td class="best">$19.47B</td></tr>
+            <tr><th>Expected NPV</th><td>$5.79B</td><td>$5.67B</td><td class="best">$6.07B</td></tr>
+            <tr><th>Five-year cash ROI</th><td>143.1%</td><td>138.7%</td><td class="best">144.7%</td></tr>
+            <tr><th>IRR (expected cash flows)</th><td class="best">61.2%</td><td>49.1%</td><td>53.9%</td></tr>
+            <tr><th>Expected payback</th><td class="best">1.7 yrs</td><td>2.1 yrs</td><td>2.0 yrs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="micro-note">A high IRR can sit beside a lower NPV because investment size and timing differ. C's advantage is +$0.28B over A and +$0.40B over B: modest against about $6B of expected value.</p>
+
+      <div class="calc-grid lab">
+        <aside class="control-panel">
+          <div class="control-title"><span>Sensitivity lab</span><span class="live-dot">LIVE</span></div>
+          <label for="shockProb"><span>P(Shock)</span><output id="shockOut">30%</output></label>
+          <input id="shockProb" type="range" min="0" max="68" step="1" value="30">
+          <div class="prob-readout">
+            <div><small>Scale</small><b>32%</b></div>
+            <div><small>Mixed</small><b id="mixedOut">38%</b></div>
+            <div><small>Shock</small><b id="shockOut2">30%</b></div>
+          </div>
+          <p class="panel-note">Scale is held at 32%. Moving the slider shifts probability between Mixed and Shock.</p>
+          <button id="resetShock" class="reset-btn">Reset to 30%</button>
         </aside>
-
-        <div class="decision-tree">
-          <div class="decision-node"><small>DECISION</small><strong>AWS sourcing strategy</strong></div>
-          <div class="branch-rail"></div>
-          <div class="tree-branches">
-            <article class="tree-strategy nvidia-tree">
-              <h3>Nvidia only</h3><span>Squeeze 50% · −$4B</span><span>No squeeze 50% · $0B</span>
-              <strong id="nvidiaEV">EV −$2.00B</strong>
-            </article>
-            <article class="tree-strategy dual-tree winner">
-              <h3>Dual-track <b>BEST</b></h3>
-              <div class="chance"><span>Works <i id="worksLabel">75%</i></span><b>High <i id="highLabel">60%</i> · +$8B</b><b>Low <i id="lowLabel">40%</i> · +$1B</b></div>
-              <div class="fail">Fails <i id="failsLabel">25%</i> · −$3B</div>
-              <strong id="dualEV">EV +$3.15B</strong>
-            </article>
-            <article class="tree-strategy custom-tree">
-              <h3>All-in custom</h3><div class="chance"><span>Works <i id="customWorksLabel">75%</i></span><b>High <i id="customHighLabel">60%</i> · +$10B</b><b>Low <i id="customLowLabel">40%</i> · −$4B</b></div><div class="fail">Fails <i id="customFailsLabel">25%</i> · −$12B</div>
-              <strong id="customEV">EV +$0.30B</strong>
-            </article>
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div><small>HIGHEST EXPECTED NPV</small><strong id="evWinner">C · Adaptive</strong></div>
+            <div id="crossBadge" class="status positive">ABOVE CROSSOVER</div>
+          </div>
+          <div class="formula">EV = 0.32 × Scale + <span id="mixedFormula">0.38</span> × Mixed + <span id="shockFormula">0.30</span> × Shock</div>
+          <div class="ev-chart" id="evChart">
+            <div class="ev-row" data-policy="A"><span>A · GPU-led</span><div class="ev-track"><i></i></div><b>—</b></div>
+            <div class="ev-row" data-policy="B"><span>B · Custom-first</span><div class="ev-track"><i></i></div><b>—</b></div>
+            <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i></div><b>—</b></div>
+          </div>
+          <div class="results-row">
+            <div><small>C minus A</small><strong id="gapCA">+$0.28B</strong></div>
+            <div><small>C minus B</small><strong id="gapCB">+$0.39B</strong></div>
+            <div><small>B overtakes C below</small><strong id="crossover">P(Shock) ≈ 10.1%</strong></div>
           </div>
         </div>
       </div>
-
-      <div class="voi-strip">
-        <div><small id="withoutInfoLabel">BEST SCALE CHOICE, NO SIGNAL · LARGE</small><strong id="withoutInfo">+$4.00B</strong></div>
-        <div class="voi-arrow">→</div>
-        <div><small>WITH PERFECT ADOPTION SIGNAL</small><strong id="withInfo">+$5.20B</strong></div>
-        <div class="voi-value"><small>VALUE OF INFORMATION</small><strong id="voiValue">+$1.20B</strong></div>
-      </div>
-      <p class="micro-note">Information value is conditional on the chip working and applies to the later capacity decision—not the initial strategy choice.</p>
       <details class="calculation-note">
-        <summary>How expected value and information value are calculated</summary>
-        <p><strong>Strategy expected value</strong> = sum of (branch probability × branch payoff). For dual-track: P(works) × [P(high) × $8B + P(low) × $1B] + P(fails) × −$3B.</p>
-        <p><strong>Scale choice without a signal</strong> = higher expected payoff: large = P(high) × $8B + P(low) × −$2B; small = P(high) × $3B + P(low) × $1B.</p>
-        <p><strong>With a signal</strong> = P(high) × $8B + P(low) × $1B. <strong>Information value</strong> = with-signal value − best no-signal value. At 60% high adoption: $5.2B − $4.0B = $1.2B.</p>
+        <summary>How the sensitivity is calculated</summary>
+        <p><strong>Expected NPV</strong> for each policy = 0.32 × NPV<sub>Scale</sub> + (0.68 − s) × NPV<sub>Mixed</sub> + s × NPV<sub>Shock</sub>, where s = P(Shock), using the rounded matrix above.</p>
+        <p><strong>Crossover</strong>: B and C tie where 0.32 × (15.34 − 14.61) + (0.68 − s) × (4.95 − 5.00) + s × (−3.72 + 1.70) = 0. The rounded matrix gives s ≈ 10.1%; the team workbook, with unrounded values, gives 9.8%. Below it B leads; above it C leads. A never overtakes C on this slider.</p>
+        <p>At s = 30% the rounded matrix gives A 5.78, B 5.67, C 6.07, within $0.01B of the workbook (5.785, 5.671, 6.067).</p>
+      </details>
+    </section>
+
+    <section id="risk" class="section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · RISK &amp; RISK ATTITUDE</p><h2>Downside matters, and so does who bears it</h2></div>
+        <p>C buys expected value but does not remove material downside. A is safer in the tail.</p>
+      </div>
+      <p class="section-note">Paired 12,000-trial Monte Carlo (synthetic): common macro shocks, different policy responses. Not empirical AWS loss estimates.</p>
+      <div class="table-wrap">
+        <table class="scorecard">
+          <thead><tr><th>Risk measure</th><th>A · GPU-led</th><th>B · Custom-first</th><th>C · Adaptive</th></tr></thead>
+          <tbody>
+            <tr><th>P(NPV &lt; 0)</th><td class="best">19.4%</td><td>29.5%</td><td>25.2%</td></tr>
+            <tr><th>10th percentile NPV</th><td class="best">−$1.58B</td><td>−$4.91B</td><td>−$2.78B</td></tr>
+            <tr><th>90th percentile NPV</th><td>+$13.35B</td><td class="best">+$17.10B</td><td>+$16.51B</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc-grid lab">
+        <aside class="control-panel">
+          <div class="control-title"><span>Risk tolerance</span><span class="live-dot">LIVE</span></div>
+          <div class="toggle-row" role="group" aria-label="Risk tolerance presets">
+            <button data-r="10">R = $10B</button>
+            <button data-r="50" class="active">R = $50B</button>
+          </div>
+          <label for="riskTol"><span>Risk tolerance R</span><output id="rOut">$50B</output></label>
+          <input id="riskTol" type="range" min="5" max="100" step="1" value="50">
+          <p class="panel-note">Smaller R = more risk averse. Exponential utility U(x) = −e<sup>−x/R</sup>. Illustrative only; Amazon's real preference has not been elicited.</p>
+        </aside>
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div><small>PREFERRED POLICY</small><strong id="ceWinner">C · Adaptive</strong></div>
+            <div id="ceBadge" class="status positive">MATCHES EXPECTED NPV</div>
+          </div>
+          <div class="formula">CE = −R · ln Σ p · e<sup>−NPV/R</sup> = <span id="ceFormula">…</span></div>
+          <div class="ev-chart" id="ceChart">
+            <div class="ev-row" data-policy="A"><span>A · GPU-led</span><div class="ev-track"><i></i></div><b>—</b></div>
+            <div class="ev-row" data-policy="B"><span>B · Custom-first</span><div class="ev-track"><i></i></div><b>—</b></div>
+            <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i></div><b>—</b></div>
+          </div>
+          <p class="micro-note">Certainty equivalent: the sure amount the committee would accept instead of the gamble. Computed live from the 3 × 3 matrix and 32/38/30 probabilities.</p>
+        </div>
+      </div>
+      <details class="calculation-note">
+        <summary>How certainty equivalents are calculated</summary>
+        <p>For each policy, <strong>CE = −R × ln[0.32 e<sup>−Scale/R</sup> + 0.38 e<sup>−Mixed/R</sup> + 0.30 e<sup>−Shock/R</sup>]</strong>.</p>
+        <p>At R = $10B: A 4.66, B 3.07 (3.06 in the unrounded workbook), C 4.15, so A is preferred. At R = $50B: A 5.56, B 5.11, C 5.65, so C is preferred. As R grows, each CE approaches expected NPV.</p>
+        <p>The committee must state its risk tolerance before anyone calls a policy the risk-adjusted optimum.</p>
       </details>
     </section>
 
     <section id="option" class="section option-section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">04 · REAL OPTIONS</p><h2>The right to scale is worth more than scale today</h2></div>
-        <p>Dual-track buys the option to wait, not an obligation to expand.</p>
+        <div><p class="eyebrow">05 · REAL OPTIONS &amp; INFORMATION</p><h2>Pay for the right to rebalance</h2></div>
+        <p>Policy C starts at 35% custom and changes course after a noisy 2027 pilot signal.</p>
       </div>
-      <p class="section-note">Compare an immediate commitment with a staged choice that can be exercised only when demand is strong.</p>
+      <p class="section-note">Compare locking in a custom share today with keeping the switch. Flexibility is worth paying for only if it beats test costs, switching costs and delayed scale.</p>
       <div class="option-grid">
         <div class="option-view static-view">
-          <small>STATIC NPV</small>
-          <div class="payoff"><span>Present value of savings</span><strong>$6.0B</strong></div>
-          <div class="payoff"><span>Capacity commitment</span><strong>−$7.0B</strong></div>
-          <div class="payoff result"><span>Net result</span><strong>−$1.0B</strong></div>
-          <p>Do not scale immediately.</p>
+          <small>COMMIT NOW · POLICY B</small>
+          <div class="payoff"><span>Custom share, 2027–2031</span><strong>70%</strong></div>
+          <div class="payoff"><span>Best future (Scale)</span><strong>+$15.34B</strong></div>
+          <div class="payoff result"><span>Worst future (Shock)</span><strong>−$3.72B</strong></div>
+          <p>Highest upside, but the full commitment stays in place if adoption disappoints.</p>
         </div>
-          <button class="option-toggle" id="optionToggle" aria-label="Reveal real options value"><span></span><strong>REVEAL FLEXIBILITY</strong></button>
+        <button class="option-toggle" id="optionToggle" aria-label="Reveal adaptive policy"><span></span><strong>REVEAL FLEXIBILITY</strong></button>
         <div class="option-view flexible-view" id="flexibleView">
-          <small>WITH REAL OPTION</small>
+          <small>KEEP THE OPTION · POLICY C</small>
           <div class="lattice">
-            <div class="lattice-top"><span>$16.3B</span><b>Exercise</b></div>
-            <div class="lattice-mid"><span>$6.0B</span><b>Hold</b></div>
-            <div class="lattice-bottom"><span>$2.2B</span><b>Abandon</b></div>
+            <div class="lattice-mid"><span>35%</span><b>2027 start + pilot</b></div>
+            <div class="lattice-top"><span>70%</span><b>Positive · 48.9%</b></div>
+            <div class="lattice-bottom"><span>10%</span><b>Negative · 51.1%</b></div>
           </div>
-          <div class="payoff result"><span>Option value</span><strong>+$1.5B</strong></div>
-          <p>Keep one generation alive; scale only after demand is proven.</p>
+          <div class="payoff result"><span>Worst future (Shock)</span><strong>−$1.70B</strong></div>
+          <p>Gives up $0.73B of Scale upside to cut the Shock loss by $2.02B.</p>
         </div>
       </div>
+
+      <div class="voi-strip">
+        <div><small>CURRENT BEST · POLICY C</small><strong>$6.07B</strong></div>
+        <div class="voi-arrow">→</div>
+        <div><small>IF THE FUTURE WERE KNOWN FIRST</small><strong>$7.00B</strong></div>
+        <div class="voi-value"><small>EVPI · CEILING ON INFORMATION</small><strong>$0.93B</strong></div>
+      </div>
+      <p class="micro-note">EVPI is an upper bound on the gross value of perfect information, not a pilot budget. Only buy information that can change the action: matched unit economics, workload eligibility, contract exposure, switching cost.</p>
       <details class="calculation-note">
-        <summary>How the option estimate is calculated</summary>
-        <p><strong>Static NPV</strong> = present value of savings − capacity cost = $6.0B − $7.0B = <strong>−$1.0B</strong>.</p>
-        <p>For the illustrative two-step binomial model: u = e<sup>σ√Δt</sup> = 1.649, d = 1/u = 0.607, and p = (e<sup>rΔt</sup> − d)/(u − d) ≈ 0.422. Terminal values are $6B × u², $6B, and $6B × d²; exercise payoff is max(value − $7B, 0).</p>
-        <p>Discounting the probability-weighted exercise payoffs backward gives an option value of about <strong>+$1.5B</strong>. It is an estimate based on the stated assumptions.</p>
+        <summary>How the option and information values are calculated</summary>
+        <p><strong>P(positive signal)</strong> = P(signal | Scale)·P(Scale) + P(signal | Mixed)·P(Mixed) + P(signal | Shock)·P(Shock) = 0.32 × 0.90 + 0.38 × 0.45 + 0.30 × 0.10 = 0.288 + 0.171 + 0.030 = <strong>0.489</strong>.</p>
+        <p><strong>EV with perfect information</strong> = pick the best policy in each future: 0.32 × 15.34 (B) + 0.38 × 5.92 (A) + 0.30 × (−0.53) (A) = <strong>$7.00B</strong>.</p>
+        <p><strong>EVPI</strong> = 7.00 − 6.07 = <strong>$0.93B</strong>.</p>
       </details>
     </section>
 
-    <section id="outcome" class="section outcome-section section-wrap">
+    <section id="questions" class="section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">06 · CASE QUESTIONS</p><h2>Five questions, short answers</h2></div>
+        <p>Answered from a November 2026 vantage point.</p>
+      </div>
+      <div class="qa-grid">
+        <article><span>Q1</span><h3>How does AWS compare with Microsoft?</h3><p>Same real-options logic. Microsoft partners with OpenAI and builds Maia; AWS buys Nvidia and builds Trainium. Both pay to keep a switch option, which is Policy C. <a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch</a></p></article>
+        <article><span>Q2</span><h3>Why does a captive customer matter?</h3><p>Anthropic and Project Rainier supplied the volume that fixed-cost chip programs need. Going forward, that dependence is also the concentration risk in our Shock future.</p></article>
+        <article><span>Q3</span><h3>What does Meta's choice signal?</h3><p>An outside buyer with its own chip program choosing AWS silicon is stronger evidence than internal use. Amazon using its own chips only shows they work inside Amazon.</p></article>
+        <article><span>Q4</span><h3>Is "half the cost" enough to beat CUDA?</h3><p>No. Porting effort, software maturity and guaranteed capacity matter as much as price. That is why custom adoption is uncertain in all three futures.</p></article>
+        <article><span>Q5</span><h3>When should AWS cut Nvidia?</h3><p>Workload by workload, once validated economics pass the 90-day gates, and never to zero. That is Policy C, not Policy B.</p></article>
+        <article class="fact-check"><span>!</span><h3>Fact-check</h3><p>The case says Meta adopted Trainium. April 2026 reporting describes a deal for Graviton chips, AWS's general-purpose CPU. The Q3 answer holds either way. <a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web</a></p></article>
+      </div>
+    </section>
+
+    <section id="plan" class="section outcome-section section-wrap">
       <div class="section-heading inverse">
-        <div><p class="eyebrow">05 · THE REVEAL</p><h2>Good decision — and favorable demand</h2></div>
-        <p>Compare the 2023 recommendation with the 2025–2026 outcome.</p>
+        <div><p class="eyebrow">07 · DECISION REQUEST</p><h2>Approve the direction, not a $3.48B check</h2></div>
+        <p>Authorize Policy C as direction and a 90-day validation. Release capital only when gates pass.</p>
       </div>
-      <p class="section-note inverse-note">This is a forecast-versus-outcome check: break-even is modeled; Rainier and run-rate figures are reported later case outcomes.</p>
-      <div class="gates">
-        <article><button aria-label="Toggle economics gate"></button><div><small>ECONOMICS</small><strong>≥30% verified saving</strong></div><span>Met</span></article>
-        <article><button aria-label="Toggle performance gate"></button><div><small>PERFORMANCE</small><strong>Customer SLA targets</strong></div><span>Met</span></article>
-        <article><button aria-label="Toggle adoption gate"></button><div><small>ADOPTION</small><strong>Outside usage grows</strong></div><span>Met</span></article>
-        <article><button aria-label="Toggle supply gate"></button><div><small>SUPPLY</small><strong>No new bottleneck</strong></div><span>Open</span></article>
+      <p class="section-note inverse-note">Click a gate to mark it passed. The gates are proposed case-study criteria, not Amazon policy.</p>
+      <div class="gates plan-gates">
+        <article><button aria-label="Toggle days 0 to 30 gate"></button><div><small>DAYS 0–30</small><strong>Validate the inputs</strong><p>CFO + AWS finance reconcile demand, price, capex and contracted commitments.</p></div><span>Open</span></article>
+        <article><button aria-label="Toggle days 30 to 60 gate"></button><div><small>DAYS 30–60</small><strong>Test the economics</strong><p>Matched cost per workload; portability, capacity and switching costs.</p></div><span>Open</span></article>
+        <article><button aria-label="Toggle days 60 to 90 gate"></button><div><small>DAYS 60–90</small><strong>Release by gates</strong><p>Recompute NPV and risk under an agreed risk tolerance; stage spending only if thresholds pass.</p></div><span>Open</span></article>
       </div>
-      <div class="timeline">
-        <div class="forecast"><small>2023 FORECAST</small><strong>150k</strong><span>break-even chips</span></div>
-        <div class="timeline-line"></div>
-        <div class="actual"><small>2025 ACTUAL</small><strong>~500k</strong><span>Project Rainier chips</span></div>
-        <div class="actual late"><small>2026 ACTUAL</small><strong>$20B+</strong><span>annual custom-chip run rate</span></div>
+      <div class="reverse">
+        <small>WHAT WOULD REVERSE THE CHOICE</small>
+        <p>P(Shock) below about 10% favors B. A committee as risk averse as R ≈ $10B favors A. Validated unit economics replace every synthetic number on this page.</p>
       </div>
-      <p class="micro-note inverse-note">At the illustrative 150,000-chip threshold, about 500,000 deployed chips would exceed break-even by roughly 350,000. Actual AWS cost and savings are not disclosed here.</p>
-      <blockquote>“The strategy was right. The scale of demand was beyond the optimistic case.”</blockquote>
+      <blockquote>“Approve the direction, not an unconditional $3.48B check.”</blockquote>
+
+      <div class="sources">
+        <small>PUBLIC SOURCES</small>
+        <ul>
+          <li><a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">Amazon Q3 2026 earnings release</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm">Amazon Q3 2026 Form 10-Q</a></li>
+          <li><a href="https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders">Amazon 2025 shareholder letter</a></li>
+          <li><a href="https://aws.amazon.com/nvidia/">AWS and NVIDIA</a></li>
+          <li><a href="https://en.globes.co.il/en/article-amazon-acquires-annapurna-labs-for-350m-1001003315">Globes: Amazon acquires Annapurna Labs (2015)</a></li>
+          <li><a href="https://aws.amazon.com/about-aws/whats-new/2019/12/introducing-amazon-ec2-inf1-instances-high-performance-and-the-lowest-cost-machine-learning-inference-in-the-cloud">AWS: EC2 Inf1 instances (2019)</a></li>
+          <li><a href="https://press.aboutamazon.com/2022/10/aws-announces-general-availability-of-amazon-ec2-trn1-instances-powered-by-aws-designed-trainium-chips">Amazon: Trn1 general availability (2022)</a></li>
+          <li><a href="https://www.aboutamazon.com/news/aws/amazon-invests-additional-4-billion-anthropic-ai">Amazon: additional $4B in Anthropic (2024)</a></li>
+          <li><a href="https://aws.amazon.com/ec2/instance-types/trn2">AWS: EC2 Trn2 instances</a> · <a href="https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available">Trainium2 GA (2024)</a></li>
+          <li><a href="https://aws.amazon.com/blogs/aws/announcing-up-to-45-price-reduction-for-amazon-ec2-nvidia-gpu-accelerated-instances">AWS: up to 45% GPU instance price cut (2025)</a></li>
+          <li><a href="https://siliconangle.com/2025/10/29/aws-opens-11b-project-rainier-data-center-campus-built-anthropic/">SiliconANGLE: $11B Project Rainier campus (2025)</a></li>
+          <li><a href="https://www.nextplatform.com/2025/10/31/aws-bullish-on-homegrown-trainium-ai-accelerators/">The Next Platform: AWS bullish on Trainium (2025)</a></li>
+          <li><a href="https://press.aboutamazon.com/2025/12/trainium3-ultraservers-now-available-enabling-customers-to-train-and-deploy-ai-models-faster-at-lower-cost">Amazon: Trainium3 UltraServers (2025)</a></li>
+          <li><a href="https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-amazon-chips-business-q1-2026-earnings">Amazon: chips business, Q1 2026</a> · <a href="https://www.theregister.com/2026/04/29/amazon_chips_20b_business/">The Register</a></li>
+          <li><a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web: Meta and Graviton (2026)</a></li>
+          <li><a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch: Microsoft designs custom AI chips (2023)</a></li>
+          <li><a href="https://api.pageplace.de/preview/DT0400.9781108548687_A34236043/preview-9781108548687_A34236043.pdf">Abbas: five rules of actional thought</a> · Howard &amp; Abbas, <em>Foundations of Decision Analysis</em></li>
+          <li><a href="https://smartorg.com/wp-content/uploads/2021/01/Decision-Analysis-for-the-Professional.pdf">Decision Analysis for the Professional</a> · <a href="https://go.mccombs.utexas.edu/TEE-Blog-Decision-Quality.html">Six links of decision quality</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>CSCI E-188 · Amazon custom silicon case</span>
-    <span><a href="webpage-guide.md">Detailed explanation &amp; calculations</a> · Illustrative model</span>
+    <span>CSCI E-188 · Amazon custom silicon case · classroom simulation</span>
+    <span><a href="webpage-guide.md">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
   <script src="script.js"></script>

@@ -1,103 +1,110 @@
 const $=(id)=>document.getElementById(id);
 
-const fixed=$('fixedCost'), gpu=$('gpuCost'), saving=$('savingRate'), volume=$('volume');
-function fmtB(n){return `${n<0?'−':''}$${Math.abs(n).toFixed(1)}B`}
-function fmtK(n){return `${n.toLocaleString()}k`}
-function updateEconomics(){
-  const f=+fixed.value*1e9;
-  const g=+gpu.value*1000;
-  const s=+saving.value/100;
-  const savingPer=g*s;
-  const be=savingPer>0?f/savingPer:0;
-  const deployed=+volume.value*1000;
-  const generated=deployed*savingPer/1e9;
-  const net=generated-(+fixed.value);
-  const diff=deployed-be;
-  $('fixedOut').textContent=`$${(+fixed.value).toFixed(1)}B`;
-  $('gpuOut').textContent=`$${gpu.value}k`;
-  $('savingOut').textContent=`${saving.value}%`;
-  $('volumeOut').textContent=`${volume.value}k`;
-  $('breakEven').textContent=`${Math.round(be).toLocaleString()} chips`;
-  $('formulaText').textContent=`$${(+fixed.value).toFixed(1)}B ÷ $${Math.round(savingPer/1000)}k`;
-  $('savingPerChipCalc').textContent=`$${gpu.value}k × ${saving.value}% = $${Math.round(savingPer/1000)}k`;
-  $('breakEvenCalc').textContent=`$${(+fixed.value).toFixed(1)}B ÷ $${Math.round(savingPer/1000)}k = ${Math.round(be).toLocaleString()} chips`;
-  $('generatedSavings').textContent=fmtB(generated);
-  $('netResult').textContent=`${net>=0?'+':'−'}$${Math.abs(net).toFixed(1)}B`;
-  $('marginResult').textContent=`${diff>=0?'+':'−'}${Math.abs(diff/1000).toFixed(0)}k chips`;
-  const badge=$('statusBadge'); badge.textContent=deployed>=be?'PROGRAM POSITIVE':'BELOW BREAK-EVEN'; badge.className=`status ${deployed>=be?'positive':'negative'}`;
-  const thresholdPct=Math.min(100,be/600000*100);
-  $('thresholdLine').style.bottom=`${thresholdPct}%`;
-  $('thresholdLabel').textContent=`${Math.round(be/1000)}k threshold`;
-  const vPct=+volume.value/600*100;
-  $('customBar').style.height=`${Math.min(100,vPct)}%`;
-  $('volumeMarker').style.bottom=`${Math.min(100,vPct)}%`;
-  $('volumeMarker').style.left=`${Math.min(96,vPct)}%`;
-  $('volumeMarkerLabel').textContent=`${volume.value}k deployed`;
-}
-[fixed,gpu,saving,volume].forEach(el=>el.addEventListener('input',updateEconomics));
-const presets={
-  pessimistic:[3,50,20,80],likely:[3,50,40,250],optimistic:[3,50,50,500],rainier:[3,50,40,500]
-};
-document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('active')); b.classList.add('active');
- const p=presets[b.dataset.preset]; [fixed.value,gpu.value,saving.value,volume.value]=p; updateEconomics();
-}));
-updateEconomics();
+// Synthetic NPV matrix ($B) from the team workbook: [Scale, Mixed, Shock]
+const NPV={A:[11.54,5.92,-0.53],B:[15.34,4.95,-3.72],C:[14.61,5.00,-1.70]};
+const NAMES={A:'A · GPU-led',B:'B · Custom-first',C:'C · Adaptive'};
+const P_SCALE=0.32;
+const BASE_PROBS=[0.32,0.38,0.30];
 
+const expected=(v,p)=>v.reduce((s,x,i)=>s+x*p[i],0);
+const certaintyEquivalent=(v,p,R)=>-R*Math.log(v.reduce((s,x,i)=>s+p[i]*Math.exp(-x/R),0));
+const best=(vals)=>Object.keys(vals).reduce((a,b)=>vals[b]>vals[a]?b:a);
+const fmtB=(n,sign=false)=>`${n<0?'−':(sign?'+':'')}$${Math.abs(n).toFixed(2)}B`;
+
+// Probability at which B and C have equal expected NPV, holding Scale at 32%
+function crossoverBC(){
+  const d=k=>NPV.B[k]-NPV.C[k];
+  // 0.32 dS + (0.68 - s) dM + s dX = 0  ->  s = (0.32 dS + 0.68 dM) / (dM - dX)
+  return (P_SCALE*d(0)+(1-P_SCALE)*d(1))/(d(1)-d(2));
+}
+
+function drawBars(chartId,vals,scaleMax){
+  const win=best(vals);
+  document.querySelectorAll(`#${chartId} .ev-row`).forEach(row=>{
+    const k=row.dataset.policy, v=vals[k];
+    row.querySelector('i').style.width=`${Math.max(0,Math.min(100,v/scaleMax*100))}%`;
+    row.querySelector('b').textContent=fmtB(v);
+    row.classList.toggle('winner',k===win);
+  });
+  return win;
+}
+
+// Sensitivity lab: P(Shock)
+const shock=$('shockProb');
+const cross=crossoverBC();
+function updateSensitivity(){
+  const s=+shock.value/100, m=1-P_SCALE-s, p=[P_SCALE,m,s];
+  const ev={A:expected(NPV.A,p),B:expected(NPV.B,p),C:expected(NPV.C,p)};
+  const win=drawBars('evChart',ev,9);
+  $('shockOut').textContent=`${shock.value}%`;
+  $('shockOut2').textContent=`${shock.value}%`;
+  $('mixedOut').textContent=`${Math.round(m*100)}%`;
+  $('mixedFormula').textContent=m.toFixed(2);
+  $('shockFormula').textContent=s.toFixed(2);
+  $('evWinner').textContent=NAMES[win];
+  $('gapCA').textContent=fmtB(ev.C-ev.A,true);
+  $('gapCB').textContent=fmtB(ev.C-ev.B,true);
+  $('crossover').textContent=`P(Shock) ≈ ${(cross*100).toFixed(1)}%`;
+  const badge=$('crossBadge');
+  const above=s>=cross;
+  badge.textContent=above?'ABOVE CROSSOVER · C LEADS':'BELOW CROSSOVER · B LEADS';
+  badge.className=`status ${above?'positive':'negative'}`;
+}
+shock.addEventListener('input',updateSensitivity);
+$('resetShock').addEventListener('click',()=>{shock.value=30;updateSensitivity()});
+updateSensitivity();
+
+// Risk attitude: certainty equivalents under exponential utility
+const riskTol=$('riskTol');
+const rButtons=[...document.querySelectorAll('[data-r]')];
+function updateRisk(){
+  const R=+riskTol.value;
+  const ce={A:certaintyEquivalent(NPV.A,BASE_PROBS,R),B:certaintyEquivalent(NPV.B,BASE_PROBS,R),C:certaintyEquivalent(NPV.C,BASE_PROBS,R)};
+  const win=drawBars('ceChart',ce,9);
+  const evWin=best({A:expected(NPV.A,BASE_PROBS),B:expected(NPV.B,BASE_PROBS),C:expected(NPV.C,BASE_PROBS)});
+  $('rOut').textContent=`$${R}B`;
+  $('ceWinner').textContent=NAMES[win];
+  $('ceFormula').textContent=`A ${ce.A.toFixed(2)} · B ${ce.B.toFixed(2)} · C ${ce.C.toFixed(2)}`;
+  const badge=$('ceBadge');
+  badge.textContent=win===evWin?'MATCHES EXPECTED NPV':'RISK AVERSION FLIPS THE CHOICE';
+  badge.className=`status ${win===evWin?'positive':'negative'}`;
+  rButtons.forEach(b=>b.classList.toggle('active',+b.dataset.r===R));
+}
+riskTol.addEventListener('input',updateRisk);
+rButtons.forEach(b=>b.addEventListener('click',()=>{riskTol.value=b.dataset.r;updateRisk()}));
+updateRisk();
+
+// Policy cards
 const strategyData={
- nvidia:{why:"Nvidia guarantees the most mature ecosystem and immediate performance, but supply risk and margin cost remain concentrated.",risk:"−$4B under a supply squeeze",rule:"Use as the performance and hedge track"},
- dual:{why:"Nvidia protects immediate performance while an anchor customer resolves demand uncertainty and lowers break-even risk.",risk:"−$3B if the chip fails",rule:"Scale only after gates pass"},
- custom:{why:"All-in custom can win with high adoption, but it concentrates technical, market and ecosystem risk in one strategy.",risk:"−$12B if the chip fails",rule:"Avoid unless Tail risk is acceptable"}
+  A:{why:'Lowest initial capital ($3.14B), fastest payback (1.7 years) and highest IRR (61.2%). Best policy in the Mixed and Shock futures.',risk:'−$0.53B in Shock',rule:'Preferred if the committee is strongly risk averse (R ≈ $10B)'},
+  B:{why:'Largest upside: +$15.34B in the Scale future and the highest 90th-percentile NPV (+$17.10B).',risk:'−$3.72B in Shock',rule:'Leads only if P(Shock) is below about 10%'},
+  C:{why:'Highest expected NPV ($6.07B) and five-year EBITDA ($19.47B). Keeps the right, not the obligation, to shift the mix after the 2027 pilot.',risk:'−$1.70B in Shock',rule:'Start at 35%; move to 70% or 10% on the signal'}
 };
 document.querySelectorAll('.strategy-card').forEach(card=>card.addEventListener('click',()=>{
- document.querySelectorAll('.strategy-card').forEach(c=>c.classList.remove('selected')); card.classList.add('selected');
- const d=strategyData[card.dataset.strategy]; const detail=$('strategyDetail');
- detail.children[0].querySelector('p').textContent=d.why;
- detail.children[1].querySelector('strong').textContent=d.risk;
- detail.children[2].querySelector('strong').textContent=d.rule;
+  document.querySelectorAll('.strategy-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  const d=strategyData[card.dataset.strategy], detail=$('strategyDetail');
+  detail.children[0].querySelector('p').textContent=d.why;
+  detail.children[1].querySelector('strong').textContent=d.risk;
+  detail.children[2].querySelector('strong').textContent=d.rule;
 }));
 
-document.querySelectorAll('.mini-radar').forEach(radar=>{const vals=radar.dataset.values.split(',').map(Number);radar.querySelectorAll('i').forEach((bar,i)=>bar.style.height=`${vals[i]*.55}px`)});
+// Real option reveal
+$('optionToggle').addEventListener('click',()=>{
+  const open=$('flexibleView').classList.toggle('revealed');
+  $('optionToggle').querySelector('strong').textContent=open?'HIDE FLEXIBILITY':'REVEAL FLEXIBILITY';
+});
 
-const works=$('worksProb'), adoption=$('adoptionProb');
-function updateTree(){
- const w=+works.value/100,h=+adoption.value/100,l=1-h;
- const dual=w*(h*8+l*1)+(1-w)*-3;
- const custom=w*(h*10+l*-4)+(1-w)*-12;
- const nvidia=-2;
- $('worksOut').textContent=`${works.value}%`;$('adoptionOut').textContent=`${adoption.value}%`;
- $('worksLabel').textContent=`${works.value}%`; $('failsLabel').textContent=`${100-works.value}%`;
- $('highLabel').textContent=`${adoption.value}%`; $('lowLabel').textContent=`${100-adoption.value}%`;
- $('nvidiaEV').textContent=`EV ${nvidia<0?'−':'+'}$${Math.abs(nvidia).toFixed(2)}B`;
- $('dualEV').textContent=`EV ${dual<0?'−':'+'}$${Math.abs(dual).toFixed(2)}B`;
- $('customEV').textContent=`EV ${custom<0?'−':'+'}$${Math.abs(custom).toFixed(2)}B`;
- $('cardNvidiaEV').textContent=`${nvidia<0?'−':'+'}$${Math.abs(nvidia).toFixed(2)}B`;
- $('cardDualEV').textContent=`${dual<0?'−':'+'}$${Math.abs(dual).toFixed(2)}B`;
- $('cardCustomEV').textContent=`${custom<0?'−':'+'}$${Math.abs(custom).toFixed(2)}B`;
- $('customWorksLabel').textContent=`${works.value}%`;
- $('customFailsLabel').textContent=`${100-works.value}%`;
- $('customHighLabel').textContent=`${adoption.value}%`;
- $('customLowLabel').textContent=`${100-adoption.value}%`;
- document.querySelectorAll('.tree-strategy').forEach(c=>c.classList.remove('winner')); document.querySelector('.dual-tree').classList.add('winner');
- if(custom>dual&&custom>nvidia)document.querySelector('.custom-tree').classList.add('winner');
- if(nvidia>dual&&nvidia>custom)document.querySelector('.nvidia-tree').classList.add('winner');
- const largeCapacity=h*8+l*-2;
- const smallCapacity=h*3+l*1;
- const bestWithoutSignal=Math.max(largeCapacity,smallCapacity);
- const perfect=h*8+l*1;
- const information=perfect-bestWithoutSignal;
- $('withoutInfo').textContent=`${bestWithoutSignal<0?'−':'+'}$${Math.abs(bestWithoutSignal).toFixed(2)}B`;
- $('withoutInfoLabel').textContent=`BEST SCALE CHOICE, NO SIGNAL · ${largeCapacity>=smallCapacity?'LARGE':'SMALL'}`;
- $('withInfo').textContent=`+$${perfect.toFixed(2)}B`;
- $('voiValue').textContent=`+$${Math.max(0,information).toFixed(2)}B`;
-}
-[works,adoption].forEach(el=>el.addEventListener('input',updateTree));
-$('resetTree').addEventListener('click',()=>{works.value=75;adoption.value=60;updateTree()});updateTree();
+// 90-day gates
+document.querySelectorAll('.gates button').forEach(button=>button.addEventListener('click',()=>{
+  const on=button.classList.toggle('checked');
+  const span=button.closest('article').querySelector(':scope > span');
+  span.textContent=on?'Passed':'Open';
+  span.style.color=on?'#63d2a1':'#9aa7ba';
+}));
 
-$('optionToggle').addEventListener('click',()=>{$('flexibleView').classList.toggle('revealed');$('optionToggle').querySelector('strong').textContent=$('flexibleView').classList.contains('revealed')?'HIDE FLEXIBILITY':'REVEAL FLEXIBILITY'});
-
-document.querySelectorAll('.gates button').forEach(button=>button.addEventListener('click',()=>{button.classList.toggle('checked');const span=button.closest('article').querySelector(':scope > span');span.textContent=button.classList.contains('checked')?'Met':'Open';span.style.color=button.classList.contains('checked')?'#63d2a1':'#9aa7ba'}));
-
+// Active nav link
 const sections=[...document.querySelectorAll('main section')];
 const links=[...document.querySelectorAll('.nav-link')];
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${entry.target.id}`))}})},{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>observer.observe(s));
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${entry.target.id}`))}})},{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(s=>observer.observe(s));

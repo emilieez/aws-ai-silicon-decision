@@ -1,180 +1,184 @@
-# AWS AI Silicon Decision — Webpage Guide
+# AWS AI Silicon Decision: Webpage Guide
 
-This guide explains the exhibit section by section, including what each interaction means and how the displayed calculations are derived. The main report, [Build, Buy, or Both? AWS's AI Silicon Decision](./Build,%20Buy,%20or%20Both%20AWS's%20AI%20Silicon%20Decision.md), contains the case narrative and references.
+This guide explains the exhibit section by section: what each interaction means and how every displayed number is derived. The page follows the team briefing deck, *Amazon Custom Silicon: a C-suite capital allocation decision under uncertainty*.
 
-## Context: the decision in August 2023
+**Data disclaimer.** All model figures (policy cash flows, scenario probabilities, NPVs, Monte Carlo results, risk tolerances) are synthetic teaching values from the team workbook. They are not Amazon forecasts or Amazon internal data. Facts in the opening section and the history timeline are public and linked on the page.
 
-The opening section presents the case as a decision AWS leadership faced in August 2023—not as a decision made with knowledge of later outcomes. The three pressures are supply constraints, the cost of buying accelerators from Nvidia, and AWS's slowing growth. The recommendation is to continue offering Nvidia while developing custom silicon and securing an anchor customer.
+## Context: the decision in November 2026
 
-The dual-track approach is a hedge: AWS retains access to the established GPU ecosystem while creating another source of compute. An anchor customer can make demand less uncertain during the expensive early generations. “Illustrative” values elsewhere on the page are assumptions for analysis; AWS does not publish the relevant chip-generation costs.
+The page is framed as a simulated AWS investment committee in November 2026. AWS already sells Nvidia GPU instances and builds its own Trainium chips, so the question is not whether to make custom silicon. It is how to split new AI-accelerator capital for 2027–2031.
 
-## 1. Engineering economics: the volume threshold
+Three public facts set the stakes (from the Amazon Q3 2026 earnings release): AWS Q3 2026 sales of $45.98B (+39% year over year), AWS operating income of $17.77B, and Amazon consolidated trailing free cash flow of −$42.4B. The free-cash-flow figure is company-wide, not AWS-only.
 
-### What the controls mean
+**Recommendation:** approve Policy C (adaptive dual-track) as the direction and authorize a 90-day validation. Do not release the full $3.48B initial capital now.
 
-- **Fixed cost per generation:** the assumed up-front chip design, software, and program cost.
-- **GPU-equivalent 4-year cost:** the assumed total cost of an equivalent accelerator over four years. The case uses $50,000 as an illustrative estimate.
-- **Custom-chip saving:** the assumed fraction saved per deployed custom accelerator compared with the GPU-equivalent.
-- **Chips deployed:** the volume over which those per-chip savings accumulate.
+## 1. How we got here (history timeline)
 
-Scenario buttons load example assumptions. “Project Rainier” uses about 500,000 chips as the later reported deployment scale; the 40% saving remains an illustrative model assumption, not a measured Rainier saving.
+Public, cited events:
 
-### Calculations
+| Date | Event |
+|---|---|
+| Jan 2015 | Amazon buys Annapurna Labs (~$350M) |
+| Dec 2019 | Inferentia ships in EC2 Inf1 |
+| Oct 2022 | Trainium (Trn1) generally available |
+| Sep 2023 – Nov 2024 | Amazon invests $8B in Anthropic in stages |
+| Dec 2024 | Trainium2: 30–40% better price-performance than comparable GPU instances (an AWS claim; the shareholder letter says ~30%) |
+| Jun 2025 | AWS cuts Nvidia H100 instance prices by up to 45% |
+| Oct 2025 | Project Rainier live: ~500,000 Trainium2 chips, $11B Indiana campus |
+| Dec 2025 | Trainium3 UltraServers available |
+| Apr 2026 | Amazon chips business passes a $20B annual run rate |
 
-Let:
+The callout explains why the captive customer mattered: each chip generation has a large fixed design and software cost, so deployed volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. The same dependence is now a risk, which is why losing an anchor customer is part of the Shock future.
 
-- \(F\) = fixed generation cost in dollars
-- \(C\) = GPU-equivalent cost per chip
-- \(s\) = custom-chip saving rate
-- \(Q\) = chips deployed
+## 2. The choice: three policies, three futures
 
-Then:
+**Policies** (what AWS controls), defined by custom-chip share of new capacity:
+
+- **A, GPU-led:** 20% custom throughout.
+- **B, Custom-first:** 70% custom throughout.
+- **C, Adaptive dual-track:** 35% custom in 2027 with a pilot, then 70% after a positive pilot signal or 10% after a negative one.
+
+**Futures** (what AWS does not control), with synthetic probabilities:
+
+- **Scale (32%):** high demand, high utilization, favorable custom adoption.
+- **Mixed (38%):** moderate growth, uneven adoption, margin pressure.
+- **Shock (30%):** weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.
+
+Clicking a policy card updates the detail panel with where it wins, its worst-future NPV, and its decision rule. The cards are presentation aids; they do not change any calculation.
+
+## 3. Engineering economics: payoff matrix, scorecard and sensitivity
+
+### Payoff matrix (NPV by future, $B, 10% discount rate)
+
+| Policy | Scale 32% | Mixed 38% | Shock 30% |
+|---|---|---|---|
+| A GPU-led | +11.54 | +5.92 | −0.53 |
+| B Custom-first | +15.34 | +4.95 | −3.72 |
+| C Adaptive | +14.61 | +5.00 | −1.70 |
+
+Expected NPV is the probability-weighted average:
 
 \[
-\text{Saving per chip}=C\times s
+E[\text{NPV}] = 0.32\,\text{NPV}_{\text{Scale}} + 0.38\,\text{NPV}_{\text{Mixed}} + 0.30\,\text{NPV}_{\text{Shock}}
+\]
+
+- A: 0.32(11.54) + 0.38(5.92) + 0.30(−0.53) = 3.693 + 2.250 − 0.159 = **5.78** (workbook 5.785, shown as 5.79)
+- B: 0.32(15.34) + 0.38(4.95) + 0.30(−3.72) = 4.909 + 1.881 − 1.116 = **5.67** (workbook 5.671)
+- C: 0.32(14.61) + 0.38(5.00) + 0.30(−1.70) = 4.675 + 1.900 − 0.510 = **6.07** (workbook 6.067)
+
+The rounded matrix reproduces the workbook within $0.01B. The static tables show the workbook values; the live lab computes from the rounded matrix.
+
+B wins in Scale; A wins in Mixed and Shock; C wins on expected NPV. C leads A by $0.28B and B by $0.40B, which is modest against about $6B of value.
+
+### Financial scorecard (synthetic, five years)
+
+| Metric | A | B | C |
+|---|---|---|---|
+| Initial capital | $3.14B | $3.71B | $3.48B |
+| Total 5-year capital | $6.30B | $6.70B | $6.73B |
+| EBITDA | $17.96B | $19.05B | $19.47B |
+| Expected NPV | $5.79B | $5.67B | $6.07B |
+| Five-year cash ROI | 143.1% | 138.7% | 144.7% |
+| IRR (expected cash flows) | 61.2% | 49.1% | 53.9% |
+| Expected payback | 1.7 yrs | 2.1 yrs | 2.0 yrs |
+
+Cash ROI is undiscounted five-year net cash profit divided by total five-year capex. IRR is computed on the probability-weighted cash-flow stream. A high IRR can sit beside a lower NPV because investment size and timing differ. EBITDA is not cash flow.
+
+### Sensitivity lab: P(Shock)
+
+The slider sets s = P(Shock) from 0% to 68%. P(Scale) stays at 32% and P(Mixed) = 0.68 − s. For each policy:
+
+\[
+E[\text{NPV}](s) = 0.32\,\text{NPV}_{\text{Scale}} + (0.68 - s)\,\text{NPV}_{\text{Mixed}} + s\,\text{NPV}_{\text{Shock}}
+\]
+
+The bars, the winner label, and the C − A and C − B gaps update live.
+
+**Crossover.** B and C tie where
+
+\[
+0.32(15.34 - 14.61) + (0.68 - s)(4.95 - 5.00) + s(-3.72 + 1.70) = 0
+\quad\Rightarrow\quad
+s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 10.1\%
+\]
+
+The team workbook, using unrounded NPVs, gives 9.8%. Below the crossover B has the higher expected NPV; above it C does. A never overtakes C on this slider: C − A = 0.357 − 0.25s, which stays positive from 0.36 at s = 0 to 0.19 at s = 68%.
+
+At s = 5%: A 7.40, B 7.84, C 7.74 (B leads). At s = 30%: A 5.78, B 5.67, C 6.07.
+
+## 4. Risk and risk attitude
+
+### Monte Carlo (12,000 paired synthetic trials)
+
+| Measure | A | B | C |
+|---|---|---|---|
+| P(NPV < 0) | 19.4% | 29.5% | 25.2% |
+| 10th percentile NPV | −$1.58B | −$4.91B | −$2.78B |
+| 90th percentile NPV | +$13.35B | +$17.10B | +$16.51B |
+
+Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.
+
+### Certainty equivalents
+
+With exponential utility \(U(x) = -e^{-x/R}\), the certainty equivalent of each policy is
+
+\[
+CE = -R \ln \sum_i p_i\, e^{-\text{NPV}_i / R}
+\]
+
+using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means more risk aversion; as R grows, CE approaches expected NPV.
+
+| R | A | B | C | Preferred |
+|---|---|---|---|---|
+| $10B | 4.66 | 3.07 (workbook 3.06) | 4.15 | A |
+| $50B | 5.56 | 5.11 | 5.65 | C |
+
+The toggle buttons set R to $10B or $50B; the slider covers $5B–$100B. The badge shows whether risk aversion flips the choice away from the expected-NPV winner. These R values are illustrative; the committee's real risk tolerance has not been elicited and must be before anyone calls a policy the risk-adjusted optimum.
+
+## 5. Real option and value of information
+
+Policy B locks in 70% custom. Policy C starts at 35% with a pilot, then moves to 70% after a positive signal or 10% after a negative one. The reveal button shows C's path. Compared with B, C gives up 15.34 − 14.61 = $0.73B in Scale to reduce the Shock loss by −1.70 − (−3.72) = $2.02B.
+
+**Probability of a positive pilot signal.** The signal is noisy: P(positive | Scale) = 0.90, P(positive | Mixed) = 0.45, P(positive | Shock) = 0.10.
+
+\[
+P(\text{positive}) = 0.32(0.90) + 0.38(0.45) + 0.30(0.10) = 0.288 + 0.171 + 0.030 = 0.489
+\]
+
+so P(negative) = 0.511.
+
+**Expected value of perfect information (EVPI).** If the future were known before choosing, AWS would pick B in Scale, A in Mixed and A in Shock:
+
+\[
+0.32(15.34) + 0.38(5.92) + 0.30(-0.53) = 4.909 + 2.250 - 0.159 = 7.00
 \]
 
 \[
-\text{Break-even volume}=\frac{F}{C\times s}
+\text{EVPI} = 7.00 - 6.07 = \$0.93\text{B}
 \]
 
-At the starting assumptions:
+EVPI is a ceiling on the gross value of perfect information, not a pilot budget and not the value of the imperfect pilot. Information is worth buying only if it can change the action: matched unit economics, workload eligibility, contract exposure and switching cost.
 
-\[
-\$50{,}000\times40\%=\$20{,}000\text{ saved per chip}
-\]
+## 6. Case questions
 
-\[
-\frac{\$3{,}000{,}000{,}000}{\$20{,}000}=150{,}000\text{ chips}
-\]
+1. **Microsoft comparison:** same real-options logic. Microsoft partners with OpenAI and builds Maia; AWS buys Nvidia and builds Trainium. Both pay to keep a switch option, which is Policy C.
+2. **Captive customer:** Anthropic and Project Rainier supplied the volume that fixed-cost chip programs need. Going forward, that dependence is the concentration risk in the Shock future.
+3. **Meta signal:** an outside buyer with its own chip program choosing AWS silicon is stronger evidence than internal use.
+4. **"Half the cost" vs CUDA:** not enough alone. Porting effort, software maturity and guaranteed capacity matter as much, which is why custom adoption is uncertain in all three futures.
+5. **When to cut Nvidia:** workload by workload, once validated economics pass the 90-day gates, and never to zero (Policy C, not B).
 
-At 250,000 chips, modeled savings are \(250{,}000\times\$20{,}000=\$5.0\) billion. Subtracting the $3.0 billion fixed cost gives **+$2.0 billion before switching and other excluded costs**. The volume margin is \(250{,}000-150{,}000=100{,}000\) chips.
+**Fact-check:** the case says Meta adopted Trainium. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The answer to Q3 holds either way.
 
-The chart compares deployed volume with the break-even threshold. Above it, the simplified model's accumulated savings exceed fixed cost; below it, they do not. This is not a full NPV or total-cost-of-ownership analysis.
+## 7. Decision request: 90-day plan
 
-## 2. Strategy cards: compare expected value and trade-offs
+- **Days 0–30, validate the inputs:** CFO and AWS finance reconcile demand, price, capex and contracted commitments.
+- **Days 30–60, test the economics:** matched cost per workload; portability, capacity and switching costs.
+- **Days 60–90, release by gates:** recompute NPV and risk under an agreed risk tolerance; stage spending only if thresholds pass.
 
-The three displayed strategies are:
+Clicking a gate marks it passed. The gates start open and are display aids; they do not verify evidence. They are proposed case-study criteria, not Amazon policy.
 
-- **Nvidia only:** retains the mature performance and software ecosystem, but remains exposed to Nvidia pricing and supply.
-- **Dual-track + anchor:** keeps Nvidia while developing custom silicon with guaranteed early demand.
-- **All-in custom:** offers more upside if the chips succeed and adoption is high, but has the largest modeled failure loss.
-
-**Expected NPV** is the probability-weighted average of the modeled outcomes. A positive expected value does not guarantee a positive result in any particular scenario.
-
-### Illustrative expected-value calculations
-
-**Nvidia only**
-
-\[
-0.50(-\$4B)+0.50(\$0B)=-\$2.0B
-\]
-
-**Dual-track**
-
-\[
-0.75[0.60(\$8B)+0.40(\$1B)]+0.25(-\$3B)=+\$3.15B
-\]
-
-**All-in custom**
-
-\[
-0.75[0.60(\$10B)+0.40(-\$4B)]+0.25(-\$12B)=+\$0.30B
-\]
-
-These are illustrative decision-tree values, not AWS-issued forecasts. The card bars are qualitative visual cues, not inputs to the expected-value calculations. In order, they sketch performance, cost efficiency, supply resilience, and execution risk; higher execution risk is unfavorable.
-
-## 3. Decision analysis: probabilities, outcomes, and information value
-
-The tree separates a decision AWS controls (its sourcing strategy) from uncertain outcomes (supply squeeze, technical success, and adoption). The probability controls change the modeled chance that the chip works and, if it works, the chance of high adoption. Low adoption is the complement: \(1-P(\text{high adoption})\).
-
-For any strategy:
-
-\[
-\text{Expected value}=\sum_i P(\text{outcome}_i)\times\text{NPV}_i
-\]
-
-For dual-track, at the default probabilities:
-
-\[
-0.75[0.60(\$8B)+0.40(\$1B)]+0.25(-\$3B)=+\$3.15B
-\]
-
-### Why the value-of-information example is separate
-
-The value-of-information strip is about a **later capacity decision, conditional on the chip working**. It compares two capacity choices:
-
-- Large capacity: +$8B with high adoption; −$2B with low adoption.
-- Small capacity: +$3B with high adoption; +$1B with low adoption.
-
-At 60% high adoption, without a signal AWS selects the capacity choice with the greater expected payoff:
-
-\[
-\text{Large}=0.60(\$8B)+0.40(-\$2B)=\$4.0B
-\]
-\[
-\text{Small}=0.60(\$3B)+0.40(\$1B)=\$2.2B
-\]
-
-If adoption were known before choosing capacity, the high-adoption case gets the large payoff and the low-adoption case gets the small payoff:
-
-\[
-\text{With signal}=0.60(\$8B)+0.40(\$1B)=\$5.2B
-\]
-\[
-\text{Value of information}=\$5.2B-\max(\$4.0B,\$2.2B)=\$1.2B
-\]
-
-The adoption slider recalculates those values. The chip-works slider affects strategy expected values but not this conditional capacity calculation. This distinction prevents treating the $1.2B information value as the difference between the dual-track strategy's expected NPV and the signal-assisted scale payoff.
-
-## 4. Real options: the option to wait and scale
-
-The static view treats the capacity investment as immediate and irreversible:
-
-\[
-\text{Static NPV}=\$6.0B-\$7.0B=-\$1.0B
-\]
-
-It therefore suggests not scaling immediately. The real-options view allows AWS to wait for demand information and exercise only when the projected savings justify the $7.0 billion commitment. The option to avoid investing in weak-demand outcomes has value.
-
-The exhibit uses an illustrative two-step binomial model with \(S_0=\$6.0B\), \(K=\$7.0B\), annual volatility \(\sigma=50\%\), decision horizon \(T=2\) years, and risk-free rate \(r=4.5\%\). Each step is one year:
-
-\[
-u=e^{\sigma\sqrt{\Delta t}}=e^{0.5}=1.649,\quad d=1/u=0.607
-\]
-\[
-p=\frac{e^{r\Delta t}-d}{u-d}\approx0.422
-\]
-
-At year two, the savings values are \(S_0u^2\approx\$16.3B\), \(S_0ud=\$6.0B\), and \(S_0d^2\approx\$2.2B\). The exercise payoff in each branch is:
-
-\[
-\max(S-K,0)
-\]
-
-Only the high branch has a positive terminal exercise payoff: about \(\$16.3B-\$7.0B=\$9.3B\). Discounting expected option payoffs backward through the tree gives approximately **+$1.5B** today. This is an option valuation under the stated assumptions, not a reported AWS valuation.
-
-## 5. The reveal: forecast versus later outcome
-
-The final section switches from the August 2023 decision frame to subsequent reported outcomes. The 150,000-chip point is the illustrative break-even threshold from Section 1. The roughly 500,000 chips at Project Rainier and the $20B+ annual run rate are later case-reported figures, not outputs of the break-even model.
-
-The simple volume comparison is:
-
-\[
-500{,}000-150{,}000=350{,}000\text{ chips above modeled break-even}
-\]
-
-This does not establish actual project profitability: the exhibit does not know AWS's actual costs, utilization, savings per chip, or full switching and operating costs.
-
-The four evidence gates turn the recommendation into a staged rule:
-
-- **Economics:** verify at least 30% savings per completed workload after porting costs.
-- **Performance:** meet service targets for relevant workloads.
-- **Adoption:** see continuing paid use outside Amazon.
-- **Supply:** avoid replacing Nvidia dependence with another single point of failure.
-
-The gate controls are presentation aids. Clicking one changes its displayed status; it does not verify the underlying evidence. The page starts with three gates marked met and supply open to emphasize that the supply question remains unresolved.
+What would reverse the choice: P(Shock) below about 10% (favors B), a committee as risk averse as R ≈ $10B (favors A), or validated unit economics that replace the synthetic numbers.
 
 ## Using the exhibit in a presentation
 
-Use the slides for the narrative and the webpage for the calculations. Begin with the 2023 context, use the break-even controls to show the effect of volume and savings, then discuss the strategy tree and scale-specific information value. Reveal the real-options estimate only when explaining why waiting can be valuable. End by comparing the 2023 threshold with later reported demand, while keeping modeled assumptions separate from historical facts.
+Use the slides for the narrative and the webpage for live what-ifs. Two moments work best: move the P(Shock) slider below 10% to show B overtaking C, and switch R from $50B to $10B to show A becoming preferred. Both make the point that the recommendation depends on probabilities and risk attitude the committee must own.
