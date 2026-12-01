@@ -10,7 +10,7 @@ This guide explains the exhibit section by section: what each interaction does a
 |---|---|
 | Opening | "Which policy would you fund?" pick (saved in your browser) |
 | 01 How we got here | — |
-| 02 Decision frame | Decision-or-uncertainty chips · working assumptions |
+| 02 Decision frame | Examples of what AWS controls vs what is uncertain · working assumptions |
 | 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
 | 04 Engineering economics | Cash-flow chart (annual / cumulative toggle) · model assumptions, definitions and limitations |
 | 05 Risk | Downturn odds · Risk appetite · Both together (winner map) |
@@ -28,7 +28,7 @@ This guide explains the exhibit section by section: what each interaction does a
 - **Glossary tooltips:** the first use of each technical term (GPUs, Trainium, CUDA, NPV, EBITDA, IRR, ROI, payback, hyperscalers, anchor customer, Monte Carlo, certainty equivalent, EVPI, Bayes' rule, TSMC and others) has a dotted underline; hover or tap it for a plain-English definition.
 - **Consistent colors:** A is always orange, B purple and C blue, in tables, bars, the winner map and the cash-flow chart. A star marks the preferred policy in each live panel.
 - **Takeaways** ("In short", "Reading the map") sit above the densest blocks.
-- **Optional detail is folded:** the decision-or-uncertainty quiz and the five-rules walkthrough open on click.
+- **Optional detail is folded:** the five-rules walkthrough and the calculation notes open on click.
 
 ## Opening: the decision in November 2026
 
@@ -36,9 +36,7 @@ A simulated AWS investment committee decides how to split new AI-chip capital fo
 
 **Recommendation:** approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.
 
-**The 60-second version.** A short box under the ask summarizes the recommendation, why, the catch and the ask.
-
-**The ask.** A box under the recommendation lists what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.
+**The brief.** One block under the opening gives the recommendation, why, the catch, and what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.
 
 **Your pick.** Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
 
@@ -63,7 +61,7 @@ The callout explains why the captive customer mattered: each chip generation has
 
 ## 02. Decision frame
 
-Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.
+Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Below them, eight example items are listed in two groups: what AWS controls and what is uncertain.
 
 **Working assumptions** (from the team's tasking): find the top three ways to expand AI compute within 12–18 months, judged on price, development time and scalability; vetting covered other hyperscalers' strategies, supply-chain constraints and the 3–5-year demand signal; no internal Amazon data (public data frames the decision, validation supplies unit economics); Amazon takes a high-investment, medium-risk posture relative to other hyperscalers, so the Risk section tests cautious and bold committees.
 
@@ -74,7 +72,7 @@ The three futures are defined first, then the policies. A note explains there is
 - **A, GPU-led:** 20% custom throughout; prioritizes commercial accelerators (Nvidia, AMD). **B, Custom-first:** 70% throughout. **C, Adaptive:** 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.
 - **Futures:** Scale 32%, Mixed 38%, Shock 30% (Shock includes loss of an anchor customer, CUDA lock-in and TSMC disruption).
 
-Clicking a card shows that policy's NPV in each future as bars (★ marks the futures it wins; negative values are orange), its strengths and its decision rule, and outlines its row in the payoff matrix. Cards don't change any calculation.
+Clicking a card shows that policy's NPV in each future as bars, with a "How these NPVs are calculated" link that opens the calculation notes in the economics section, (★ marks the futures it wins; negative values are orange), its strengths and its decision rule, and outlines its row in the payoff matrix. Cards don't change any calculation.
 
 ## 04. Engineering economics
 
@@ -199,7 +197,7 @@ At s = 5%: A 7.40, B 7.84, C 7.74 (B leads). At s = 30%: A 5.78, B 5.67, C 6.07.
 
 ### Both together: winner map
 
-A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current risk-appetite and downturn-odds settings; clicking a cell moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.
+A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current risk-appetite and downturn-odds settings; clicking a cell (or using the arrow keys and Enter) moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.
 
 ## 06. Real options and value of information
 

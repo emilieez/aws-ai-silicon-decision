@@ -49,13 +49,12 @@ function renderPick(animate){
 }
 pickButtons.forEach(b=>b.addEventListener('click',()=>{state.pick=b.dataset.pick;store.set('silicon-pick',state.pick);renderPick(true);renderVerdict();}));
 
-// ---------- Frame sorter ----------
-const chips=[...document.querySelectorAll('#frameChips button')];
-chips.forEach(c=>c.addEventListener('click',()=>{
-  if(c.classList.contains('revealed'))return;
-  c.classList.add('revealed',c.dataset.kind);
-  c.insertAdjacentHTML('beforeend',`<em>${c.dataset.kind==='control'?'We control':'Uncertain'}</em>`);
-  $('sortScore').textContent=`${chips.filter(x=>x.classList.contains('revealed')).length} / ${chips.length} revealed`;
+// ---------- Links that open a folded panel before jumping to it ----------
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{
+  const d=$(a.dataset.open); if(!d)return;
+  e.preventDefault(); d.open=true;
+  d.scrollIntoView({behavior:'smooth',block:'start'});
+  d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
 }));
 
 // ---------- Policy cards + per-future bars + matrix highlight ----------
@@ -177,22 +176,41 @@ map.style.gridTemplateColumns=`44px repeat(${MAP_R.length},1fr)`;
 map.innerHTML='<div class="corner"></div>'+MAP_R.map(r=>`<div class="mh">${r>=1e6?'∞':r}</div>`).join('')+
   MAP_S.map(s=>`<div class="mh row">${s}%</div>`+MAP_R.map(r=>{
     const p=probsFor(s/100), w=best({A:ce(NPV.A,p,r),B:ce(NPV.B,p,r),C:ce(NPV.C,p,r)});
-    return `<div class="cell ${w}" data-s="${s}" data-r="${r}" title="${s}% chance of Shock, R ${r>=1e6?'risk-neutral':'$'+r+'B'}: ${NAMES[w]}">${w}</div>`;
+    const lbl=`${s}% chance of Shock, ${r>=1e6?'risk-neutral':'risk tolerance $'+r+'B'}: ${NAMES[w]} wins`;
+    return `<div class="cell ${w}" role="button" tabindex="-1" aria-label="${lbl}" data-s="${s}" data-r="${r}" title="${lbl}">${w}</div>`;
   }).join('')).join('');
 const near=(arr,v)=>arr.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 function renderMap(){
   const s=state.shock, R=state.R, p=probsFor(s);
   const w=best({A:ce(NPV.A,p,R),B:ce(NPV.B,p,R),C:ce(NPV.C,p,R)});
   const ns=near(MAP_S,s*100), nr=near(MAP_R.slice(0,-1),R);
-  map.querySelectorAll('.cell').forEach(c=>c.classList.toggle('here',+c.dataset.s===ns&&+c.dataset.r===nr));
+  const focusInMap=map.contains(document.activeElement);
+  map.querySelectorAll('.cell').forEach(c=>{
+    const here=+c.dataset.s===ns&&+c.dataset.r===nr;
+    c.classList.toggle('here',here);
+    if(!focusInMap)c.tabIndex=here?0:-1;  // roving tabindex: one tab stop for the whole map
+    c.setAttribute('aria-pressed',here);
+  });
   $('mapWinner').textContent=NAMES[w];
   $('mapWhere').textContent=`${Math.round(s*100)}% chance of Shock · R $${R}B`;
 }
-map.addEventListener('click',e=>{
-  const c=e.target.closest('.cell'); if(!c)return;
+function chooseCell(c){
   shock.value=c.dataset.s; if(+c.dataset.r<1e6) riskTol.value=c.dataset.r;
   updateSensitivity();
+}
+map.addEventListener('click',e=>{const c=e.target.closest('.cell'); if(c)chooseCell(c);});
+// Keyboard: arrows move between cells, Enter or Space selects
+map.addEventListener('keydown',e=>{
+  const c=e.target.closest('.cell'); if(!c)return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseCell(c);c.focus();return;}
+  const si=MAP_S.indexOf(+c.dataset.s), ri=MAP_R.indexOf(+c.dataset.r);
+  const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]; if(!mv)return;
+  e.preventDefault();
+  const ns=MAP_S[Math.min(MAP_S.length-1,Math.max(0,si+mv[0]))], nr=MAP_R[Math.min(MAP_R.length-1,Math.max(0,ri+mv[1]))];
+  const next=map.querySelector(`.cell[data-s="${ns}"][data-r="${nr}"]`);
+  if(next){map.querySelectorAll('.cell').forEach(x=>x.tabIndex=-1);next.tabIndex=0;next.focus();}
 });
+map.addEventListener('focusout',e=>{if(!map.contains(e.relatedTarget))renderMap();});
 
 // ---------- Pilot signal explorer (Bayes) ----------
 const sigButtons=[...document.querySelectorAll('[data-signal]')];

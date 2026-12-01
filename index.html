@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="topbar">
@@ -57,24 +57,29 @@
           <div class="call-links"><a href="#choice">See your policy's numbers ↓</a><a href="#verdict">Jump to the verdict ↓</a></div>
         </div>
       </div>
-      <div class="recommendation"><span>OUR RECOMMENDATION</span><strong>Approve Policy C (adaptive: both chip types, rebalanced after a pilot) + a 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
-      <div class="ask">
-        <span class="kicker">WHAT WE NEED FROM THE COMMITTEE TODAY</span>
-        <ol>
-          <li><b>Approve Policy C</b> (adaptive dual-track) as the direction.</li>
-          <li><b>Authorize a 90-day validation</b>, owned by the CFO and AWS finance, with three gates.</li>
-          <li><b>Decide within one week of this briefing.</b> No capital moves until the gates pass.</li>
-        </ol>
-        <a class="ask-cta" href="#plan">Run the decision yourself ↓</a>
-      </div>
-      <div class="summary60">
-        <span class="kicker">THE 60-SECOND VERSION</span>
-        <ul>
-          <li><b>Recommendation:</b> Policy C, buying both kinds of chips and shifting the mix after a 2027 pilot.</li>
-          <li><b>Why:</b> it has the highest expected value ($6.07B), but only $0.28B ahead of A.</li>
-          <li><b>The catch:</b> A loses less in a downturn. A cautious committee (R below about $33B) should prefer A; if a downturn is nearly ruled out, B wins.</li>
-          <li><b>The ask:</b> approve the direction and a 90-day check. No money moves until three gates pass.</li>
-        </ul>
+      <div class="brief">
+        <div class="brief-rec">
+          <span class="kicker light">OUR RECOMMENDATION</span>
+          <strong>Approve Policy C, the adaptive dual-track: buy both kinds of chips and shift the mix after a 2027 pilot.</strong>
+          <small>Approve the direction and a 90-day check, not the full $3.48B. No money moves until three gates pass.</small>
+        </div>
+        <div class="brief-cols">
+          <div>
+            <span class="kicker">WHY</span>
+            <p>C has the highest expected value ($6.07B), but only $0.28B ahead of A.</p>
+            <span class="kicker">THE CATCH</span>
+            <p>A loses less in a downturn. A cautious committee (R below about $33B) should prefer A; if a downturn is nearly ruled out, B wins.</p>
+          </div>
+          <div>
+            <span class="kicker">WHAT WE NEED FROM YOU TODAY</span>
+            <ol>
+              <li><b>Approve Policy C</b> as the direction.</li>
+              <li><b>Authorize the 90-day validation</b>, owned by the CFO and AWS finance.</li>
+              <li><b>Decide within one week</b> of this briefing.</li>
+            </ol>
+            <a class="ask-cta" href="#plan">Run the decision yourself ↓</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -111,20 +116,17 @@
         <article><small>WHAT WE DON'T CONTROL</small><p>Demand, price competition, supplier terms, customer adoption, supply shocks</p></article>
         <article><small>NON-NEGOTIABLES</small><p>Service quality, capacity availability, compliance, capital discipline</p></article>
       </div>
-      <details class="sorter fold">
-        <summary class="sorter-head"><strong>Optional quick check: decision or uncertainty?</strong><span id="sortScore">0 / 8 revealed</span></summary>
-        <p class="panel-note">Click each item to reveal whether AWS controls it.</p>
-        <div class="chip-row" id="frameChips">
-          <button data-kind="control">Custom-chip share target</button>
-          <button data-kind="uncertain">AI compute demand</button>
-          <button data-kind="control">Stage gates before spending</button>
-          <button data-kind="uncertain">Nvidia's pricing</button>
-          <button data-kind="control">Contract flexibility</button>
-          <button data-kind="uncertain">Customers porting off CUDA</button>
-          <button data-kind="uncertain">TSMC supply disruption</button>
-          <button data-kind="control">Timing of the investment</button>
+      <div class="sorter static">
+        <strong>Examples from this decision</strong>
+        <div class="split-chips">
+          <div><small>WE CONTROL</small>
+            <div class="chip-row"><span class="chip control">Custom-chip share target</span><span class="chip control">Stage gates before spending</span><span class="chip control">Contract flexibility</span><span class="chip control">Timing of the investment</span></div>
+          </div>
+          <div><small>UNCERTAIN</small>
+            <div class="chip-row"><span class="chip uncertain">AI compute demand</span><span class="chip uncertain">Nvidia's pricing</span><span class="chip uncertain">Customers porting off CUDA</span><span class="chip uncertain">TSMC supply disruption</span></div>
+          </div>
         </div>
-      </details>
+      </div>
       <div class="assumptions">
         <strong>Our working assumptions</strong>
         <ul>
@@ -189,6 +191,7 @@
           <div class="fb-row"><span>Scale</span><div class="fb-track"><i></i></div><b>—</b></div>
           <div class="fb-row"><span>Mixed</span><div class="fb-track"><i></i></div><b>—</b></div>
           <div class="fb-row"><span>Shock</span><div class="fb-track"><i></i></div><b>—</b></div>
+          <a class="calc-link" href="#calc" data-open="calc">How these NPVs are calculated ↓</a>
         </div>
         <div><small>WHERE IT WINS</small><p id="detailWhy"></p></div>
         <div><small>DECISION RULE</small><strong id="detailRule"></strong></div>
@@ -252,8 +255,9 @@
         <p class="micro-note" id="cfNote">A invests least in 2026 and gets its money back first, which lifts its IRR. B and C invest more but earn more in later years, which is what NPV rewards.</p>
       </div>
 
-      <details class="calculation-note">
-        <summary>Model assumptions, metric definitions and limitations</summary>
+      <details class="calculation-note" id="calc">
+        <summary>How the NPVs are calculated: model assumptions, metric definitions and limitations</summary>
+        <p><strong>From cash flows to NPV.</strong> For each policy and each future, the team's model projects five years (2027–2031) of revenue, cash operating costs, taxes and capital spending, starting from the initial investment at the end of 2026. Free cash flow each year = revenue − cash operating costs − 24% cash tax on operating profit − capital spending (growth, refresh and switching), plus a 35% residual recovery in 2031. NPV = the 2026 investment plus each year's free cash flow discounted at 10%. That gives the nine numbers in the payoff table (three policies × three futures); expected NPV weights them 32 / 38 / 30%.</p>
         <div class="table-wrap appendix-table">
           <table class="scorecard">
             <thead><tr><th>Policy lever (synthetic)</th><th>A · GPU-led</th><th>B · Custom-first</th><th>C · Adaptive</th></tr></thead>
@@ -369,12 +373,12 @@
         <div class="map-copy">
           <strong>Who wins depends on where the committee stands</strong>
           <p class="takeaway small"><b>Reading the map:</b> C wins across most of it. A wins only for cautious committees (left side); B wins only if a downturn is nearly ruled out (top rows).</p>
-          <p>Each cell shows the policy with the highest certainty equivalent for that chance of Shock and risk tolerance. The ring marks your current risk appetite and downturn odds; click any cell to jump there.</p>
+          <p>Each cell shows the policy with the highest certainty equivalent for that chance of Shock and risk tolerance. The ring marks your current risk appetite and downturn odds; click any cell (or use the arrow keys and Enter) to jump there.</p>
           <div class="legend"><span class="lg A">A · GPU-led</span><span class="lg B">B · Custom-first</span><span class="lg C">C · Adaptive</span></div>
           <div class="map-now"><small>AT YOUR SETTINGS</small><strong id="mapWinner">C · Adaptive</strong><span id="mapWhere">P(Shock) 30% · R $50B</span></div>
         </div>
         <div class="map-grid-wrap">
-          <div class="map-grid" id="winnerMap" role="img" aria-label="Winning policy by chance of Shock and risk tolerance"></div>
+          <div class="map-grid" id="winnerMap" role="group" aria-label="Winning policy by chance of Shock and risk tolerance. Use the arrow keys to move and Enter to select."></div>
           <div class="map-xlabel">Risk tolerance R ($B) → bolder</div>
           <div class="map-ylabel">Chance of Shock ↓</div>
         </div>
@@ -625,6 +629,6 @@
     <span><a href="guide.html">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
