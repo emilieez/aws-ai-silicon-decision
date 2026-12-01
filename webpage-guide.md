@@ -8,7 +8,7 @@ This guide explains the exhibit section by section: what each interaction does a
 
 | Page section | Interaction |
 |---|---|
-| Opening | "Which policy would you fund?" pick (saved in your browser) |
+| Opening | optional starting-point pick (saved in your browser) |
 | 01 How we got here | — |
 | 02 Decision frame | Examples of what AWS controls vs what is uncertain · working assumptions |
 | 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
@@ -17,8 +17,8 @@ This guide explains the exhibit section by section: what each interaction does a
 | 06 Real options & information | Pilot-signal explorer (Bayes) |
 | 07 Decision quality & readiness | Five-rules stepper · readiness spider with "what the 90 days fixes" |
 | 08 Trade-off synthesis | Priority picker |
-| 09 Likely questions (after the decision) | — |
-| 10 Decision request | Committee simulator (three gates with inputs) · "Your call vs the committee" |
+| 09 Discussion questions (after the decision) | — |
+| 10 Decision request | Committee simulator (three gates with inputs) · "Your starting point vs the result" |
 
 ## Reading aids for newcomers
 
@@ -38,7 +38,7 @@ A simulated AWS investment committee decides how to split new AI-chip capital fo
 
 **The brief.** One block under the opening gives the recommendation, why, the catch, and what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.
 
-**Your pick.** Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
+**Starting point.** Visitors can optionally choose A, B or C before reading, as a reference point rather than a commitment; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the comparison), a "Starting point" chip appears in the top bar, and the policy is labelled "Starting point" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the result of the simulator in section 10.
 
 ## 01. How we got here (history timeline)
 
@@ -290,7 +290,7 @@ Each gate shows an owner and due day: gate 1 CFO + AWS finance (day 30), gate 2 
 
 Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" finds the nearest chance of Shock and risk tolerance at which the leading policy changes, by bisection (for example, at 30% and $50B: a chance of Shock below about 6.6% would favor B; a risk tolerance below about $33B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.
 
-**Your call vs the committee** compares the visitor's opening pick with the committee's decision, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.
+**Your starting point vs the result** compares the visitor's optional starting point with the result of the gates, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.
 
 The thresholds are the team's proposed criteria (the same maturity triggers as case question 5), not Amazon policy.
 

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +22,7 @@
       <a href="#risk" class="nav-link" data-group="risk option">Risk &amp; options</a>
       <a href="#plan" class="nav-link" data-group="quality tradeoffs plan questions sources">Decide</a>
     </nav>
-    <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>YOUR PICK</small><b id="pickChipName">—</b></a>
+    <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>STARTING POINT</small><b id="pickChipName">—</b></a>
   </header>
 
   <div class="synth-banner" role="note"><b>Classroom simulation.</b> Public facts are cited and linked. Every policy cost, probability, NPV and simulation result is a <b>synthetic teaching value</b>, marked <span class="synth">SYNTHETIC</span> below, not an Amazon forecast or internal data.</div>
@@ -46,15 +46,15 @@
         <article><span>03</span><div><small>CHOICE</small><strong>Both paths already exist</strong><p>AWS sells <a href="https://aws.amazon.com/nvidia/">Nvidia instances</a> and Trainium. This decision sets the mix.</p></div></article>
       </div>
       <div class="your-call" id="yourCall">
-        <div><span class="kicker" id="callKicker">BEFORE YOU SCROLL</span><strong id="callTitle">Which policy would you fund?</strong><small id="callSub">Pick one. At the end we compare your call with the analysis.</small></div>
-        <div class="pick-row" role="radiogroup" aria-label="Your pick">
+        <div><span class="kicker" id="callKicker">OPTIONAL · YOUR STARTING POINT</span><strong id="callTitle">Which policy do you lean toward before reading?</strong><small id="callSub">Choose one as a reference point. We mark it in the charts and compare it with the result at the end; change it anytime.</small></div>
+        <div class="pick-row" role="radiogroup" aria-label="Starting point">
           <button data-pick="A" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>A · GPU-led</b><small>Mostly buy Nvidia/AMD chips</small></span></button>
           <button data-pick="B" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>B · Custom-first</b><small>Mostly use Amazon's own chips</small></span></button>
           <button data-pick="C" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>C · Adaptive</b><small>Both, rebalanced after a 2027 pilot</small></span></button>
         </div>
         <div class="call-feedback" id="callFeedback" aria-live="polite" hidden>
           <p id="callMsg"></p>
-          <div class="call-links"><a href="#choice">See your policy's numbers ↓</a><a href="#verdict">Jump to the verdict ↓</a></div>
+          <div class="call-links"><a href="#choice">See your policy's numbers ↓</a><a href="#verdict">Jump to the comparison ↓</a></div>
         </div>
       </div>
       <div class="brief">
@@ -141,7 +141,7 @@
     <section id="choice" class="section dark section-wrap">
       <div class="section-heading inverse">
         <div><p class="eyebrow">THE CHOICE</p><h2>Three policies, three futures</h2></div>
-        <p>Click a policy to view its NPV in each future (marked "Viewing"). Your pick from the top of the page is marked "Your pick".</p>
+        <p>Click a policy to view its NPV in each future (marked "Viewing"). Your starting point from the top of the page is marked "Starting point".</p>
       </div>
       <p class="section-note inverse-note">Policies are what AWS controls. Futures are what it does not. Each policy faces the same three futures with a different financial response.</p>
       <h3 class="sub-h inverse">The three futures every policy is tested against</h3>
@@ -156,7 +156,7 @@
       <div class="strategy-grid">
         <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
-          <span class="your-badge">YOUR PICK</span>
+          <span class="your-badge">STARTING POINT</span>
           <span class="viewing-tag">VIEWING</span>
           <span class="view-hint">Click to view →</span>
           <h3>GPU-led</h3>
@@ -166,7 +166,7 @@
         </button>
         <button class="strategy-card" data-strategy="B">
           <div class="card-num">B</div>
-          <span class="your-badge">YOUR PICK</span>
+          <span class="your-badge">STARTING POINT</span>
           <span class="viewing-tag">VIEWING</span>
           <span class="view-hint">Click to view →</span>
           <h3>Custom-first</h3>
@@ -176,7 +176,7 @@
         </button>
         <button class="strategy-card selected" data-strategy="C">
           <div class="card-num">C</div>
-          <span class="your-badge">YOUR PICK</span>
+          <span class="your-badge">STARTING POINT</span>
           <span class="viewing-tag">VIEWING</span>
           <span class="view-hint">Click to view →</span>
           <h3>Adaptive dual-track</h3>
@@ -498,7 +498,7 @@
     <section id="plan" class="section outcome-section section-wrap">
       <div class="section-heading inverse">
         <div><p class="eyebrow">DECISION REQUEST</p><h2>Run the 90-day validation yourself</h2></div>
-        <p>Today we ask for direction, not money. Capital moves only after gate 3. Play the committee: enter what each gate found and see what gets released.</p>
+        <p>Today we ask for direction, not money. Capital moves only after gate 3. Enter what each gate found and see what gets released.</p>
       </div>
       <div class="release" id="releaseStatus"><small>STATUS</small><strong>Gate 1 open · $0 released</strong><div class="release-bar"><i></i></div></div>
 
@@ -543,7 +543,7 @@
           <p class="owner">Owner: investment committee · due day 90</p>
           <p class="sim-q">Recompute with the signed-off inputs and release capital only if thresholds pass. Funds go out in stages tied to milestones set during validation.</p>
           <div class="decision" id="decision">
-            <small>COMMITTEE DECISION</small>
+            <small>RESULT OF THE GATES</small>
             <strong id="decHead">Waiting for gates 1 and 2</strong>
             <b id="decAmount"></b>
             <ul id="decWhy"></ul>
@@ -555,12 +555,12 @@
       <p class="micro-note inverse-note">Gate 1's sliders are linked to the risk-appetite and downturn-odds panels above, so moving one moves the other. Thresholds are the team's proposed criteria, not Amazon policy.</p>
 
       <div class="verdict" id="verdict">
-        <small>YOUR CALL VS THE COMMITTEE</small>
+        <small>YOUR STARTING POINT VS THE RESULT</small>
         <div class="verdict-grid">
-          <div><span>You picked</span><strong id="vPick">—</strong></div>
-          <div><span>Committee decision</span><strong id="vDec">Pending</strong></div>
+          <div><span>Your starting point</span><strong id="vPick">—</strong></div>
+          <div><span>Result of the gates</span><strong id="vDec">Pending</strong></div>
           <div><span>Expected NPV at your downturn odds</span><strong id="vEv">—</strong></div>
-          <div><span>Your priority</span><strong id="vPr">—</strong></div>
+          <div><span>Favored by your priority</span><strong id="vPr">—</strong></div>
         </div>
         <p id="vText">Pick a policy at the top of the page to compare.</p>
       </div>
@@ -572,8 +572,8 @@
 
     <section id="questions" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">LIKELY QUESTIONS</p><h2>Questions you'll likely ask</h2></div>
-        <p>Short answers to five questions the committee is likely to raise about AWS's chip strategy.</p>
+        <div><p class="eyebrow">DISCUSSION QUESTIONS</p><h2>Discussion questions</h2></div>
+        <p>Short answers to the case's five discussion questions about AWS's chip strategy.</p>
       </div>
       <div class="qa-grid">
         <article><span>Q1</span><h3>How does AWS's dual-track compare with Microsoft's OpenAI-plus-internal approach?</h3>
@@ -629,6 +629,6 @@
     <span><a href="guide.html">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>

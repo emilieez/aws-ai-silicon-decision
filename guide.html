@@ -26,7 +26,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <tbody>
 <tr>
 <td>Opening</td>
-<td>"Which policy would you fund?" pick (saved in your browser)</td>
+<td>optional starting-point pick (saved in your browser)</td>
 </tr>
 <tr>
 <td>01 How we got here</td>
@@ -61,12 +61,12 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <td>Priority picker</td>
 </tr>
 <tr>
-<td>09 Likely questions (after the decision)</td>
+<td>09 Discussion questions (after the decision)</td>
 <td>—</td>
 </tr>
 <tr>
 <td>10 Decision request</td>
-<td>Committee simulator (three gates with inputs) · "Your call vs the committee"</td>
+<td>Committee simulator (three gates with inputs) · "Your starting point vs the result"</td>
 </tr>
 </tbody>
 </table>
@@ -84,7 +84,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <p>A simulated AWS investment committee decides how to split new AI-chip capital for 2027–2031 between Nvidia GPUs and Amazon's own chips. Public stakes: AWS Q3 2026 sales $45.98B (+39%), AWS operating income $17.77B, Amazon consolidated trailing free cash flow −$42.4B.</p>
 <p><strong>Recommendation:</strong> approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.</p>
 <p><strong>The brief.</strong> One block under the opening gives the recommendation, why, the catch, and what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.</p>
-<p><strong>Your pick.</strong> Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.</p>
+<p><strong>Starting point.</strong> Visitors can optionally choose A, B or C before reading, as a reference point rather than a commitment; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the comparison), a "Starting point" chip appears in the top bar, and the policy is labelled "Starting point" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the result of the simulator in section 10.</p>
 <h2>01. How we got here (history timeline)</h2>
 <p>Public, cited events:</p>
 <table>
@@ -573,7 +573,7 @@ s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 
 </tbody>
 </table>
 <p>Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" finds the nearest chance of Shock and risk tolerance at which the leading policy changes, by bisection (for example, at 30% and $50B: a chance of Shock below about 6.6% would favor B; a risk tolerance below about $33B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.</p>
-<p><strong>Your call vs the committee</strong> compares the visitor's opening pick with the committee's decision, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.</p>
+<p><strong>Your starting point vs the result</strong> compares the visitor's optional starting point with the result of the gates, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.</p>
 <p>The thresholds are the team's proposed criteria (the same maturity triggers as case question 5), not Amazon policy.</p>
 <h2>Using the exhibit in a presentation</h2>
 <p>Use the deck for the narrative and the webpage for live what-ifs. Good moments: switch the risk-appetite panel from Bold to Cautious and watch A take over; drag the downturn-odds panel below the 10% marker and watch B overtake C; click "Negative" in the pilot explorer to show Shock jumping to 53%; and run the committee simulator with a 20% verified saving to show the custom expansion being held. The winner map (winner map) is a good Q&amp;A visual for "what would change your answer?"</p>

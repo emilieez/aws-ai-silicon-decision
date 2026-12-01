@@ -213,11 +213,11 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .pick-chip[hidden],.call-feedback[hidden]{display:none}
 .your-badge{display:none;position:absolute;left:24px;top:22px;padding:3px 8px;border-radius:10px;background:#2474ff;color:white;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em}
 .strategy-card.mine .your-badge{display:block}
-.ev-row.mine>span:after{content:" · you";color:var(--blue);font-weight:800}
-#matrix tr.mine th:after{content:" · you";color:var(--blue);font-weight:800}
+.ev-row.mine>span:after{content:" · start";color:var(--blue);font-weight:800}
+#matrix tr.mine th:after{content:" · starting point";color:var(--blue);font-weight:700;font-size:11px}
 @media(max-width:900px){.call-feedback{flex-direction:column;align-items:flex-start}.pick-chip{margin-left:auto}}
 .ev-row{grid-template-columns:160px 1fr 70px}
-@media(max-width:900px){.ev-row{grid-template-columns:118px 1fr 62px}.ev-row.mine>span:after{content:" · you";display:block}}
+@media(max-width:900px){.ev-row{grid-template-columns:118px 1fr 62px}.ev-row.mine>span:after{content:" · start";display:block}}
 @media(max-width:900px){.call-links{flex-direction:column;gap:6px}}
 .qa-grid p+p{margin-top:10px}.qa-grid p b{color:var(--ink)}.qa-grid h3{font-size:15px;line-height:1.35}
 
@@ -374,3 +374,4 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 @keyframes calcflash{0%{box-shadow:0 0 0 3px #2474ff}100%{box-shadow:0 0 0 0 rgba(36,116,255,0)}}
 @media(max-width:900px){.split-chips{grid-template-columns:1fr}}
 .strategy-card{display:flex;flex-direction:column}.view-hint{order:99;margin-top:14px}
+.your-call.picked .kicker{color:var(--blue)}

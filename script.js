@@ -24,7 +24,7 @@ function placeTicks(id,input,marks){
   box.innerHTML=marks.map(m=>`<span style="left:calc(${(m.v-min)/(max-min)*100}% + ${(0.5-(m.v-min)/(max-min))*16}px)" class="${m.cls||''}"><i></i>${m.label}</span>`).join('');
 }
 
-// ---------- Your call (hero) ----------
+// ---------- Starting point (hero) ----------
 const pickButtons=[...document.querySelectorAll('[data-pick]')];
 const PICK_MSG={
   A:'<b>The safest bet in a downturn.</b> At base-case assumptions our analysis prefers C, but A wins for a cautious committee. The risk-appetite panel in the Risk section shows exactly where.',
@@ -39,9 +39,9 @@ function renderPick(animate){
   const box=$('yourCall'), chip=$('pickChip');
   if(!k){box.classList.remove('picked');$('callFeedback').hidden=true;chip.hidden=true;return;}
   box.classList.add('picked');
-  $('callKicker').textContent='LOCKED IN · PICK ANOTHER TO CHANGE';
-  $('callTitle').textContent=`You'd fund ${NAMES[k]}`;
-  $('callSub').textContent='We mark it as "you" in every chart below and test it at the end.';
+  $('callKicker').textContent='YOUR STARTING POINT · CHANGE ANYTIME';
+  $('callTitle').textContent=`Starting point: ${NAMES[k]}`;
+  $('callSub').textContent='Just a reference. It is marked in the charts below and compared with the result at the end.';
   $('callMsg').innerHTML=PICK_MSG[k];
   $('callFeedback').hidden=false;
   chip.hidden=false; $('pickChipName').textContent=NAMES[k];
@@ -414,24 +414,24 @@ $('sign1').addEventListener('click',()=>{sim.g1={s:+simShock.value/100,R:+simR.v
 $('sign2').addEventListener('click',()=>{if(!sim.g1)return;sim.g2={save:+simSave.value,chk:checks.map(x=>x.checked)};renderSim();renderVerdict();});
 $('simReset').addEventListener('click',()=>{sim.g1=null;sim.g2=null;simSave.value=35;checks.forEach(x=>{x.checked=true;});renderSim();renderVerdict();});
 
-// ---------- Your call vs the committee ----------
+// ---------- Starting point vs the result ----------
 function renderVerdict(){
   if(!$('vPick'))return;
   const p=probsFor(state.shock);
   const ev={A:expected(NPV.A,p),B:expected(NPV.B,p),C:expected(NPV.C,p)};
   const evW=best(ev), prW=PRIORITY[state.priority].w, d=decide();
   $('vPick').textContent=state.pick?NAMES[state.pick]:'—';
-  $('vDec').textContent=d?NAMES[d.policy]:'Pending: run the gates';
+  $('vDec').textContent=d?NAMES[d.policy]:'Run the gates first';
   $('vEv').textContent=`${NAMES[evW]} (${Math.round(state.shock*100)}%)`;
   $('vPr').textContent=`${NAMES[prW]} (${PRIORITY[state.priority].label})`;
   const v=$('verdict');
-  if(!state.pick){$('vText').textContent='Pick a policy at the top of the page to compare your call with the committee.';v.className='verdict';return;}
-  if(!d){$('vText').textContent='Run the three gates above to get the committee\'s decision, then see whether it matches your call.';v.className='verdict';return;}
+  if(!state.pick){$('vText').textContent='Choose a starting point at the top of the page to compare it with the result.';v.className='verdict';return;}
+  if(!d){$('vText').textContent='Run the three gates above to get a result, then compare it with your starting point.';v.className='verdict';return;}
   if(d.policy===state.pick){
-    $('vText').textContent=`The committee landed on your pick, ${NAMES[d.policy]}. `+(d.kind==='hold'?'It got there because custom economics failed, not because GPU-led won outright.':'Try a weaker economics result or different risk inputs to see what would change it.');
+    $('vText').textContent=`The gates confirm your starting point, ${NAMES[d.policy]}. `+(d.kind==='hold'?'They get there because custom-chip economics failed, not because GPU-led won outright.':'Try a weaker economics result or different risk inputs to see what would change it.');
     v.className='verdict good';
   }else{
-    $('vText').textContent=`The committee chose ${NAMES[d.policy]}, not your ${NAMES[state.pick]}. ${flipText(sim.g1.s,sim.g1.R)}`;
+    $('vText').textContent=`With these inputs the gates point to ${NAMES[d.policy]} rather than your starting point, ${NAMES[state.pick]}. ${flipText(sim.g1.s,sim.g1.R)}`;
     v.className='verdict mixed';
   }
 }
