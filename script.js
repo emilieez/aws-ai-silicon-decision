@@ -438,10 +438,64 @@ updateSensitivity();updateRisk();renderPriority();renderRule();renderPick(false)
 // ---------- Active nav link ----------
 const sections=[...document.querySelectorAll('main section')];
 const links=[...document.querySelectorAll('.nav-link')];
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id==='tradeoffs'?'quality':entry.target.id;links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${id}`))}})},{rootMargin:'-35% 0px -55% 0px'});
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;links.forEach(l=>l.classList.toggle('active',(l.dataset.group||'').split(' ').includes(id)))}})},{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(s=>observer.observe(s));
+
+// ---------- Plain-English glossary (first use of each term gets a tooltip) ----------
+const GLOSSARY=[
+  ['GPUs','Graphics processing units: the chips most AI is trained and run on. Nvidia makes most of them.'],
+  ['Trainium','Amazon\'s own AI chip for training models, designed by its Annapurna Labs team.'],
+  ['Inferentia','Amazon\'s own AI chip for running (serving) trained models.'],
+  ['CUDA','Nvidia\'s software platform. Most AI code is written for it, which makes switching to other chips costly.'],
+  ['NPV','Net present value: future cash flows minus the investment, discounted to today\'s dollars. Higher is better.'],
+  ['EBITDA','Earnings before interest, taxes, depreciation and amortization: an operating-profit measure, not cash flow.'],
+  ['IRR','Internal rate of return: the annual return an investment earns. It ignores how big the investment is.'],
+  ['ROI','Return on investment: here, five-year net cash profit divided by total capital spent.'],
+  ['payback','How long until cumulative cash flow repays the initial investment.'],
+  ['hyperscalers','The largest cloud providers: AWS, Microsoft Azure and Google Cloud.'],
+  ['anchor customer','One large, committed customer whose demand guarantees enough volume for a product to pay off.'],
+  ['ring-fenced','Modeled as a separate business, with its own costs and revenue, apart from the rest of AWS.'],
+  ['Monte Carlo','Running the model thousands of times with random conditions to see the spread of possible outcomes.'],
+  ['10th percentile','The outcome that only 10% of simulated runs did worse than: a bad-but-plausible case.'],
+  ['certainty equivalent','The sure amount the committee would accept instead of taking a risky bet.'],
+  ['EVPI','Expected value of perfect information: the most it could be worth to know the future before deciding.'],
+  ['Bayes\' rule','The formula for updating how likely each future is after seeing new evidence, such as a pilot result.'],
+  ['TSMC','Taiwan Semiconductor Manufacturing Company, which makes both Nvidia\'s chips and Amazon\'s.'],
+  ['real option','The right, but not the obligation, to change course later, for example after a pilot.'],
+  ['discount rate','The annual rate used to convert future dollars into today\'s dollars (10% here).'],
+  ['capex','Capital expenditure: spending on long-lived assets such as chips and data centers.']
+];
+(function addGlossary(){
+  const root=document.querySelector('main'); const done=new Set();
+  const skip=el=>el.closest('button,input,label,svg,script,style,a,.term,summary,.map-grid,h1,h2,h3,thead,.legend,output');
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  for(let pass=0;pass<8;pass++){
+    let changed=0;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!skip(n.parentElement)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    for(const node of nodes){
+      for(const [term,def] of GLOSSARY){
+        if(done.has(term))continue;
+        const m=node.nodeValue.match(new RegExp(`(^|[^A-Za-z])(${esc(term)})(?![A-Za-z])`)); if(!m)continue;
+        const after=node.splitText(m.index+m[1].length); after.splitText(term.length);
+        const span=document.createElement('span'); span.className='term'; span.tabIndex=0; span.dataset.def=def; span.textContent=after.nodeValue;
+        after.parentNode.replaceChild(span,after); done.add(term); changed++; break;
+      }
+    }
+    if(!changed)break;
+  }
+})();
+
+// ---------- Policy color dots in tables and charts (A orange, B purple, C blue everywhere) ----------
+document.querySelectorAll('table th, table td, .ev-row[data-policy] > span, .pr-values small').forEach(el=>{
+  const m=el.textContent.trim().match(/^([ABC]) [·,]/); if(!m||el.querySelector('.pdot'))return;
+  el.insertAdjacentHTML('afterbegin',`<i class="pdot p${m[1]}" aria-hidden="true"></i>`);
+});
 
 // ---------- Floating "Run the decision" button ----------
 const cta=$('floatCta'), seen={context:true,plan:false};
 const ctaObs=new IntersectionObserver(entries=>{entries.forEach(e=>{seen[e.target.id]=e.isIntersecting;});cta.hidden=seen.context||seen.plan;},{threshold:0.05});
 ctaObs.observe($('context'));ctaObs.observe($('plan'));
+
+// Keep glossary tooltips on screen
+document.querySelectorAll('.term').forEach(t=>{const f=()=>t.classList.toggle('flip',t.getBoundingClientRect().left>innerWidth-300);t.addEventListener('mouseenter',f);t.addEventListener('focus',f);});

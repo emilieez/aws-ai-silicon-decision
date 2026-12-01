@@ -20,6 +20,16 @@ This guide explains the exhibit section by section: what each interaction does a
 | 09 Case questions | — |
 | 10 Decision request | Committee simulator (three gates with inputs) · "Your call vs the committee" |
 
+## Reading aids for newcomers
+
+- **Navigation** groups the ten sections into five tabs: Decision, Context, Analysis, Risk & options, Decide.
+- **One disclaimer banner** at the top explains that model values are synthetic; individual figures carry a small SYNTHETIC tag instead of repeated sentences.
+- **"New to this case? Read this first"** (in the opening) gives a one-paragraph primer on AWS, Nvidia and Amazon's own chips.
+- **Glossary tooltips:** the first use of each technical term (GPUs, Trainium, CUDA, NPV, EBITDA, IRR, ROI, payback, hyperscalers, anchor customer, Monte Carlo, certainty equivalent, EVPI, Bayes' rule, TSMC and others) has a dotted underline; hover or tap it for a plain-English definition.
+- **Consistent colors:** A is always orange, B purple and C blue, in tables, bars, the winner map and the cash-flow chart. A star marks the preferred policy in each live panel.
+- **Takeaways** ("In short", "Reading the map") sit above the densest blocks.
+- **Optional detail is folded:** the decision-or-uncertainty quiz and the five-rules walkthrough open on click.
+
 ## Opening: the decision in November 2026
 
 A simulated AWS investment committee decides how to split new AI-chip capital for 2027–2031 between Nvidia GPUs and Amazon's own chips. Public stakes: AWS Q3 2026 sales $45.98B (+39%), AWS operating income $17.77B, Amazon consolidated trailing free cash flow −$42.4B.
@@ -28,7 +38,7 @@ A simulated AWS investment committee decides how to split new AI-chip capital fo
 
 **The ask.** A box under the recommendation lists what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.
 
-**Your pick.** Visitors choose A, B or C before reading. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
+**Your pick.** Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
 
 ## 01. How we got here (history timeline)
 

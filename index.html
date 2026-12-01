@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="topbar">
@@ -16,46 +16,48 @@
       <span><strong>AI silicon</strong><small>Investment committee · Nov 2026</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#context" class="nav-link active">Decision</a>
-      <a href="#history" class="nav-link">History</a>
-      <a href="#frame" class="nav-link">Frame</a>
-      <a href="#choice" class="nav-link">Policies</a>
-      <a href="#value" class="nav-link">Value</a>
-      <a href="#risk" class="nav-link">Risk</a>
-      <a href="#option" class="nav-link">Option</a>
-      <a href="#quality" class="nav-link">Readiness</a>
-      <a href="#questions" class="nav-link">Questions</a>
-      <a href="#plan" class="nav-link">90 days</a>
+      <a href="#context" class="nav-link active" data-group="context">Decision</a>
+      <a href="#history" class="nav-link" data-group="history frame">Context</a>
+      <a href="#choice" class="nav-link" data-group="choice value">Analysis</a>
+      <a href="#risk" class="nav-link" data-group="risk option">Risk &amp; options</a>
+      <a href="#plan" class="nav-link" data-group="quality tradeoffs questions plan">Decide</a>
     </nav>
     <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>YOUR PICK</small><b id="pickChipName">—</b></a>
   </header>
+
+  <div class="synth-banner" role="note"><b>Classroom simulation.</b> Public facts are cited and linked. Every policy cost, probability, NPV and simulation result is a <b>synthetic teaching value</b>, marked <span class="synth">SYNTHETIC</span> below, not an Amazon forecast or internal data.</div>
 
   <main>
     <section id="context" class="hero section-wrap">
       <div class="hero-copy">
         <p class="eyebrow">SIMULATED INVESTMENT COMMITTEE · NOVEMBER 2026</p>
+        <p class="speaker">We are AWS's strategy analysis team, presenting a recommendation to Amazon's investment committee.</p>
         <h1>Next dollar:<br><em>Nvidia or Trainium?</em></h1>
-        <p class="lede">AWS already buys Nvidia GPUs and builds its own Trainium chips. The question is how to split new AI-chip capital for 2027–2031.</p>
-        <p class="section-note">Public facts are cited. <strong>All model figures (policy cash flows, scenario probabilities, NPVs, simulations) are synthetic teaching values</strong>, not Amazon forecasts or internal data.</p>
+        <p class="lede">AWS already buys Nvidia GPUs (the dominant AI chips) and designs its own AI chips, called Trainium. The question is how to split new AI-chip spending for 2027–2031.</p>
+        <details class="newhere">
+          <summary>New to this case? Read this first</summary>
+          <p>Amazon Web Services (AWS) rents computing power, including AI chips, to customers. Most AI chips come from Nvidia, which charges premium prices and was in short supply in 2023. Since 2015 Amazon has designed its own chips (Inferentia, then Trainium) to cut costs and reduce that dependence. This page weighs three ways to split the next round of chip spending, tests them against good and bad futures, and ends with a decision you can run yourself.</p>
+          <p>Hover or tap any <span class="term-sample">dotted term</span> for a plain-English definition.</p>
+        </details>
       </div>
       <div class="pressures">
         <article><span>01</span><div><small>GROWTH · PUBLIC</small><strong>$45.98B AWS Q3 2026 sales</strong><p>+39% year over year; AWS operating income $17.77B. <a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">Q3 2026 release</a></p></div></article>
-        <article><span>02</span><div><small>CASH · PUBLIC</small><strong>−$42.4B trailing free cash flow</strong><p>Amazon consolidated, not AWS-only. Capital has to be allocated, not assumed.</p></div></article>
+        <article><span>02</span><div><small>CASH · PUBLIC</small><strong>−$42.4B trailing free cash flow</strong><p>Amazon as a whole, after heavy spending on AI data centers. Cash is tight, so every new dollar has to earn its place.</p></div></article>
         <article><span>03</span><div><small>CHOICE</small><strong>Both paths already exist</strong><p>AWS sells <a href="https://aws.amazon.com/nvidia/">Nvidia instances</a> and Trainium. This decision sets the mix.</p></div></article>
       </div>
       <div class="your-call" id="yourCall">
         <div><span class="kicker" id="callKicker">BEFORE YOU SCROLL</span><strong id="callTitle">Which policy would you fund?</strong><small id="callSub">Pick one. At the end we compare your call with the analysis.</small></div>
         <div class="pick-row" role="radiogroup" aria-label="Your pick">
-          <button data-pick="A" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>A · GPU-led</button>
-          <button data-pick="B" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>B · Custom-first</button>
-          <button data-pick="C" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span>C · Adaptive</button>
+          <button data-pick="A" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>A · GPU-led</b><small>Mostly buy Nvidia/AMD chips</small></span></button>
+          <button data-pick="B" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>B · Custom-first</b><small>Mostly use Amazon's own chips</small></span></button>
+          <button data-pick="C" role="radio" aria-checked="false"><span class="tick" aria-hidden="true"></span><span class="pick-txt"><b>C · Adaptive</b><small>Both, rebalanced after a 2027 pilot</small></span></button>
         </div>
         <div class="call-feedback" id="callFeedback" aria-live="polite" hidden>
           <p id="callMsg"></p>
           <div class="call-links"><a href="#choice">See your policy's numbers ↓</a><a href="#verdict">Jump to the verdict ↓</a></div>
         </div>
       </div>
-      <div class="recommendation"><span>OUR RECOMMENDATION</span><strong>Approve Policy C as direction + 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
+      <div class="recommendation"><span>OUR RECOMMENDATION</span><strong>Approve Policy C (adaptive: both chip types, rebalanced after a pilot) + a 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
       <div class="ask">
         <span class="kicker">WHAT WE NEED FROM THE COMMITTEE TODAY</span>
         <ol>
@@ -69,7 +71,7 @@
 
     <section id="history" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">01 · HOW WE GOT HERE</p><h2>Eleven years of building a second source</h2></div>
+        <div><p class="eyebrow">HOW WE GOT HERE</p><h2>Eleven years of building a second source</h2></div>
         <p>Every entry below is public and linked. None of these figures come from our model.</p>
       </div>
       <ol class="history">
@@ -85,13 +87,13 @@
       </ol>
       <div class="callout">
         <small>WHY THE CAPTIVE CUSTOMER MATTERED</small>
-        <p>Each chip generation carries a large fixed design and software cost, so volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. Going forward, the same dependence is a risk: losing an anchor customer is part of our Shock future.</p>
+        <p>Each chip generation carries a large fixed design and software cost, so volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. Going forward, the same dependence is a risk: losing an anchor customer is part of our "Shock" scenario, the bad-case future defined below.</p>
       </div>
     </section>
 
     <section id="frame" class="section section-wrap compact">
       <div class="section-heading">
-        <div><p class="eyebrow">02 · DECISION FRAME</p><h2>Separate what we control from what we don't</h2></div>
+        <div><p class="eyebrow">DECISION FRAME</p><h2>Separate what we control from what we don't</h2></div>
         <p>A sound decision names its choices, its uncertainties, what it values and what it won't trade away.</p>
       </div>
       <div class="frame-grid">
@@ -100,8 +102,8 @@
         <article><small>WHAT WE DON'T CONTROL</small><p>Demand, price competition, supplier terms, customer adoption, supply shocks</p></article>
         <article><small>NON-NEGOTIABLES</small><p>Service quality, capacity availability, compliance, capital discipline</p></article>
       </div>
-      <div class="sorter">
-        <div class="sorter-head"><strong>Quick check: decision or uncertainty?</strong><span id="sortScore">0 / 8 revealed</span></div>
+      <details class="sorter fold">
+        <summary class="sorter-head"><strong>Optional quick check: decision or uncertainty?</strong><span id="sortScore">0 / 8 revealed</span></summary>
         <p class="panel-note">Click each item to reveal whether AWS controls it.</p>
         <div class="chip-row" id="frameChips">
           <button data-kind="control">Custom-chip share target</button>
@@ -113,7 +115,7 @@
           <button data-kind="uncertain">TSMC supply disruption</button>
           <button data-kind="control">Timing of the investment</button>
         </div>
-      </div>
+      </details>
       <div class="assumptions">
         <strong>Our working assumptions</strong>
         <ul>
@@ -127,15 +129,24 @@
 
     <section id="choice" class="section dark section-wrap">
       <div class="section-heading inverse">
-        <div><p class="eyebrow">03 · THE CHOICE</p><h2>Three policies, three futures</h2></div>
+        <div><p class="eyebrow">THE CHOICE</p><h2>Three policies, three futures</h2></div>
         <p>Click a policy to view its NPV in each future (marked "Viewing"). Your pick from the top of the page is marked "Your pick".</p>
       </div>
       <p class="section-note inverse-note">Policies are what AWS controls. Futures are what it does not. Each policy faces the same three futures with a different financial response.</p>
+      <h3 class="sub-h inverse">The three futures every policy is tested against</h3>
+      <div class="futures">
+        <article><small>SCALE · OPTIMISTIC</small><strong>32%</strong><p>High demand, high utilization, favorable custom adoption.</p></article>
+        <article><small>MIXED · BASE</small><strong>38%</strong><p>Moderate growth, uneven adoption, margin pressure.</p></article>
+        <article class="shock"><small>SHOCK · PESSIMISTIC</small><strong>30%</strong><p>Weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.</p></article>
+      </div>
+      <p class="micro-note inverse-note"><span class="synth">SYNTHETIC</span> probabilities are our judgments, not forecasts. The Risk section lets you change them.</p>
+      <h3 class="sub-h inverse">The three policies <small>click one to see how it does in each future</small></h3>
       <div class="strategy-grid">
         <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
           <span class="your-badge">YOUR PICK</span>
           <span class="viewing-tag">VIEWING</span>
+          <span class="view-hint">Click to view →</span>
           <h3>GPU-led</h3>
           <p class="card-tag">Prioritize commercial accelerators (Nvidia, AMD)</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:20%"></i></div><b>20% throughout</b></div>
@@ -145,6 +156,7 @@
           <div class="card-num">B</div>
           <span class="your-badge">YOUR PICK</span>
           <span class="viewing-tag">VIEWING</span>
+          <span class="view-hint">Click to view →</span>
           <h3>Custom-first</h3>
           <p class="card-tag">Accelerate Amazon silicon</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:70%"></i></div><b>70% throughout</b></div>
@@ -154,6 +166,7 @@
           <div class="card-num">C</div>
           <span class="your-badge">YOUR PICK</span>
           <span class="viewing-tag">VIEWING</span>
+          <span class="view-hint">Click to view →</span>
           <h3>Adaptive dual-track</h3>
           <p class="card-tag">Rebalance after a pilot signal</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:35%"></i></div><b>35% in 2027 → 70% or 10%</b></div>
@@ -171,17 +184,12 @@
         <div><small>DECISION RULE</small><strong id="detailRule"></strong></div>
       </div>
 
-      <div class="futures">
-        <article><small>SCALE · OPTIMISTIC</small><strong>32%</strong><p>High demand, high utilization, favorable custom adoption.</p></article>
-        <article><small>MIXED · BASE</small><strong>38%</strong><p>Moderate growth, uneven adoption, margin pressure.</p></article>
-        <article class="shock"><small>SHOCK · PESSIMISTIC</small><strong>30%</strong><p>Weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.</p></article>
-      </div>
-      <p class="micro-note inverse-note">Probabilities are synthetic judgments for classroom modeling, not forecasts. The Risk section lets you change them.</p>
+
     </section>
 
     <section id="value" class="section option-section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">04 · ENGINEERING ECONOMICS</p><h2>Adaptive leads on expected NPV, narrowly</h2></div>
+        <div><p class="eyebrow">ENGINEERING ECONOMICS</p><h2>Adaptive leads on expected NPV, narrowly</h2></div>
         <p>Same five-year horizon, same futures, 10% discount rate. The return metrics disagree, and that is the decision.</p>
       </div>
       <ol class="value-chain">
@@ -258,10 +266,11 @@
 
     <section id="risk" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">05 · RISK, RISK ATTITUDE &amp; SENSITIVITY</p><h2>C buys expected value with more downside</h2></div>
+        <div><p class="eyebrow">RISK, RISK ATTITUDE &amp; SENSITIVITY</p><h2>C buys expected value with more downside</h2></div>
         <p>A is safest in the tail. Two assumptions decide between them: how risk-averse the committee is, and how likely a Shock is.</p>
       </div>
-      <p class="section-note">Paired 12,000-trial Monte Carlo (synthetic): common macro shocks, different policy responses. Not empirical AWS loss estimates.</p>
+      <p class="takeaway"><b>In short:</b> C earns the most on average, but A loses least when things go wrong. Which you prefer depends on how much risk the committee will accept and how likely a downturn is. The three panels below let you test both.</p>
+      <p class="section-note"><span class="synth">SYNTHETIC</span> 12,000 simulated runs of the model, each with random good or bad conditions applied to all three policies alike.</p>
       <div class="table-wrap">
         <table class="scorecard">
           <thead><tr><th>Risk measure</th><th>A · GPU-led</th><th>B · Custom-first</th><th>C · Adaptive</th></tr></thead>
@@ -349,6 +358,7 @@
       <div class="map-wrap">
         <div class="map-copy">
           <strong>Who wins depends on where the committee stands</strong>
+          <p class="takeaway small"><b>Reading the map:</b> C wins across most of it. A wins only for cautious committees (left side); B wins only if a downturn is nearly ruled out (top rows).</p>
           <p>Each cell shows the policy with the highest certainty equivalent for that chance of Shock and risk tolerance. The ring marks your current risk appetite and downturn odds; click any cell to jump there.</p>
           <div class="legend"><span class="lg A">A · GPU-led</span><span class="lg B">B · Custom-first</span><span class="lg C">C · Adaptive</span></div>
           <div class="map-now"><small>AT YOUR SETTINGS</small><strong id="mapWinner">C · Adaptive</strong><span id="mapWhere">P(Shock) 30% · R $50B</span></div>
@@ -369,7 +379,7 @@
 
     <section id="option" class="section option-section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">06 · REAL OPTIONS &amp; INFORMATION</p><h2>Pay for the right to rebalance</h2></div>
+        <div><p class="eyebrow">REAL OPTIONS &amp; INFORMATION</p><h2>Pay for the right to rebalance</h2></div>
         <p>Policy C starts at 35% custom and changes course after a noisy 2027 pilot. Try the pilot yourself.</p>
       </div>
       <div class="signal-lab">
@@ -420,10 +430,11 @@
 
     <section id="quality" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">07 · DECISION QUALITY &amp; READINESS</p><h2>Where we're not ready yet</h2></div>
-        <p>The five rules turn the numbers into a choice. The six elements show what is still unproven.</p>
+        <div><p class="eyebrow">DECISION QUALITY &amp; READINESS</p><h2>Where we're not ready yet</h2></div>
+        <p>The team's own scorecard of how ready this decision is, and what the 90 days must fix. The step-by-step reasoning is folded below if you want it.</p>
       </div>
-      <div class="rules">
+      <details class="rules fold">
+        <summary><strong>How the numbers become a choice</strong> <small>the five rules of decision analysis, step by step</small></summary>
         <div class="rule-steps" role="tablist" aria-label="Five rules of actional thought">
           <button class="active" data-rule="0">1 · Probability</button>
           <button data-rule="1">2 · Order</button>
@@ -433,7 +444,7 @@
         </div>
         <div class="rule-body" id="ruleBody" aria-live="polite"></div>
         <div class="rule-nav"><button id="rulePrev">← Back</button><button id="ruleNext">Next rule →</button></div>
-      </div>
+      </details>
 
       <div class="dq-wrap">
         <div class="dq-controls">
@@ -450,7 +461,7 @@
 
     <section id="tradeoffs" class="section dark section-wrap compact">
       <div class="section-heading inverse">
-        <div><p class="eyebrow">08 · TRADE-OFF SYNTHESIS</p><h2>What do you put first?</h2></div>
+        <div><p class="eyebrow">TRADE-OFF SYNTHESIS</p><h2>What do you put first?</h2></div>
         <p>No policy wins every objective. Choose the committee's priority and see which policy it favors.</p>
       </div>
       <div class="priority-row" role="group" aria-label="Priority">
@@ -470,7 +481,7 @@
 
     <section id="questions" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">09 · CASE QUESTIONS</p><h2>Five questions, short answers</h2></div>
+        <div><p class="eyebrow">CASE QUESTIONS</p><h2>Five questions, short answers</h2></div>
         <p>The case's five discussion questions, answered from the November 2026 committee's point of view.</p>
       </div>
       <div class="qa-grid">
@@ -495,7 +506,7 @@
 
     <section id="plan" class="section outcome-section section-wrap">
       <div class="section-heading inverse">
-        <div><p class="eyebrow">10 · DECISION REQUEST</p><h2>Run the 90-day validation yourself</h2></div>
+        <div><p class="eyebrow">DECISION REQUEST</p><h2>Run the 90-day validation yourself</h2></div>
         <p>Today we ask for direction, not money. Capital moves only after gate 3. Play the committee: enter what each gate found and see what gets released.</p>
       </div>
       <div class="release" id="releaseStatus"><small>STATUS</small><strong>Gate 1 open · $0 released</strong><div class="release-bar"><i></i></div></div>
@@ -547,7 +558,7 @@
           <button class="sim-btn ghost" id="simReset">Start over</button>
         </article>
       </div>
-      <p class="micro-note inverse-note">Gate 1's sliders are linked to the risk-appetite and downturn-odds panels above, so moving one moves the other. Thresholds are the team's proposed criteria, not Amazon policy, and all model values are synthetic.</p>
+      <p class="micro-note inverse-note">Gate 1's sliders are linked to the risk-appetite and downturn-odds panels above, so moving one moves the other. Thresholds are the team's proposed criteria, not Amazon policy.</p>
 
       <div class="verdict" id="verdict">
         <small>YOUR CALL VS THE COMMITTEE</small>
@@ -592,9 +603,9 @@
 
   <footer>
     <span>CSCI E-188 · Amazon custom silicon case · classroom simulation</span>
-    <span><a href="webpage-guide.md">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
+    <span><a href="guide.html">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

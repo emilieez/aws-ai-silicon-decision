@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS AI Silicon Decision · Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Manrope,Arial,sans-serif;color:#0b1220;background:#fff;line-height:1.65}
+.wrap{max-width:860px;margin:auto;padding:40px 20px 80px}
+a{color:#2474ff} .back{display:inline-block;margin-bottom:18px;font-weight:700;text-decoration:none}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 10px} h2{margin-top:40px;font-size:24px;letter-spacing:-.02em;border-top:1px solid #dfe5ee;padding-top:24px} h3{font-size:17px;margin-top:26px}
+p,li{font-size:14.5px;color:#2b3546} table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;display:block;overflow-x:auto}
+th,td{border:1px solid #dfe5ee;padding:7px 10px;text-align:left;white-space:nowrap} th{background:#f5f7fb;font-weight:700}
+pre{background:#f3f6fa;border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:"DM Mono",monospace;font-size:12px}
+code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1px 4px;border-radius:4px}
+</style></head><body><div class="wrap"><a class="back" href="index.html">← Back to the decision page</a>
+<h1>AWS AI Silicon Decision: Webpage Guide</h1>
+<p>This guide explains the exhibit section by section: what each interaction does and how every displayed number is derived.</p>
+<p><strong>Data disclaimer.</strong> All model figures (policy cash flows, scenario probabilities, NPVs, Monte Carlo results, risk tolerances, decision-quality scores) are synthetic teaching values from the team workbook. They are not Amazon forecasts or Amazon internal data. Facts in the opening section and the history timeline are public and linked on the page.</p>
+<h2>Section map</h2>
+<table>
+<thead>
+<tr>
+<th>Page section</th>
+<th>Interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening</td>
+<td>"Which policy would you fund?" pick (saved in your browser)</td>
+</tr>
+<tr>
+<td>01 How we got here</td>
+<td>—</td>
+</tr>
+<tr>
+<td>02 Decision frame</td>
+<td>Decision-or-uncertainty chips · working assumptions</td>
+</tr>
+<tr>
+<td>03 The choice</td>
+<td>Policy cards with NPV-by-future bars; highlights the matrix row</td>
+</tr>
+<tr>
+<td>04 Engineering economics</td>
+<td>Cash-flow chart (annual / cumulative toggle) · model assumptions, definitions and limitations</td>
+</tr>
+<tr>
+<td>05 Risk</td>
+<td>Risk appetite · Downturn odds · Both together (winner map)</td>
+</tr>
+<tr>
+<td>06 Real options &amp; information</td>
+<td>Pilot-signal explorer (Bayes)</td>
+</tr>
+<tr>
+<td>07 Decision quality &amp; readiness</td>
+<td>Five-rules stepper · readiness spider with "what the 90 days fixes"</td>
+</tr>
+<tr>
+<td>08 Trade-off synthesis</td>
+<td>Priority picker</td>
+</tr>
+<tr>
+<td>09 Case questions</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10 Decision request</td>
+<td>Committee simulator (three gates with inputs) · "Your call vs the committee"</td>
+</tr>
+</tbody>
+</table>
+<h2>Reading aids for newcomers</h2>
+<ul>
+<li><strong>Navigation</strong> groups the ten sections into five tabs: Decision, Context, Analysis, Risk &amp; options, Decide.</li>
+<li><strong>One disclaimer banner</strong> at the top explains that model values are synthetic; individual figures carry a small SYNTHETIC tag instead of repeated sentences.</li>
+<li><strong>"New to this case? Read this first"</strong> (in the opening) gives a one-paragraph primer on AWS, Nvidia and Amazon's own chips.</li>
+<li><strong>Glossary tooltips:</strong> the first use of each technical term (GPUs, Trainium, CUDA, NPV, EBITDA, IRR, ROI, payback, hyperscalers, anchor customer, Monte Carlo, certainty equivalent, EVPI, Bayes' rule, TSMC and others) has a dotted underline; hover or tap it for a plain-English definition.</li>
+<li><strong>Consistent colors:</strong> A is always orange, B purple and C blue, in tables, bars, the winner map and the cash-flow chart. A star marks the preferred policy in each live panel.</li>
+<li><strong>Takeaways</strong> ("In short", "Reading the map") sit above the densest blocks.</li>
+<li><strong>Optional detail is folded:</strong> the decision-or-uncertainty quiz and the five-rules walkthrough open on click.</li>
+</ul>
+<h2>Opening: the decision in November 2026</h2>
+<p>A simulated AWS investment committee decides how to split new AI-chip capital for 2027–2031 between Nvidia GPUs and Amazon's own chips. Public stakes: AWS Q3 2026 sales $45.98B (+39%), AWS operating income $17.77B, Amazon consolidated trailing free cash flow −$42.4B.</p>
+<p><strong>Recommendation:</strong> approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.</p>
+<p><strong>The ask.</strong> A box under the recommendation lists what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.</p>
+<p><strong>Your pick.</strong> Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.</p>
+<h2>01. How we got here (history timeline)</h2>
+<p>Public, cited events:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan 2015</td>
+<td>Amazon buys Annapurna Labs (~$350M)</td>
+</tr>
+<tr>
+<td>Dec 2019</td>
+<td>Inferentia ships in EC2 Inf1</td>
+</tr>
+<tr>
+<td>Oct 2022</td>
+<td>Trainium (Trn1) generally available</td>
+</tr>
+<tr>
+<td>Sep 2023 – Nov 2024</td>
+<td>Amazon invests $8B in Anthropic in stages</td>
+</tr>
+<tr>
+<td>Dec 2024</td>
+<td>Trainium2: 30–40% better price-performance than comparable GPU instances (an AWS claim; the shareholder letter says ~30%)</td>
+</tr>
+<tr>
+<td>Jun 2025</td>
+<td>AWS cuts Nvidia H100 instance prices by up to 45%</td>
+</tr>
+<tr>
+<td>Oct 2025</td>
+<td>Project Rainier live: ~500,000 Trainium2 chips, $11B Indiana campus</td>
+</tr>
+<tr>
+<td>Dec 2025</td>
+<td>Trainium3 UltraServers available</td>
+</tr>
+<tr>
+<td>Apr 2026</td>
+<td>Amazon chips business passes a $20B annual run rate</td>
+</tr>
+</tbody>
+</table>
+<p>The callout explains why the captive customer mattered: each chip generation has a large fixed design and software cost, so deployed volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. The same dependence is now a risk, which is why losing an anchor customer is part of the Shock future.</p>
+<h2>02. Decision frame</h2>
+<p>Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.</p>
+<p><strong>Working assumptions</strong> (from the team's tasking): find the top three ways to expand AI compute within 12–18 months, judged on price, development time and scalability; vetting covered other hyperscalers' strategies, supply-chain constraints and the 3–5-year demand signal; no internal Amazon data (public data frames the decision, validation supplies unit economics); Amazon takes a high-investment, medium-risk posture relative to other hyperscalers, so the Risk section tests cautious and bold committees.</p>
+<h2>03. The choice: three policies, three futures</h2>
+<ul>
+<li><strong>A, GPU-led:</strong> 20% custom throughout; prioritizes commercial accelerators (Nvidia, AMD). <strong>B, Custom-first:</strong> 70% throughout. <strong>C, Adaptive:</strong> 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.</li>
+<li><strong>Futures:</strong> Scale 32%, Mixed 38%, Shock 30% (Shock includes loss of an anchor customer, CUDA lock-in and TSMC disruption).</li>
+</ul>
+<p>Clicking a card shows that policy's NPV in each future as bars (★ marks the futures it wins; negative values are orange), its strengths and its decision rule, and outlines its row in the payoff matrix. Cards don't change any calculation.</p>
+<h2>04. Engineering economics</h2>
+<p>The value chain shows how value is computed: revenue → EBITDA → free cash flow → NPV at 10%. A note explains why custom chips need volume (fixed design cost per generation; Rainier ≈ 500,000 chips).</p>
+<h3>Payoff matrix (NPV by future, $B, 10% discount rate)</h3>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Scale 32%</th>
+<th>Mixed 38%</th>
+<th>Shock 30%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A GPU-led</td>
+<td>+11.54</td>
+<td>+5.92</td>
+<td>−0.53</td>
+</tr>
+<tr>
+<td>B Custom-first</td>
+<td>+15.34</td>
+<td>+4.95</td>
+<td>−3.72</td>
+</tr>
+<tr>
+<td>C Adaptive</td>
+<td>+14.61</td>
+<td>+5.00</td>
+<td>−1.70</td>
+</tr>
+</tbody>
+</table>
+<p>Expected NPV is the probability-weighted average:</p>
+<pre><code>E[\text{NPV}] = 0.32\,\text{NPV}_{\text{Scale}} + 0.38\,\text{NPV}_{\text{Mixed}} + 0.30\,\text{NPV}_{\text{Shock}}
+</code></pre>
+<ul>
+<li>A: 0.32(11.54) + 0.38(5.92) + 0.30(−0.53) = 3.693 + 2.250 − 0.159 = <strong>5.78</strong> (workbook 5.785, shown as 5.79)</li>
+<li>B: 0.32(15.34) + 0.38(4.95) + 0.30(−3.72) = 4.909 + 1.881 − 1.116 = <strong>5.67</strong> (workbook 5.671)</li>
+<li>C: 0.32(14.61) + 0.38(5.00) + 0.30(−1.70) = 4.675 + 1.900 − 0.510 = <strong>6.07</strong> (workbook 6.067)</li>
+</ul>
+<p>The live panels compute from the workbook's unrounded NPVs (A 11.544 / 5.924 / −0.534; B 15.339 / 4.945 / −3.723; C 14.612 / 5.002 / −1.697), so every live number matches the tables and the deck: expected NPV 5.785 / 5.671 / 6.067, B-vs-C crossover 9.8%, EVPI $0.93B.</p>
+<p>B wins in Scale; A wins in Mixed and Shock; C wins on expected NPV. C leads A by $0.28B and B by $0.40B, which is modest against about $6B of value.</p>
+<h3>Financial scorecard (synthetic, five years)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial capital</td>
+<td>$3.14B</td>
+<td>$3.71B</td>
+<td>$3.48B</td>
+</tr>
+<tr>
+<td>Total 5-year capital</td>
+<td>$6.30B</td>
+<td>$6.70B</td>
+<td>$6.73B</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>$54.49B</td>
+<td>$54.20B</td>
+<td>$54.45B</td>
+</tr>
+<tr>
+<td>EBITDA (margin)</td>
+<td>$17.96B (33.0%)</td>
+<td>$19.05B (35.1%)</td>
+<td>$19.47B (35.8%)</td>
+</tr>
+<tr>
+<td>Expected NPV</td>
+<td>$5.79B</td>
+<td>$5.67B</td>
+<td>$6.07B</td>
+</tr>
+<tr>
+<td>Five-year cash ROI</td>
+<td>143.1%</td>
+<td>138.7%</td>
+<td>144.7%</td>
+</tr>
+<tr>
+<td>IRR (expected cash flows)</td>
+<td>61.2%</td>
+<td>49.1%</td>
+<td>53.9%</td>
+</tr>
+<tr>
+<td>Expected payback</td>
+<td>1.7 yrs</td>
+<td>2.1 yrs</td>
+<td>2.0 yrs</td>
+</tr>
+</tbody>
+</table>
+<p>Cash ROI is undiscounted five-year net cash profit divided by total five-year capex. IRR is computed on the probability-weighted cash-flow stream. A high IRR can sit beside a lower NPV because investment size and timing differ. EBITDA is not cash flow, and the modeled portfolio is a ring-fenced AWS-like AI business, not Amazon's AWS segment.</p>
+<h3>Cash-flow timing</h3>
+<p>Expected annual free cash flow ($B, synthetic), read from the team's chart (about ±$0.05B); the 2026 values equal each policy's initial capital:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+<th>2029</th>
+<th>2030</th>
+<th>2031</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>−3.14</td>
+<td>1.90</td>
+<td>1.88</td>
+<td>2.18</td>
+<td>2.62</td>
+<td>3.57</td>
+<td>9.01</td>
+</tr>
+<tr>
+<td>B</td>
+<td>−3.71</td>
+<td>1.23</td>
+<td>2.12</td>
+<td>2.51</td>
+<td>3.05</td>
+<td>4.09</td>
+<td>9.29</td>
+</tr>
+<tr>
+<td>C</td>
+<td>−3.48</td>
+<td>1.37</td>
+<td>2.01</td>
+<td>2.59</td>
+<td>3.11</td>
+<td>4.15</td>
+<td>9.75</td>
+</tr>
+</tbody>
+</table>
+<p>The cumulative view shows payback of about 1.7 / 2.1 / 2.0 years, matching the scorecard. A small investment and early recovery lift A's IRR; larger later cash flows lift C's NPV.</p>
+<h3>Model assumptions, definitions and limitations</h3>
+<p>A collapsible panel lists the policy levers (custom-chip targets; platform investment $0.15B / $0.90B / $0.55B; 2027 non-recurring engineering $0.15B / $1.10B / $0.65B; pilot expense $0.08B for C), the other assumptions (10% discount rate, 24% cash tax, 35% residual recovery), metric definitions and the model's limitations.</p>
+<h2>05. Risk, risk attitude and sensitivity</h2>
+<h3>Monte Carlo (12,000 paired synthetic trials)</h3>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(NPV &lt; 0)</td>
+<td>19.4%</td>
+<td>29.5%</td>
+<td>25.2%</td>
+</tr>
+<tr>
+<td>10th percentile NPV</td>
+<td>−$1.58B</td>
+<td>−$4.91B</td>
+<td>−$2.78B</td>
+</tr>
+<tr>
+<td>Average of the worst 10%</td>
+<td>−$3.15B</td>
+<td>−$6.54B</td>
+<td>−$4.42B</td>
+</tr>
+<tr>
+<td>90th percentile NPV</td>
+<td>+$13.35B</td>
+<td>+$17.10B</td>
+<td>+$16.51B</td>
+</tr>
+</tbody>
+</table>
+<p>Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.</p>
+<h3>Risk appetite</h3>
+<p>With exponential utility <code>U(x) = -e^{-x/R}</code>, the certainty equivalent of each policy is</p>
+<pre><code>CE = -R \ln \sum_i p_i\, e^{-\text{NPV}_i / R}
+</code></pre>
+<p>using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means more risk aversion; as R grows, CE approaches expected NPV.</p>
+<table>
+<thead>
+<tr>
+<th>R</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Preferred</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$10B</td>
+<td>4.66</td>
+<td>3.06</td>
+<td>4.15</td>
+<td>A</td>
+</tr>
+<tr>
+<td>$50B</td>
+<td>5.56</td>
+<td>5.11</td>
+<td>5.65</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plain-language framing.</strong> The page calls the certainty equivalent a "risk-adjusted value" and explains R as roughly the loss the committee can absorb ($10B cautious, $50B bold).</p>
+<p><strong>Flip points.</strong> The risk-appetite panel uses the chance of Shock set in the downturn-odds panel. Orange markers show every R in $5–100B where the preferred policy changes: at 30%, A gives way to C at about <strong>$33B</strong>; at 5%, A→C at $20B and C→B at $31B.</p>
+<p><strong>Risk cost</strong> = expected NPV − CE, drawn as a hatched segment after each bar. At R = $50B: C 6.07 − 5.65 ≈ $0.41B, A 5.78 − 5.56 ≈ $0.23B.</p>
+<h3>Downturn odds</h3>
+<p>The slider sets s = P(Shock) from 0% to 68%, holding P(Scale) at 32% and P(Mixed) = 0.68 − s:</p>
+<pre><code>E[\text{NPV}](s) = 0.32\,\text{NPV}_{\text{Scale}} + (0.68 - s)\,\text{NPV}_{\text{Mixed}} + s\,\text{NPV}_{\text{Shock}}
+</code></pre>
+<p>Markers show our estimate (30%) and the B↔C crossover (≈ 9.8%). Moving this slider also updates the risk-appetite panel, the winner map and gate 1 of the simulator.</p>
+<p><strong>Crossover.</strong> With the rounded table values, B and C tie where</p>
+<pre><code>0.32(15.34 - 14.61) + (0.68 - s)(4.95 - 5.00) + s(-3.72 + 1.70) = 0
+\quad\Rightarrow\quad
+s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 10.1\%
+</code></pre>
+<p>The unrounded workbook values used on the page give 9.8%. Below the crossover B has the higher expected NPV; above it C does. A never overtakes C on this slider: C − A = 0.357 − 0.25s, which stays positive from 0.36 at s = 0 to 0.19 at s = 68%.</p>
+<p>At s = 5%: A 7.40, B 7.84, C 7.74 (B leads). At s = 30%: A 5.78, B 5.67, C 6.07.</p>
+<h3>Both together: winner map</h3>
+<p>A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current risk-appetite and downturn-odds settings; clicking a cell moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.</p>
+<h2>06. Real options and value of information</h2>
+<p><strong>Pilot-signal explorer.</strong> The pilot reads positive with P(positive | Scale) = 0.90, P(positive | Mixed) = 0.45, P(positive | Shock) = 0.10, so</p>
+<pre><code>P(\text{positive}) = 0.32(0.90) + 0.38(0.45) + 0.30(0.10) = 0.489, \quad P(\text{negative}) = 0.511
+</code></pre>
+<p>Bayes' rule updates the committee's beliefs: P(future | signal) = P(signal | future) × P(future) ÷ P(signal).</p>
+<table>
+<thead>
+<tr>
+<th>Pilot</th>
+<th>Scale</th>
+<th>Mixed</th>
+<th>Shock</th>
+<th>C's custom target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before pilot</td>
+<td>32.0%</td>
+<td>38.0%</td>
+<td>30.0%</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td>58.9%</td>
+<td>35.0%</td>
+<td>6.1%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Negative</td>
+<td>6.3%</td>
+<td>40.9%</td>
+<td>52.8%</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<p>This shows why C expands after a positive pilot and cuts back after a negative one. Compared with B, C gives up $0.73B in Scale to reduce the Shock loss by $2.02B.</p>
+<p><strong>Expected value of perfect information (EVPI).</strong> If the future were known before choosing, AWS would pick B in Scale, A in Mixed and A in Shock:</p>
+<pre><code>0.32(15.34) + 0.38(5.92) + 0.30(-0.53) = 4.909 + 2.250 - 0.159 = 7.00
+</code></pre>
+<pre><code>\text{EVPI} = 7.00 - 6.07 = \$0.93\text{B}
+</code></pre>
+<p>EVPI is a ceiling on the gross value of perfect information, not a pilot budget and not the value of the imperfect pilot. Information is worth buying only if it can change the action: matched unit economics, workload eligibility, contract exposure and switching cost.</p>
+<h2>07. Decision quality</h2>
+<p><strong>Five rules stepper.</strong> Steps through probability (32/38/30), order (best +$15.34B, worst −$3.72B), equivalence (needs the committee's risk preference, illustrated with the risk appetite's R), substitution (each policy's CE at the current R) and choice (the highest CE). Steps 4 and 5 update when the risk-appetite panel changes.</p>
+<p><strong>Readiness spider ("Where we're not ready yet").</strong> Six sliders, preset to the team's illustrative self-assessment: frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. Each slider shows what the element checks and a one-line reason for the team's score:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appropriate frame</td>
+<td>85</td>
+<td>Scope, horizon and controls are explicit, but the baseline against Amazon's current committed capital is unvalidated.</td>
+</tr>
+<tr>
+<td>Creative, doable alternatives</td>
+<td>80</td>
+<td>Three distinct, feasible policies including an adaptive one; variants like an AMD second source were not modeled.</td>
+</tr>
+<tr>
+<td>Meaningful, reliable information</td>
+<td>55</td>
+<td>Public facts are solid, but costs, contracts, workload eligibility and probabilities are synthetic.</td>
+</tr>
+<tr>
+<td>Clear values and trade-offs</td>
+<td>70</td>
+<td>NPV leads and the trade-offs are named, but the committee's risk tolerance has not been measured.</td>
+</tr>
+<tr>
+<td>Logically correct reasoning</td>
+<td>75</td>
+<td>One consistent model across futures, simulation and utility, but only C can adapt and probabilities are uncalibrated.</td>
+</tr>
+<tr>
+<td>Commitment to action</td>
+<td>55</td>
+<td>A 90-day plan and one-week ask exist, but owners, thresholds and funding are not yet agreed.</td>
+</tr>
+</tbody>
+</table>
+<p>A "What the 90 days fixes" list names the gate that addresses each weakest element (for example, information → gates 1–2 replace synthetic figures with real data). "Reset to team scores" restores the defaults.</p>
+<h2>08. Trade-off synthesis</h2>
+<p>The priority picker:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Favored</th>
+<th>Values (A / B / C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Highest expected NPV</td>
+<td>C</td>
+<td>$5.79B / $5.67B / $6.07B</td>
+</tr>
+<tr>
+<td>Smallest Shock loss</td>
+<td>A</td>
+<td>−$0.53B / −$3.72B / −$1.70B</td>
+</tr>
+<tr>
+<td>Lowest chance of loss</td>
+<td>A</td>
+<td>19.4% / 29.5% / 25.2%</td>
+</tr>
+<tr>
+<td>Largest upside</td>
+<td>B</td>
+<td>+$11.54B / +$15.34B / +$14.61B</td>
+</tr>
+<tr>
+<td>Fastest payback</td>
+<td>A</td>
+<td>1.7 / 2.1 / 2.0 years</td>
+</tr>
+<tr>
+<td>Highest EBITDA</td>
+<td>C</td>
+<td>$17.96B / $19.05B / $19.47B</td>
+</tr>
+</tbody>
+</table>
+<h2>09. Case questions</h2>
+<p>The case's five discussion questions, each answered on the page with a short claim and supporting evidence:</p>
+<ol>
+<li><strong>Microsoft comparison.</strong> <em>Same logic:</em> both pay to keep a switch option (Policy C). <em>Differences:</em> Microsoft hedges AI models (OpenAI plus in-house models, and the Maia chip unveiled in Nov 2023); AWS hedges hardware (Nvidia plus Trainium), has designed chips since 2015 and runs them at Rainier scale.</li>
+<li><strong>Captive customer.</strong> <em>Volume</em> spreads each generation's fixed cost (most of Alexa moved to Inferentia; Rainier runs about 500,000 Trainium2 chips). <em>Learning:</em> real workloads mature the Neuron software. The case contrasts Google's TPU (captive demand) with Project Loon (none). <em>Risk:</em> one anchor customer is part of the Shock future.</li>
+<li><strong>Meta signal.</strong> Amazon can direct its own teams; Meta chose AWS silicon while owning an alternative (MTIA), so it is an independent test of price-performance and software.</li>
+<li><strong>"Half the cost" vs CUDA.</strong> Not enough: porting costs engineering time and risk. It also takes Neuron support for standard PyTorch and JAX, migration help and credits, guaranteed capacity, and reference customers.</li>
+<li><strong>When to cut Nvidia.</strong> Once Trainium sustains, for two or more generations, verified savings of 30%+ per workload after porting, service-level performance, growing paid outside use and secure supply. Then shift workload by workload and never go to zero (Policy C, not B).</li>
+</ol>
+<p><strong>Fact-check:</strong> the case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The Q3 answer holds either way.</p>
+<h2>10. Decision request: committee simulator</h2>
+<p>The committee is asked to approve Policy C as a direction, not a $3.48B check. Visitors play the committee through three sequential gates:</p>
+<ol>
+<li><strong>Gate 1, validate the inputs (days 0–30).</strong> Set the validated chance of a Shock (0–60%) and the committee's risk tolerance R ($5B–$100B). These sliders are linked to Risk the risk-appetite and downturn-odds panels, so moving one moves the other. A readout shows the leading policy and all three certainty equivalents. "Sign off inputs" snapshots the values.</li>
+<li><strong>Gate 2, test the economics (days 30–60).</strong> Set the verified saving per workload after porting (threshold 30%) and tick three maturity checks: service levels met, paid outside adoption growing, supply secured without a new single point of failure. Custom-chip economics are "Verified" only if all four pass. This is a pass/fail test: the NPVs already assume the model's savings, and the gate checks that real workloads deliver them. If gate 1 favors A, a note explains that the test can't change the decision. "Sign off economics" unlocks gate 3.</li>
+<li><strong>Gate 3, release decision (days 60–90).</strong> Computed from the signed-off values:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Leading policy at gate 1</th>
+<th>Gate 2 economics</th>
+<th>Decision</th>
+<th>Capital released</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>either</td>
+<td>Fund A · GPU-led (custom stays at 20%)</td>
+<td>$3.14B</td>
+</tr>
+<tr>
+<td>B or C</td>
+<td>verified</td>
+<td>Release that policy</td>
+<td>B $3.71B · C $3.48B</td>
+</tr>
+<tr>
+<td>B or C</td>
+<td>not verified</td>
+<td>Hold the custom expansion · fund A, re-test next generation</td>
+<td>$3.14B</td>
+</tr>
+</tbody>
+</table>
+<p>Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" scans the nearest P(Shock) and R at which the leading policy changes (for example, at 30% and $50B: a P(Shock) of 53% or an R of $32B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.</p>
+<p><strong>Your call vs the committee</strong> compares the visitor's opening pick with the committee's decision, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.</p>
+<p>The thresholds are the team's proposed criteria (the same maturity triggers as case question 5), not Amazon policy.</p>
+<h2>Using the exhibit in a presentation</h2>
+<p>Use the deck for the narrative and the webpage for live what-ifs. Good moments: switch the risk-appetite panel from Bold to Cautious and watch A take over; drag the downturn-odds panel below the 10% marker and watch B overtake C; click "Negative" in the pilot explorer to show Shock jumping to 53%; and run the committee simulator with a 20% verified saving to show the custom expansion being held. The winner map (winner map) is a good Q&amp;A visual for "what would change your answer?"</p>
+<p><a class="back" href="index.html">← Back to the decision page</a></p></div></body></html>

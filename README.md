@@ -13,7 +13,7 @@ Open `index.html` in a browser, or serve this folder with a local static web ser
 - `index.html`: decision context, history, decision frame, policies and futures, economics, risk labs, real option and pilot signal, decision quality, trade-offs, case questions, committee simulator, sources
 - `styles.css`: responsive styling
 - `script.js`: your-pick hook, frame chips, policy cards, risk-tolerance and P(Shock) labs, winner map, pilot-signal (Bayes) explorer, five-rules stepper, decision-quality spider, priority picker, committee simulator (three gates with inputs), your-call verdict
-- `webpage-guide.md`: section-by-section explanation and every calculation
+- `webpage-guide.md` (source) and `guide.html` (formatted page linked from the footer): section-by-section explanation and every calculation
 
 ## Data
 
