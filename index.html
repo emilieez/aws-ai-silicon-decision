@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -23,7 +23,7 @@
       <a href="#value" class="nav-link">Value</a>
       <a href="#risk" class="nav-link">Risk</a>
       <a href="#option" class="nav-link">Option</a>
-      <a href="#quality" class="nav-link">Quality</a>
+      <a href="#quality" class="nav-link">Readiness</a>
       <a href="#questions" class="nav-link">Questions</a>
       <a href="#plan" class="nav-link">90 days</a>
     </nav>
@@ -56,6 +56,15 @@
         </div>
       </div>
       <div class="recommendation"><span>OUR RECOMMENDATION</span><strong>Approve Policy C as direction + 90-day validation</strong><small>Do not release the full $3.48B now · fund by gates</small></div>
+      <div class="ask">
+        <span class="kicker">WHAT WE NEED FROM THE COMMITTEE TODAY</span>
+        <ol>
+          <li><b>Approve Policy C</b> (adaptive dual-track) as the direction.</li>
+          <li><b>Authorize a 90-day validation</b>, owned by the CFO and AWS finance, with three gates.</li>
+          <li><b>Decide within one week.</b> No capital moves until the gates pass.</li>
+        </ol>
+        <a class="ask-cta" href="#plan">Run the decision yourself ↓</a>
+      </div>
     </section>
 
     <section id="history" class="section section-wrap">
@@ -110,13 +119,14 @@
     <section id="choice" class="section dark section-wrap">
       <div class="section-heading inverse">
         <div><p class="eyebrow">03 · THE CHOICE</p><h2>Three policies, three futures</h2></div>
-        <p>Select a policy to see its NPV in each future. Its row is also highlighted in the payoff table below.</p>
+        <p>Click a policy to view its NPV in each future (marked "Viewing"). Your pick from the top of the page is marked "Your pick".</p>
       </div>
       <p class="section-note inverse-note">Policies are what AWS controls. Futures are what it does not. Each policy faces the same three futures with a different financial response.</p>
       <div class="strategy-grid">
         <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
           <span class="your-badge">YOUR PICK</span>
+          <span class="viewing-tag">VIEWING</span>
           <h3>GPU-led</h3>
           <p class="card-tag">Prioritize commercial accelerators</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:20%"></i></div><b>20% throughout</b></div>
@@ -125,6 +135,7 @@
         <button class="strategy-card" data-strategy="B">
           <div class="card-num">B</div>
           <span class="your-badge">YOUR PICK</span>
+          <span class="viewing-tag">VIEWING</span>
           <h3>Custom-first</h3>
           <p class="card-tag">Accelerate Amazon silicon</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:70%"></i></div><b>70% throughout</b></div>
@@ -133,6 +144,7 @@
         <button class="strategy-card selected" data-strategy="C">
           <div class="card-num">C</div>
           <span class="your-badge">YOUR PICK</span>
+          <span class="viewing-tag">VIEWING</span>
           <h3>Adaptive dual-track</h3>
           <p class="card-tag">Rebalance after a pilot signal</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:35%"></i></div><b>35% in 2027 → 70% or 10%</b></div>
@@ -218,7 +230,7 @@
         </table>
       </div>
 
-      <h3 class="lab-title">Lab 1 · Risk tolerance</h3>
+      <h3 class="lab-title">Risk appetite <small>How much downside can the committee live with?</small></h3>
       <div class="calc-grid lab">
         <aside class="control-panel">
           <div class="control-title"><span>Risk tolerance</span><span class="live-dot">LIVE</span></div>
@@ -231,33 +243,33 @@
             <input id="riskTol" type="range" min="5" max="100" step="1" value="50">
             <div class="ticks" id="rTicks"></div>
           </div>
-          <p class="panel-note">Smaller R = more risk-averse. The marker shows where the preferred policy flips. Exponential utility, illustrative only; Amazon's real preference has not been elicited.</p>
+          <p class="panel-note"><b>R is the committee's risk tolerance in dollars:</b> roughly the size of loss it can absorb without flinching. $10B is cautious; $50B is bold. The orange marker shows where the preferred policy flips. Uses the downturn odds set below (now <b id="riskShockNow">30%</b>). Illustrative; Amazon's real preference has not been measured.</p>
         </aside>
         <div class="chart-panel">
           <div class="chart-head">
-            <div><small>PREFERRED POLICY</small><strong id="ceWinner">C · Adaptive</strong></div>
+            <div><small>PREFERRED POLICY AT THIS RISK APPETITE</small><strong id="ceWinner">C · Adaptive</strong></div>
             <div id="ceBadge" class="status positive">MATCHES EXPECTED NPV</div>
           </div>
-          <div class="formula">CE = −R · ln Σ p · e<sup>−NPV/R</sup> &nbsp;·&nbsp; risk cost = expected NPV − CE</div>
+          <p class="lab-explain">Each bar is a policy's <b>risk-adjusted value</b>: the sure amount the committee would accept instead of the gamble (a "certainty equivalent"). The hatched part is the value given up for safety.</p>
           <div class="ev-chart stacked" id="ceChart">
             <div class="ev-row" data-policy="A"><span>A · GPU-led</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
             <div class="ev-row" data-policy="B"><span>B · Custom-first</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
             <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
           </div>
-          <p class="micro-note"><span class="key solid"></span> certainty equivalent (the sure amount the committee would accept) <span class="key hatch"></span> risk cost given up for safety</p>
+          <p class="micro-note"><span class="key solid"></span> risk-adjusted value <span class="key hatch"></span> value given up for safety</p>
           <div class="results-row">
-            <div><small>A overtakes C below</small><strong id="rFlip">R ≈ $33B</strong></div>
+            <div><small id="rFlipLabel">A gives way to C at</small><strong id="rFlip">R ≈ $33B</strong></div>
             <div><small>Risk cost of C</small><strong id="riskCostC">—</strong></div>
             <div><small>Risk cost of A</small><strong id="riskCostA">—</strong></div>
           </div>
         </div>
       </div>
 
-      <h3 class="lab-title">Lab 2 · Chance of a Shock</h3>
+      <h3 class="lab-title">Downturn odds <small>How likely is the Shock future?</small></h3>
       <div class="calc-grid lab">
         <aside class="control-panel">
           <div class="control-title"><span>Sensitivity</span><span class="live-dot">LIVE</span></div>
-          <label for="shockProb"><span>P(Shock)</span><output id="shockOut">30%</output></label>
+          <label for="shockProb"><span>Chance of a Shock (downturn)</span><output id="shockOut">30%</output></label>
           <div class="slider-wrap">
             <input id="shockProb" type="range" min="0" max="68" step="1" value="30">
             <div class="ticks" id="sTicks"></div>
@@ -282,32 +294,32 @@
             <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i></div><b>—</b></div>
           </div>
           <div class="results-row">
-            <div><small>C minus A (live, rounded inputs)</small><strong id="gapCA">+$0.28B</strong></div>
-            <div><small>C minus B (live, rounded inputs)</small><strong id="gapCB">+$0.39B</strong></div>
-            <div><small>B overtakes C below</small><strong id="crossover">P(Shock) ≈ 10.1%</strong></div>
+            <div><small>C's lead over A</small><strong id="gapCA">+$0.28B</strong></div>
+            <div><small>C's lead over B</small><strong id="gapCB">+$0.40B</strong></div>
+            <div><small>B overtakes C below</small><strong id="crossover">≈ 9.8% chance of Shock</strong></div>
           </div>
         </div>
       </div>
 
-      <h3 class="lab-title">Lab 3 · Both assumptions at once</h3>
+      <h3 class="lab-title">Both together <small>Who wins at each combination?</small></h3>
       <div class="map-wrap">
         <div class="map-copy">
           <strong>Who wins depends on where the committee stands</strong>
-          <p>Each cell shows the policy with the highest certainty equivalent for that chance of Shock and risk tolerance. The ring marks your current settings from Labs 1 and 2.</p>
+          <p>Each cell shows the policy with the highest certainty equivalent for that chance of Shock and risk tolerance. The ring marks your current risk appetite and downturn odds; click any cell to jump there.</p>
           <div class="legend"><span class="lg A">A · GPU-led</span><span class="lg B">B · Custom-first</span><span class="lg C">C · Adaptive</span></div>
           <div class="map-now"><small>AT YOUR SETTINGS</small><strong id="mapWinner">C · Adaptive</strong><span id="mapWhere">P(Shock) 30% · R $50B</span></div>
         </div>
         <div class="map-grid-wrap">
           <div class="map-grid" id="winnerMap" role="img" aria-label="Winning policy by chance of Shock and risk tolerance"></div>
           <div class="map-xlabel">Risk tolerance R ($B) → bolder</div>
-          <div class="map-ylabel">P(Shock) ↓</div>
+          <div class="map-ylabel">Chance of Shock ↓</div>
         </div>
       </div>
       <details class="calculation-note">
         <summary>How the risk numbers are calculated</summary>
-        <p><strong>Certainty equivalent</strong> for each policy: CE = −R × ln[p<sub>Scale</sub> e<sup>−Scale/R</sup> + p<sub>Mixed</sub> e<sup>−Mixed/R</sup> + p<sub>Shock</sub> e<sup>−Shock/R</sup>]. Risk cost = expected NPV − CE. At R = $10B: A 4.66, B 3.07 (3.06 in the unrounded workbook), C 4.15. At R = $50B: A 5.56, B 5.11, C 5.65. A overtakes C below R ≈ $33B at the base probabilities.</p>
-        <p><strong>Crossover</strong> (Lab 2, risk-neutral): B and C tie where 0.32 × (15.34 − 14.61) + (0.68 − s) × (4.95 − 5.00) + s × (−3.72 + 1.70) = 0, so s ≈ 10.1% from the rounded matrix. The team workbook, with unrounded values, gives 9.8%.</p>
-        <p><strong>Map</strong>: probabilities are 0.32 / (0.68 − s) / s; the rightmost column is risk-neutral (expected NPV). Live values use the rounded matrix, so they can differ from the workbook by ±$0.01B.</p>
+        <p><strong>Certainty equivalent</strong> for each policy: CE = −R × ln[p<sub>Scale</sub> e<sup>−Scale/R</sup> + p<sub>Mixed</sub> e<sup>−Mixed/R</sup> + p<sub>Shock</sub> e<sup>−Shock/R</sup>]. Risk cost = expected NPV − CE. At a 30% chance of Shock and R = $10B: A 4.66, B 3.06, C 4.15. At R = $50B: A 5.56, B 5.11, C 5.65. A overtakes C below R ≈ $33B at a 30% chance of Shock.</p>
+        <p><strong>Crossover</strong> (downturn odds, risk-neutral): B and C tie where 0.32 × ΔScale + (0.68 − s) × ΔMixed + s × ΔShock = 0, which gives s ≈ 9.8%.</p>
+        <p><strong>Map</strong>: probabilities are 0.32 / (0.68 − s) / s; the rightmost column is risk-neutral (expected NPV). All live calculations use the team workbook's unrounded NPVs; the tables show them rounded to two decimals.</p>
       </details>
     </section>
 
@@ -333,7 +345,7 @@
           <p class="panel-note">The pilot is imperfect: it reads positive 90% of the time in Scale, 45% in Mixed, 10% in Shock. Overall P(positive) = 0.489.</p>
         </div>
         <div class="signal-chart">
-          <small>WHAT THE COMMITTEE NOW BELIEVES · P(future | pilot)</small>
+          <small>WHAT THE COMMITTEE NOW BELIEVES ABOUT EACH FUTURE</small>
           <div class="ev-chart" id="beliefChart">
             <div class="ev-row" data-f="0"><span>Scale</span><div class="ev-track pct"><i></i></div><b>—</b></div>
             <div class="ev-row" data-f="1"><span>Mixed</span><div class="ev-track pct"><i></i></div><b>—</b></div>
@@ -351,7 +363,7 @@
         <div><small>CURRENT BEST · POLICY C</small><strong>$6.07B</strong></div>
         <div class="voi-arrow">→</div>
         <div><small>IF THE FUTURE WERE KNOWN FIRST</small><strong>$7.00B</strong></div>
-        <div class="voi-value"><small>EVPI · CEILING ON INFORMATION</small><strong>$0.93B</strong></div>
+        <div class="voi-value"><small>VALUE OF PERFECT FORESIGHT (EVPI)</small><strong>$0.93B</strong></div>
       </div>
       <p class="micro-note">EVPI is an upper bound on the gross value of perfect information, not a pilot budget. Only buy information that can change the action: matched unit economics, workload eligibility, contract exposure, switching cost.</p>
       <details class="calculation-note">
@@ -364,7 +376,7 @@
 
     <section id="quality" class="section section-wrap">
       <div class="section-heading">
-        <div><p class="eyebrow">07 · DECISION QUALITY</p><h2>A decision is only as strong as its weakest link</h2></div>
+        <div><p class="eyebrow">07 · DECISION QUALITY &amp; READINESS</p><h2>Where we're not ready yet</h2></div>
         <p>The five rules turn the numbers into a choice. The six elements show what is still unproven.</p>
       </div>
       <div class="rules">
@@ -381,13 +393,13 @@
 
       <div class="dq-wrap">
         <div class="dq-controls">
-          <div class="control-title"><span>Rate the six elements</span><span class="live-dot">LIVE</span></div>
+          <div class="control-title"><span>Our self-assessment</span><span class="live-dot">EDITABLE</span></div><p class="panel-note dq-intro">Six elements of a quality decision, scored by the team. Disagree? Drag a score and see the weakest link move.</p>
           <div id="dqSliders"></div>
           <button id="dqReset" class="reset-btn">Reset to team scores</button>
         </div>
         <div class="dq-chart">
           <svg id="dqSpider" viewBox="-70 0 560 380" role="img" aria-label="Decision quality spider chart"></svg>
-          <div class="dq-weak"><small>WEAKEST LINK</small><strong id="dqWeak">—</strong><p>Overall decision quality is capped here. Elements from Lecture 1; team scores are an illustrative self-assessment.</p></div>
+          <div class="dq-weak"><small>WEAKEST LINK</small><strong id="dqWeak">—</strong><p>A decision is only as strong as its weakest element.</p><small class="fix-label">WHAT THE 90 DAYS FIXES</small><ul id="dqFix"></ul></div>
         </div>
       </div>
     </section>
@@ -440,7 +452,7 @@
     <section id="plan" class="section outcome-section section-wrap">
       <div class="section-heading inverse">
         <div><p class="eyebrow">10 · DECISION REQUEST</p><h2>Run the 90-day validation yourself</h2></div>
-        <p>We ask the committee to approve Policy C as a direction, not a $3.48B check. Play the committee: enter what each gate found and see what capital gets released.</p>
+        <p>Today we ask for direction, not money. Capital moves only after gate 3. Play the committee: enter what each gate found and see what gets released.</p>
       </div>
       <div class="release" id="releaseStatus"><small>STATUS</small><strong>Gate 1 open · $0 released</strong><div class="release-bar"><i></i></div></div>
 
@@ -449,8 +461,8 @@
           <header><small>GATE 1 · DAYS 0–30</small><span class="gate-state">Open</span></header>
           <h3>Validate the inputs</h3>
           <p class="sim-q">What did finance's review find?</p>
-          <label for="simShock"><span>Validated chance of a Shock</span><output id="simShockOut">30%</output></label>
-          <input id="simShock" type="range" min="0" max="60" step="1" value="30">
+          <label for="simShock"><span>Validated chance of a Shock (downturn)</span><output id="simShockOut">30%</output></label>
+          <input id="simShock" type="range" min="0" max="68" step="1" value="30">
           <label for="simR"><span>Committee risk tolerance R</span><output id="simROut">$50B</output></label>
           <input id="simR" type="range" min="5" max="100" step="1" value="50">
           <div class="sim-readout"><small>LEADING POLICY AT THESE INPUTS</small><strong id="simLead">C · Adaptive</strong><span id="simLeadCE"></span></div>
@@ -466,6 +478,8 @@
             <input id="simSave" type="range" min="0" max="60" step="1" value="35">
             <div class="ticks" id="saveTicks"></div>
           </div>
+          <p class="sim-note">A pass/fail test. The NPVs already assume the model's savings; this checks that real workloads deliver them.</p>
+          <p class="sim-note warn" id="gate2Note" hidden>Gate 1 favors A · GPU-led, so this test can't change the decision. Record it anyway; it matters if the inputs change.</p>
           <div class="checks">
             <label><input type="checkbox" id="chkSla" checked> Meets service levels on the main model types</label>
             <label><input type="checkbox" id="chkAdopt" checked> Paid outside adoption is growing</label>
@@ -478,7 +492,7 @@
         <article class="sim-card locked" id="gate3">
           <header><small>GATE 3 · DAYS 60–90</small><span class="gate-state">Locked</span></header>
           <h3>Release decision</h3>
-          <p class="sim-q">Recompute with the signed-off inputs and release capital only if thresholds pass.</p>
+          <p class="sim-q">Recompute with the signed-off inputs and release capital only if thresholds pass. Funds go out in stages tied to milestones set during validation.</p>
           <div class="decision" id="decision">
             <small>COMMITTEE DECISION</small>
             <strong id="decHead">Waiting for gates 1 and 2</strong>
@@ -489,14 +503,14 @@
           <button class="sim-btn ghost" id="simReset">Start over</button>
         </article>
       </div>
-      <p class="micro-note inverse-note">The inputs here are linked to the Risk labs above, so moving one moves the other. Thresholds are the team's proposed criteria, not Amazon policy, and all model values are synthetic.</p>
+      <p class="micro-note inverse-note">Gate 1's sliders are linked to the risk-appetite and downturn-odds panels above, so moving one moves the other. Thresholds are the team's proposed criteria, not Amazon policy, and all model values are synthetic.</p>
 
       <div class="verdict" id="verdict">
         <small>YOUR CALL VS THE COMMITTEE</small>
         <div class="verdict-grid">
           <div><span>You picked</span><strong id="vPick">—</strong></div>
           <div><span>Committee decision</span><strong id="vDec">Pending</strong></div>
-          <div><span>Expected NPV at your P(Shock)</span><strong id="vEv">—</strong></div>
+          <div><span>Expected NPV at your downturn odds</span><strong id="vEv">—</strong></div>
           <div><span>Your priority</span><strong id="vPr">—</strong></div>
         </div>
         <p id="vText">Pick a policy at the top of the page to compare.</p>
@@ -530,11 +544,13 @@
     </section>
   </main>
 
+  <a class="float-cta" id="floatCta" href="#plan" hidden>Run the decision ↓</a>
+
   <footer>
     <span>CSCI E-188 · Amazon custom silicon case · classroom simulation</span>
     <span><a href="webpage-guide.md">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

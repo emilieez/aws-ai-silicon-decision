@@ -13,9 +13,9 @@ This guide explains the exhibit section by section: what each interaction does a
 | 02 Decision frame | Decision-or-uncertainty chips |
 | 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
 | 04 Engineering economics | — (value chain, payoff matrix, scorecard) |
-| 05 Risk | Lab 1 risk tolerance · Lab 2 P(Shock) · Lab 3 winner map |
+| 05 Risk | Risk appetite · Downturn odds · Both together (winner map) |
 | 06 Real options & information | Pilot-signal explorer (Bayes) |
-| 07 Decision quality | Five-rules stepper · decision-quality spider |
+| 07 Decision quality & readiness | Five-rules stepper · readiness spider with "what the 90 days fixes" |
 | 08 Trade-off synthesis | Priority picker |
 | 09 Case questions | — |
 | 10 Decision request | Committee simulator (three gates with inputs) · "Your call vs the committee" |
@@ -26,7 +26,9 @@ A simulated AWS investment committee decides how to split new AI-chip capital fo
 
 **Recommendation:** approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.
 
-**Your pick.** Visitors choose A, B or C before reading. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the Lab 1 and Lab 2 charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
+**The ask.** A box under the recommendation lists what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.
+
+**Your pick.** Visitors choose A, B or C before reading. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.
 
 ## 01. How we got here (history timeline)
 
@@ -80,7 +82,7 @@ E[\text{NPV}] = 0.32\,\text{NPV}_{\text{Scale}} + 0.38\,\text{NPV}_{\text{Mixed}
 - B: 0.32(15.34) + 0.38(4.95) + 0.30(−3.72) = 4.909 + 1.881 − 1.116 = **5.67** (workbook 5.671)
 - C: 0.32(14.61) + 0.38(5.00) + 0.30(−1.70) = 4.675 + 1.900 − 0.510 = **6.07** (workbook 6.067)
 
-The rounded matrix reproduces the workbook within $0.01B. The static tables show the workbook values; the live lab computes from the rounded matrix.
+The live panels compute from the workbook's unrounded NPVs (A 11.544 / 5.924 / −0.534; B 15.339 / 4.945 / −3.723; C 14.612 / 5.002 / −1.697), so every live number matches the tables and the deck: expected NPV 5.785 / 5.671 / 6.067, B-vs-C crossover 9.8%, EVPI $0.93B.
 
 B wins in Scale; A wins in Mixed and Shock; C wins on expected NPV. C leads A by $0.28B and B by $0.40B, which is modest against about $6B of value.
 
@@ -113,7 +115,7 @@ Cash ROI is undiscounted five-year net cash profit divided by total five-year ca
 Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.
 
 
-### Lab 1: risk tolerance
+### Risk appetite
 
 With exponential utility \(U(x) = -e^{-x/R}\), the certainty equivalent of each policy is
 
@@ -126,14 +128,16 @@ using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means mo
 
 | R | A | B | C | Preferred |
 |---|---|---|---|---|
-| $10B | 4.66 | 3.07 (workbook 3.06) | 4.15 | A |
+| $10B | 4.66 | 3.06 | 4.15 | A |
 | $50B | 5.56 | 5.11 | 5.65 | C |
 
-**Flip point.** At the base probabilities, C's certainty equivalent exceeds A's for R ≥ about **$33B**; below that A is preferred. A marker on the slider shows the flip.
+**Plain-language framing.** The page calls the certainty equivalent a "risk-adjusted value" and explains R as roughly the loss the committee can absorb ($10B cautious, $50B bold).
+
+**Flip points.** The risk-appetite panel uses the chance of Shock set in the downturn-odds panel. Orange markers show every R in $5–100B where the preferred policy changes: at 30%, A gives way to C at about **$33B**; at 5%, A→C at $20B and C→B at $31B.
 
 **Risk cost** = expected NPV − CE, drawn as a hatched segment after each bar. At R = $50B: C 6.07 − 5.65 ≈ $0.41B, A 5.78 − 5.56 ≈ $0.23B.
 
-### Lab 2: chance of a Shock
+### Downturn odds
 
 The slider sets s = P(Shock) from 0% to 68%, holding P(Scale) at 32% and P(Mixed) = 0.68 − s:
 
@@ -141,9 +145,9 @@ The slider sets s = P(Shock) from 0% to 68%, holding P(Scale) at 32% and P(Mixed
 E[\text{NPV}](s) = 0.32\,\text{NPV}_{\text{Scale}} + (0.68 - s)\,\text{NPV}_{\text{Mixed}} + s\,\text{NPV}_{\text{Shock}}
 \]
 
-Markers show the base case (30%) and the B↔C crossover. The live gaps are labelled "rounded inputs" because they use the rounded matrix (C − B shows +$0.39B; the workbook's +$0.40B is quoted in the static note).
+Markers show our estimate (30%) and the B↔C crossover (≈ 9.8%). Moving this slider also updates the risk-appetite panel, the winner map and gate 1 of the simulator.
 
-**Crossover.** B and C tie where
+**Crossover.** With the rounded table values, B and C tie where
 
 \[
 0.32(15.34 - 14.61) + (0.68 - s)(4.95 - 5.00) + s(-3.72 + 1.70) = 0
@@ -151,14 +155,14 @@ Markers show the base case (30%) and the B↔C crossover. The live gaps are labe
 s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 10.1\%
 \]
 
-The team workbook, using unrounded NPVs, gives 9.8%. Below the crossover B has the higher expected NPV; above it C does. A never overtakes C on this slider: C − A = 0.357 − 0.25s, which stays positive from 0.36 at s = 0 to 0.19 at s = 68%.
+The unrounded workbook values used on the page give 9.8%. Below the crossover B has the higher expected NPV; above it C does. A never overtakes C on this slider: C − A = 0.357 − 0.25s, which stays positive from 0.36 at s = 0 to 0.19 at s = 68%.
 
 At s = 5%: A 7.40, B 7.84, C 7.74 (B leads). At s = 30%: A 5.78, B 5.67, C 6.07.
 
 
-### Lab 3: winner map
+### Both together: winner map
 
-A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current Lab 1 and Lab 2 settings; clicking a cell moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.
+A grid of P(Shock) (0–60%, rows) by risk tolerance R ($5B–$100B plus risk-neutral ∞, columns). Each cell shows the policy with the highest certainty equivalent using probabilities 0.32 / (0.68 − s) / s. The ringed cell is the nearest cell to the current risk-appetite and downturn-odds settings; clicking a cell moves both sliders there. Pattern: A wins for cautious committees, B only when Shock is very unlikely and the committee is bold, C across the middle.
 
 ## 06. Real options and value of information
 
@@ -193,9 +197,9 @@ EVPI is a ceiling on the gross value of perfect information, not a pilot budget 
 
 ## 07. Decision quality
 
-**Five rules stepper.** Steps through probability (32/38/30), order (best +$15.34B, worst −$3.72B), equivalence (needs the committee's risk preference, illustrated with Lab 1's R), substitution (each policy's CE at the current R) and choice (the highest CE). Steps 4 and 5 update when Lab 1 changes.
+**Five rules stepper.** Steps through probability (32/38/30), order (best +$15.34B, worst −$3.72B), equivalence (needs the committee's risk preference, illustrated with the risk appetite's R), substitution (each policy's CE at the current R) and choice (the highest CE). Steps 4 and 5 update when the risk-appetite panel changes.
 
-**Decision-quality spider.** Six sliders, preset to the team's illustrative self-assessment (Lecture 1 elements): frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. "Reset to team scores" restores the defaults.
+**Readiness spider ("Where we're not ready yet").** Six sliders, preset to the team's illustrative self-assessment: frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. A "What the 90 days fixes" list names the gate that addresses each weakest element (for example, information → gates 1–2 replace synthetic figures with real data). "Reset to team scores" restores the defaults.
 
 ## 08. Trade-off synthesis
 
@@ -226,8 +230,8 @@ The case's five discussion questions, each answered on the page with a short cla
 
 The committee is asked to approve Policy C as a direction, not a $3.48B check. Visitors play the committee through three sequential gates:
 
-1. **Gate 1, validate the inputs (days 0–30).** Set the validated chance of a Shock (0–60%) and the committee's risk tolerance R ($5B–$100B). These sliders are linked to Risk Labs 1 and 2, so moving one moves the other. A readout shows the leading policy and all three certainty equivalents. "Sign off inputs" snapshots the values.
-2. **Gate 2, test the economics (days 30–60).** Set the verified saving per workload after porting (threshold 30%) and tick three maturity checks: service levels met, paid outside adoption growing, supply secured without a new single point of failure. Custom-chip economics are "Verified" only if all four pass. "Sign off economics" unlocks gate 3.
+1. **Gate 1, validate the inputs (days 0–30).** Set the validated chance of a Shock (0–60%) and the committee's risk tolerance R ($5B–$100B). These sliders are linked to Risk the risk-appetite and downturn-odds panels, so moving one moves the other. A readout shows the leading policy and all three certainty equivalents. "Sign off inputs" snapshots the values.
+2. **Gate 2, test the economics (days 30–60).** Set the verified saving per workload after porting (threshold 30%) and tick three maturity checks: service levels met, paid outside adoption growing, supply secured without a new single point of failure. Custom-chip economics are "Verified" only if all four pass. This is a pass/fail test: the NPVs already assume the model's savings, and the gate checks that real workloads deliver them. If gate 1 favors A, a note explains that the test can't change the decision. "Sign off economics" unlocks gate 3.
 3. **Gate 3, release decision (days 60–90).** Computed from the signed-off values:
 
 | Leading policy at gate 1 | Gate 2 economics | Decision | Capital released |
@@ -244,4 +248,4 @@ The thresholds are the team's proposed criteria (the same maturity triggers as c
 
 ## Using the exhibit in a presentation
 
-Use the deck for the narrative and the webpage for live what-ifs. Good moments: switch Risk Lab 1 from Bold to Cautious and watch A take over; drag Risk Lab 2 below the 10% marker and watch B overtake C; click "Negative" in the pilot explorer to show Shock jumping to 53%; and run the committee simulator with a 20% verified saving to show the custom expansion being held. The winner map (Lab 3) is a good Q&A visual for "what would change your answer?"
+Use the deck for the narrative and the webpage for live what-ifs. Good moments: switch the risk-appetite panel from Bold to Cautious and watch A take over; drag the downturn-odds panel below the 10% marker and watch B overtake C; click "Negative" in the pilot explorer to show Shock jumping to 53%; and run the committee simulator with a 20% verified saving to show the custom expansion being held. The winner map (winner map) is a good Q&A visual for "what would change your answer?"

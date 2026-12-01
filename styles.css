@@ -255,3 +255,24 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .decision.alt{border-color:#4b6aa8}.decision.hold{border-color:#7a6326;background:#2b2618}.decision.hold strong{color:#f2c46b}
 .flip{margin-top:12px}.flip p{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:#c8d1df}
 @media(max-width:900px){.sim-grid{grid-template-columns:1fr}}
+
+/* Committee-clarity pass */
+.ask{grid-column:1/-1;margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+.ask .kicker{grid-column:1/-1}
+.ask ol{margin:0;padding-left:18px;display:grid;gap:4px}.ask li{font-size:13px;line-height:1.5;color:#3d4757}.ask li b{color:var(--ink)}
+.ask-cta{align-self:end;padding:11px 16px;border-radius:20px;background:var(--navy);color:white;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+.lab-title small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.lab-explain{margin:16px 0 4px;font-size:12px;line-height:1.6;color:#3d4757}
+.panel-note b{color:var(--ink)}
+.sim-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#aab5c6}
+.sim-note.warn{padding:8px 10px;border-radius:6px;background:#2b2618;border:1px solid #7a6326;color:#f2c46b}
+.sim-note[hidden]{display:none}
+.viewing-tag{display:none;position:absolute;right:20px;bottom:18px;padding:3px 8px;border-radius:10px;border:1px solid #64a0ff;color:#9cc0ff;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em}
+.strategy-card.selected .viewing-tag{display:block}
+.dq-intro{margin:-18px 0 6px}
+.dq-weak .fix-label{display:block;margin-top:12px}
+.dq-weak ul{margin:6px 0 0;padding-left:16px}.dq-weak li{font-size:11px;line-height:1.55;color:#5b4a3a;margin-bottom:3px}
+.float-cta{position:fixed;right:22px;bottom:22px;z-index:30;padding:12px 18px;border-radius:24px;background:#2474ff;color:white;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(36,116,255,.35)}
+.float-cta[hidden]{display:none}
+@media(max-width:900px){.ask{grid-template-columns:1fr}.ask-cta{justify-self:start}.float-cta{right:14px;bottom:14px;font-size:12px}}
+.ticks span.low{top:14px}.slider-wrap:has(.low){padding-bottom:40px}

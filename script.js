@@ -1,7 +1,9 @@
 const $=(id)=>document.getElementById(id);
 
 // ---------- Model data (synthetic team workbook values) ----------
-const NPV={A:[11.54,5.92,-0.53],B:[15.34,4.95,-3.72],C:[14.61,5.00,-1.70]};  // [Scale, Mixed, Shock], $B
+// Unrounded so live results match the workbook (tables show these rounded to 2 dp):
+// expected NPV 5.785 / 5.671 / 6.067, B-vs-C crossover 9.8%, EVPI 0.93, CE at R=$10B 4.66 / 3.06 / 4.15.
+const NPV={A:[11.544,5.924,-0.534],B:[15.339,4.945,-3.723],C:[14.612,5.002,-1.697]};  // [Scale, Mixed, Shock], $B
 const NAMES={A:'A · GPU-led',B:'B · Custom-first',C:'C · Adaptive'};
 const P_SCALE=0.32;
 const BASE_PROBS=[0.32,0.38,0.30];
@@ -25,8 +27,8 @@ function placeTicks(id,input,marks){
 // ---------- Your call (hero) ----------
 const pickButtons=[...document.querySelectorAll('[data-pick]')];
 const PICK_MSG={
-  A:'<b>The safest bet in a downturn.</b> At base-case assumptions our analysis prefers C, but A wins for a cautious committee. Lab 1 in the Risk section shows exactly where.',
-  B:'<b>The biggest upside.</b> B wins only if a Shock is unlikely (below about 10%). Lab 2 in the Risk section shows the threshold.',
+  A:'<b>The safest bet in a downturn.</b> At base-case assumptions our analysis prefers C, but A wins for a cautious committee. The risk-appetite panel in the Risk section shows exactly where.',
+  B:'<b>The biggest upside.</b> B wins only if a Shock is unlikely (below about 10%). The downturn-odds panel in the Risk section shows the threshold.',
   C:'<b>Same as our recommendation.</b> Keep scrolling to see what could change it: a cautious committee favors A, and a low chance of Shock favors B.'
 };
 function renderPick(animate){
@@ -59,7 +61,7 @@ chips.forEach(c=>c.addEventListener('click',()=>{
 // ---------- Policy cards + per-future bars + matrix highlight ----------
 const strategyData={
   A:{why:'Lowest initial capital ($3.14B), fastest payback (1.7 years) and highest IRR (61.2%). Best policy in the Mixed and Shock futures.',rule:'Preferred if the committee is risk-averse (R below about $33B)'},
-  B:{why:'Largest upside: +$15.34B in the Scale future and the highest 90th-percentile NPV (+$17.10B).',rule:'Leads only if P(Shock) is below about 10%'},
+  B:{why:'Largest upside: +$15.34B in the Scale future and the highest 90th-percentile NPV (+$17.10B).',rule:'Leads only if the chance of a Shock is below about 10%'},
   C:{why:'Highest expected NPV ($6.07B) and five-year EBITDA ($19.47B). Keeps the right, not the obligation, to shift the mix after the 2027 pilot.',rule:'Start at 35%; move to 70% or 10% on the pilot signal'}
 };
 function selectPolicy(k){
@@ -91,19 +93,27 @@ function drawBars(chartId,vals,scaleMax){
   return win;
 }
 
-// ---------- Lab 1: risk tolerance ----------
+// ---------- Risk appetite (uses the downturn odds set below) ----------
 const riskTol=$('riskTol');
 const rButtons=[...document.querySelectorAll('[data-r]')];
-function flipR(p){ // smallest R (5..100) where C's CE >= A's CE
-  for(let R=5;R<=100;R+=0.5){if(ce(NPV.C,p,R)>=ce(NPV.A,p,R))return R;}
-  return null;
+function flipPoints(p){ // every R in $5–100B where the preferred policy changes
+  const out=[]; let prev=null;
+  for(let R=5;R<=100;R+=0.5){
+    const w=best({A:ce(NPV.A,p,R),B:ce(NPV.B,p,R),C:ce(NPV.C,p,R)});
+    if(prev&&w!==prev)out.push({R,from:prev,to:w});
+    prev=w;
+  }
+  return out;
 }
-const baseFlip=flipR(BASE_PROBS);
-placeTicks('rTicks',riskTol,[{v:10,label:'$10B'},{v:baseFlip,label:`flip ≈ $${Math.round(baseFlip)}B`,cls:'mark'},{v:50,label:'$50B'}]);
 function updateRisk(){
-  const R=state.R=+riskTol.value;
+  const R=state.R=+riskTol.value, p=probsFor(state.shock);
   const ev={},c={};
-  for(const k of 'ABC'){ev[k]=expected(NPV[k],BASE_PROBS);c[k]=ce(NPV[k],BASE_PROBS,R);}
+  for(const k of 'ABC'){ev[k]=expected(NPV[k],p);c[k]=ce(NPV[k],p,R);}
+  const flips=flipPoints(p);
+  const marks=[{v:10,label:'$10B'},{v:50,label:'$50B'}].filter(m=>flips.every(f=>Math.abs(f.R-m.v)>12));
+  flips.forEach((f,i)=>marks.push({v:f.R,label:`${f.from}→${f.to} $${Math.round(f.R)}B`,cls:i%2?'mark low':'mark'}));
+  placeTicks('rTicks',riskTol,marks);
+  $('riskShockNow').textContent=`${Math.round(state.shock*100)}%`;
   const win=best(c), evWin=best(ev);
   document.querySelectorAll('#ceChart .ev-row').forEach(row=>{
     const k=row.dataset.policy;
@@ -118,7 +128,8 @@ function updateRisk(){
   $('ceWinner').textContent=NAMES[win];
   $('riskCostC').textContent=fmtB(ev.C-c.C);
   $('riskCostA').textContent=fmtB(ev.A-c.A);
-  $('rFlip').textContent=`R ≈ $${Math.round(baseFlip)}B`;
+  $('rFlipLabel').textContent=flips.length===1?`${flips[0].from} gives way to ${flips[0].to} at`:flips.length?'Preference flips at':'Preference flips at';
+  $('rFlip').textContent=flips.length===1?`R ≈ $${Math.round(flips[0].R)}B`:flips.length?flips.map(f=>`${f.from}→${f.to} $${Math.round(f.R)}B`).join(' · '):'No flip in $5–100B';
   const badge=$('ceBadge');
   badge.textContent=win===evWin?'MATCHES EXPECTED NPV':'RISK AVERSION FLIPS THE CHOICE';
   badge.className=`status ${win===evWin?'positive':'negative'}`;
@@ -128,14 +139,14 @@ function updateRisk(){
 riskTol.addEventListener('input',updateRisk);
 rButtons.forEach(b=>b.addEventListener('click',()=>{riskTol.value=b.dataset.r;updateRisk()}));
 
-// ---------- Lab 2: P(Shock) sensitivity ----------
+// ---------- Downturn odds (P(Shock) sensitivity) ----------
 const shock=$('shockProb');
 function crossoverBC(){
   const d=k=>NPV.B[k]-NPV.C[k];
   return (P_SCALE*d(0)+(1-P_SCALE)*d(1))/(d(1)-d(2));
 }
 const cross=crossoverBC();
-placeTicks('sTicks',shock,[{v:cross*100,label:`B↔C ≈ ${(cross*100).toFixed(1)}%`,cls:'mark'},{v:30,label:'base 30%'}]);
+placeTicks('sTicks',shock,[{v:cross*100,label:`B↔C ≈ ${(cross*100).toFixed(1)}%`,cls:'mark'},{v:30,label:'our estimate 30%'}]);
 function updateSensitivity(){
   const s=state.shock=+shock.value/100, p=probsFor(s);
   const ev={A:expected(NPV.A,p),B:expected(NPV.B,p),C:expected(NPV.C,p)};
@@ -148,11 +159,11 @@ function updateSensitivity(){
   $('evWinner').textContent=NAMES[win];
   $('gapCA').textContent=fmtB(ev.C-ev.A,true);
   $('gapCB').textContent=fmtB(ev.C-ev.B,true);
-  $('crossover').textContent=`P(Shock) ≈ ${(cross*100).toFixed(1)}%`;
+  $('crossover').textContent=`≈ ${(cross*100).toFixed(1)}% chance of Shock`;
   const badge=$('crossBadge'), above=s>=cross;
   badge.textContent=above?'ABOVE CROSSOVER · C LEADS':'BELOW CROSSOVER · B LEADS';
   badge.className=`status ${above?'positive':'negative'}`;
-  renderMap();if(typeof renderSim==='function')renderSim();renderVerdict();
+  updateRisk();  // risk appetite depends on the downturn odds; it also refreshes the map, simulator and verdict
 }
 shock.addEventListener('input',updateSensitivity);
 $('resetShock').addEventListener('click',()=>{shock.value=30;updateSensitivity()});
@@ -165,7 +176,7 @@ map.style.gridTemplateColumns=`44px repeat(${MAP_R.length},1fr)`;
 map.innerHTML='<div class="corner"></div>'+MAP_R.map(r=>`<div class="mh">${r>=1e6?'∞':r}</div>`).join('')+
   MAP_S.map(s=>`<div class="mh row">${s}%</div>`+MAP_R.map(r=>{
     const p=probsFor(s/100), w=best({A:ce(NPV.A,p,r),B:ce(NPV.B,p,r),C:ce(NPV.C,p,r)});
-    return `<div class="cell ${w}" data-s="${s}" data-r="${r}" title="P(Shock) ${s}%, R ${r>=1e6?'risk-neutral':'$'+r+'B'}: ${NAMES[w]}">${w}</div>`;
+    return `<div class="cell ${w}" data-s="${s}" data-r="${r}" title="${s}% chance of Shock, R ${r>=1e6?'risk-neutral':'$'+r+'B'}: ${NAMES[w]}">${w}</div>`;
   }).join('')).join('');
 const near=(arr,v)=>arr.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 function renderMap(){
@@ -174,12 +185,12 @@ function renderMap(){
   const ns=near(MAP_S,s*100), nr=near(MAP_R.slice(0,-1),R);
   map.querySelectorAll('.cell').forEach(c=>c.classList.toggle('here',+c.dataset.s===ns&&+c.dataset.r===nr));
   $('mapWinner').textContent=NAMES[w];
-  $('mapWhere').textContent=`P(Shock) ${Math.round(s*100)}% · R $${R}B`;
+  $('mapWhere').textContent=`${Math.round(s*100)}% chance of Shock · R $${R}B`;
 }
 map.addEventListener('click',e=>{
   const c=e.target.closest('.cell'); if(!c)return;
   shock.value=c.dataset.s; if(+c.dataset.r<1e6) riskTol.value=c.dataset.r;
-  updateSensitivity(); updateRisk();
+  updateSensitivity();
 });
 
 // ---------- Pilot signal explorer (Bayes) ----------
@@ -208,13 +219,14 @@ renderSignal('none');
 let rule=0;
 const ruleButtons=[...document.querySelectorAll('[data-rule]')];
 function renderRule(){
-  const R=state.R, c={A:ce(NPV.A,BASE_PROBS,R),B:ce(NPV.B,BASE_PROBS,R),C:ce(NPV.C,BASE_PROBS,R)}, w=best(c);
+  const R=state.R, p=probsFor(state.shock), pct=x=>`${Math.round(x*100)}%`;
+  const c={A:ce(NPV.A,p,R),B:ce(NPV.B,p,R),C:ce(NPV.C,p,R)}, w=best(c);
   const bodies=[
-    `<strong>Describe what could happen, and how likely it is.</strong><p>Three futures: Scale 32%, Mixed 38%, Shock 30%. Each policy gets an NPV in each future (the payoff table).</p>`,
+    `<strong>Describe what could happen, and how likely it is.</strong><p>Three futures: Scale ${pct(p[0])}, Mixed ${pct(p[1])}, Shock ${pct(p[2])} (from the downturn-odds panel). Each policy gets an NPV in each future (the payoff table).</p>`,
     `<strong>Rank the outcomes from best to worst.</strong><p>Best: B in Scale (+$15.34B). Worst: B in Shock (−$3.72B). Every other outcome sits between them.</p>`,
-    `<strong>Find the sure amount that feels as good as each gamble.</strong><p>This needs the committee's own risk preference. We illustrate it with exponential utility at the risk tolerance set in Lab 1 (currently <b>$${R}B</b>). It has not been elicited from Amazon.</p>`,
-    `<strong>Replace each policy's gamble with its certainty equivalent.</strong><p>At R = $${R}B: A ${fmtB(c.A)} · B ${fmtB(c.B)} · C ${fmtB(c.C)}.</p>`,
-    `<strong>Choose the highest.</strong><p>At R = $${R}B the choice is <b>${NAMES[w]}</b>. Change R in Lab 1 and this step updates. Financial arithmetic covers rules 1–2; rules 3–5 need the committee's preferences.</p>`
+    `<strong>Find the sure amount that feels as good as each gamble.</strong><p>This needs the committee's own risk preference. We illustrate it with the risk appetite set in the Risk section (currently <b>R = $${R}B</b>). Amazon's real preference has not been measured.</p>`,
+    `<strong>Replace each policy's gamble with its risk-adjusted value.</strong><p>At R = $${R}B and a ${pct(p[2])} chance of Shock: A ${fmtB(c.A)} · B ${fmtB(c.B)} · C ${fmtB(c.C)}.</p>`,
+    `<strong>Choose the highest.</strong><p>At these settings the choice is <b>${NAMES[w]}</b>. Change the risk appetite or downturn odds and this step updates. The financial model covers rules 1–2; rules 3–5 need the committee's own preferences.</p>`
   ];
   $('ruleBody').innerHTML=bodies[rule];
   ruleButtons.forEach((b,i)=>{b.classList.toggle('active',i===rule);b.classList.toggle('done',i<rule);});
@@ -241,6 +253,8 @@ function renderSpider(){
     svg+=`<text x="${x}" y="${y+4}" text-anchor="${anchor}" font-size="12" font-weight="${weak.includes(i)?800:600}" fill="${weak.includes(i)?'#a85a00':'#4e596b'}">${short[i]} ${dqVals[i]}</text>`;}
   $('dqSpider').innerHTML=svg;
   $('dqWeak').textContent=`${weak.map(i=>DQ[i][0]).join(' & ')} · ${minV}/100`;
+  const FIX=['Gate 1 re-checks the scope and horizon with the CFO.','Keep A, B and C on the table until gate 3.','Gates 1–2 replace synthetic figures with real costs, contracts and workload data.','Gate 1 records the committee\'s risk tolerance before any capital moves.','Gate 3 recomputes NPV and risk with the validated inputs.','Named owners and a one-week decision; gates set the release rules.'];
+  $('dqFix').innerHTML=weak.map(i=>`<li>${FIX[i]}</li>`).join('');
 }
 DQ.forEach((d,i)=>$(`dq${i}`).addEventListener('input',e=>{dqVals[i]=+e.target.value;$(`dqo${i}`).textContent=e.target.value;renderSpider();}));
 $('dqReset').addEventListener('click',()=>{DQ.forEach((d,i)=>{dqVals[i]=d[1];$(`dq${i}`).value=d[1];$(`dqo${i}`).textContent=d[1];});renderSpider();});
@@ -284,7 +298,7 @@ function econStatus(save,chk){
 function flipText(s,R){
   const w=best(ceAll(s,R)); let sTxt='', rTxt='';
   for(let d=1;d<=68&&!sTxt;d++){
-    for(const t of [s*100-d,s*100+d]){ if(t<0||t>68)continue; const w2=best(ceAll(t/100,R)); if(w2!==w){sTxt=`a P(Shock) of ${Math.round(t)}% would favor ${NAMES[w2]}`;break;} }
+    for(const t of [s*100-d,s*100+d]){ if(t<0||t>68)continue; const w2=best(ceAll(t/100,R)); if(w2!==w){sTxt=`a ${Math.round(t)}% chance of Shock would favor ${NAMES[w2]}`;break;} }
   }
   for(let d=1;d<=95&&!rTxt;d++){
     for(const t of [R-d,R+d]){ if(t<5||t>100)continue; const w2=best(ceAll(s,t)); if(w2!==w){rTxt=`a risk tolerance of $${t}B would favor ${NAMES[w2]}`;break;} }
@@ -295,7 +309,7 @@ function flipText(s,R){
 function decide(){
   if(!sim.g1||!sim.g2)return null;
   const c=ceAll(sim.g1.s,sim.g1.R), w=best(c), econ=econStatus(sim.g2.save,sim.g2.chk);
-  const why=[`At P(Shock) ${Math.round(sim.g1.s*100)}% and R $${sim.g1.R}B, ${NAMES[w]} has the highest certainty equivalent (${fmtB(c[w])}).`];
+  const why=[`At a ${Math.round(sim.g1.s*100)}% chance of Shock and R = $${sim.g1.R}B, ${NAMES[w]} has the highest risk-adjusted value (${fmtB(c[w])}).`];
   let policy=w, head, kind;
   if(w==='A'){head='Fund A · GPU-led';kind='alt';why.push('The committee\'s inputs favor buying GPUs, so custom chips stay at 20% whatever the economics test showed.');}
   else if(econ.ok){head=`Release ${NAMES[w]}`;kind=w==='C'?'go':'alt';why.push(`Custom-chip economics verified: ${sim.g2.save}% saving per workload after porting, with service levels, outside adoption and supply all passing.`);if(w==='B')why.push('A low chance of Shock makes the full custom commitment worth it; C would be the cautious alternative.');}
@@ -307,11 +321,13 @@ function econChanged(){return !!sim.g2&&(sim.g2.save!==+simSave.value||sim.g2.ch
 function setState(el,txt,cls){el.querySelector('.gate-state').textContent=txt;el.classList.remove('locked','passed','stale');if(cls)el.classList.add(cls);}
 function renderSim(){
   if(!simShock)return;
-  simShock.value=Math.min(60,Math.round(state.shock*100)); simR.value=state.R;
+  simShock.value=Math.round(state.shock*100); simR.value=state.R;
   $('simShockOut').textContent=`${simShock.value}%`; $('simROut').textContent=`$${simR.value}B`;
   const c=ceAll(+simShock.value/100,+simR.value), w=best(c);
   $('simLead').textContent=NAMES[w];
-  $('simLeadCE').textContent=`Certainty equivalents: A ${fmtB(c.A)} · B ${fmtB(c.B)} · C ${fmtB(c.C)}`;
+  $('simLeadCE').textContent=`Risk-adjusted values: A ${fmtB(c.A)} · B ${fmtB(c.B)} · C ${fmtB(c.C)}`;
+  const leadForGate2=sim.g1?best(ceAll(sim.g1.s,sim.g1.R)):w;
+  $('gate2Note').hidden=leadForGate2!=='A';
   $('simSaveOut').textContent=`${simSave.value}%`;
   const econ=econStatus(+simSave.value,checks.map(x=>x.checked));
   $('econResult').textContent=econ.ok?'Verified':'Not verified';
@@ -334,7 +350,7 @@ function renderSim(){
   }else{
     setState(g3,'Decided','passed');
     $('decHead').textContent=d.head;
-    $('decAmount').textContent=`$${d.amount.toFixed(2)}B initial capital, released in stages`;
+    $('decAmount').textContent=`$${d.amount.toFixed(2)}B initial capital, released in stages as milestones are met`;
     $('decWhy').innerHTML=d.why.map(x=>`<li>${x}</li>`).join('');
     $('decFlip').textContent=flipText(sim.g1.s,sim.g1.R);
     dec.className=`decision ${d.kind}`;
@@ -361,7 +377,7 @@ function renderVerdict(){
   $('vPick').textContent=state.pick?NAMES[state.pick]:'—';
   $('vDec').textContent=d?NAMES[d.policy]:'Pending: run the gates';
   $('vEv').textContent=`${NAMES[evW]} (${Math.round(state.shock*100)}%)`;
-  $('vPr').textContent=`${NAMES[prW]} · ${PRIORITY[state.priority].label.toLowerCase()}`;
+  $('vPr').textContent=`${NAMES[prW]} (${PRIORITY[state.priority].label})`;
   const v=$('verdict');
   if(!state.pick){$('vText').textContent='Pick a policy at the top of the page to compare your call with the committee.';v.className='verdict';return;}
   if(!d){$('vText').textContent='Run the three gates above to get the committee\'s decision, then see whether it matches your call.';v.className='verdict';return;}
@@ -382,3 +398,8 @@ const sections=[...document.querySelectorAll('main section')];
 const links=[...document.querySelectorAll('.nav-link')];
 const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id==='tradeoffs'?'quality':entry.target.id;links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${id}`))}})},{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(s=>observer.observe(s));
+
+// ---------- Floating "Run the decision" button ----------
+const cta=$('floatCta'), seen={context:true,plan:false};
+const ctaObs=new IntersectionObserver(entries=>{entries.forEach(e=>{seen[e.target.id]=e.isIntersecting;});cta.hidden=seen.context||seen.plan;},{threshold:0.05});
+ctaObs.observe($('context'));ctaObs.observe($('plan'));
