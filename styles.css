@@ -375,3 +375,122 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 @media(max-width:900px){.split-chips{grid-template-columns:1fr}}
 .strategy-card{display:flex;flex-direction:column}.view-hint{order:99;margin-top:14px}
 .your-call.picked .kicker{color:var(--blue)}
+
+/* ================= UI pass: compact layout, one rule for interactivity ================= */
+/* Spacing and type */
+.section-wrap{padding-top:56px;padding-bottom:56px}
+.section{min-height:0}
+.section-heading{margin-bottom:22px}
+.section-heading h2{font-size:34px}
+.section-heading>p{font-size:13.5px;line-height:1.6}
+.hero{min-height:0;padding-top:40px;row-gap:0;column-gap:56px}
+.hero h1{font-size:clamp(44px,5.2vw,70px);line-height:.92;margin:14px 0 18px}
+.lede{font-size:18px}
+.pressures article{padding:14px 0}
+.micro-note,.panel-note,.section-note,.calculation-note p{font-size:12px;color:#556073}
+.micro-note.inverse-note,.inverse-note{color:#b7c1d1}
+.eyebrow{font-size:11px}
+.chart-head small,.results-row small,.voi-strip small,.share small,.metric small,.strategy-detail small,.signal-controls>small,.signal-chart>small,.target small,.sim-readout small,.decision small,.flip small,.verdict>small,.release small,.reverse small,.sources small,.kicker{font-size:10px}
+
+/* Static information: no borders, no card chrome */
+.history,.frame-grid,.qa-grid,.compare-row,.voi-strip,.assumptions,.sorter.static{background:transparent}
+.history li,.frame-grid article,.qa-grid article,.compare-row>div,.assumptions,.sorter.static{border:0!important;box-shadow:none;background:transparent!important;border-radius:0}
+
+/* History as a compact two-column timeline */
+.history{grid-template-columns:1fr 1fr;gap:0 40px}
+.history li{display:grid;grid-template-columns:118px 1fr;gap:2px 14px;padding:10px 0!important;border-bottom:1px solid var(--line)!important}
+.history li small{grid-row:1/3;padding-top:3px}
+.history li strong{font-size:14.5px;margin:0}
+.history li p{font-size:12.5px}
+.history li.now{color:var(--ink)}.history li.now strong{color:var(--blue)}.history li.now p{color:var(--muted)}.history li.now a{color:var(--blue)}
+.callout-plain{margin:18px 0 0}.callout-plain small{display:block;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.1em;color:#2457c5;margin-bottom:4px}.callout-plain p{margin:0}
+
+/* Frame: plain 2x2 text, examples inline */
+.frame-grid{grid-template-columns:1fr 1fr;gap:6px 40px}
+.frame-grid article{padding:8px 0!important;border-bottom:1px solid var(--line)!important}
+.frame-grid article:nth-child(3) small{color:#a85a00}
+.sorter.static{padding:16px 0 0!important;margin-top:4px}
+.assumptions{padding:12px 0 0!important;margin-top:4px}
+.assumptions ul{gap:3px}
+
+/* Futures as one compact row */
+.futures-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:4px 0 8px;padding:14px 0;border-top:1px solid #2a3850;border-bottom:1px solid #2a3850}
+.fut{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.5;color:#bac3d1}
+.fut-name{font-size:13px;font-weight:700;color:white}.fut-name b{margin-left:6px;font-size:16px;color:#9cc0ff}
+.fut.shock .fut-name b{color:#ff9f7a}
+.sub-h{margin:22px 0 10px}
+
+/* Value chain as one formula line */
+.formula-line{margin:0 0 6px;font-size:13px;line-height:1.7;color:#3d4757}.formula-line span{font-weight:800;color:var(--ink);margin-right:4px}
+
+/* Options: plain columns and one value line */
+.compare-row{gap:32px;margin-top:16px}
+.compare-row>div{padding:0!important}
+.voi-strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:16px;border:0;border-top:1px solid var(--line);border-radius:0;padding-top:14px}
+.voi-strip>div{padding:0;flex-direction:row;align-items:baseline;gap:8px}
+.voi-strip strong{font-size:17px;margin:0}
+.voi-arrow{font-size:16px}
+.voi-value{background:transparent!important;color:var(--ink)!important;border-radius:0}.voi-value small{color:var(--muted)!important}.voi-value strong{color:var(--blue)}
+
+/* Discussion questions: two-column list */
+.qa-grid{grid-template-columns:1fr 1fr;gap:0 40px}
+.qa-grid article{padding:14px 0!important;border-bottom:1px solid var(--line)!important}
+.qa-grid .fact-check{background:#fff7ee!important;padding:12px 14px!important;border-radius:8px!important;border:0!important}
+
+/* Interactive elements: bordered, hover, pointer — one control style */
+.toggle-row button,.pick-row button,.rule-steps button,.rule-nav button,.tabs button,.reset-btn,.cf-toggle button{border:1px solid #c3cddc;background:white;border-radius:8px;padding:9px 14px;font:700 12px Manrope,Arial,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.toggle-row button:hover,.pick-row button:hover,.rule-steps button:hover,.rule-nav button:hover,.tabs button:hover,.reset-btn:hover{border-color:var(--blue)}
+.toggle-row button.active,.rule-steps button.active,.tabs button.active,.cf-toggle button.active{background:var(--navy);border-color:var(--navy);color:white}
+.pick-row button.active{background:var(--blue);border-color:var(--blue);color:white}
+.priority-row button{border-radius:8px}
+.strategy-card{cursor:pointer}
+.calc-grid,.map-wrap,.signal-lab,.dq-wrap{border-color:#c3cddc}
+
+/* Risk tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 12px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px}
+.tabs button small{font-size:11px;font-weight:600;color:var(--muted)}
+.tabs button.active small{color:#c9d6ee}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.tab-panel .lab-title{display:none}
+.tab-panel .lab{margin-top:0}
+.tab-panel .map-wrap{margin-top:0}
+
+/* Decision quality: chart left, table right */
+.dq-wrap{grid-template-columns:1fr 1.15fr;align-items:start}
+.dq-chart{grid-template-columns:1fr;padding:18px 20px;border-right:1px solid var(--line)}
+.dq-chart svg{max-width:440px;margin:0 auto;display:block}
+.dq-side{padding:18px 20px}
+.dq-table{width:100%;border-collapse:collapse;font-size:12px}
+.dq-table th,.dq-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.dq-table thead th{font-family:"DM Mono",monospace;font-size:10px;font-weight:500;color:var(--muted)}
+.dq-table tbody th{font-weight:700;width:30%}
+.dq-table td.sc{font-family:"DM Mono",monospace;font-weight:700;width:52px;color:var(--navy)}
+.dq-table td:last-child{color:#4e596b;line-height:1.5}
+.dq-table tr.weak th,.dq-table tr.weak td.sc{color:#a85a00}
+.dq-adjust{margin-top:12px}.dq-adjust summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--blue)}
+.dq-adjust[open] summary{margin-bottom:6px}
+
+/* Run-the-decision link in the top bar */
+.top-cta{margin-left:16px;padding:8px 14px;border-radius:8px;background:var(--blue);color:white;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+.top-cta[hidden],.float-cta{display:none}
+
+@media(max-width:900px){
+  .history,.frame-grid,.qa-grid,.futures-row,.compare-row,.dq-wrap,.tabs{grid-template-columns:1fr}
+  .history li{grid-template-columns:96px 1fr}
+  .dq-chart{border-right:0;border-bottom:1px solid var(--line)}
+  .section-heading h2{font-size:28px}
+  .top-cta{margin-left:auto;padding:7px 10px;font-size:11px}
+  .tabs{gap:6px}
+}
+@media(max-width:900px){
+  .brand small{display:none}
+  .pick-chip small{display:none}
+  .pick-chip{padding:6px 10px}.pick-chip b{font-size:11px;white-space:nowrap}
+  .top-cta{padding:6px 10px}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .tabs button{padding:8px 10px;align-items:center;text-align:center}
+  .tabs button small{display:none}
+  .tabs button b{font-size:11.5px}
+}
+@media(max-width:420px){.pick-chip{display:none!important}}

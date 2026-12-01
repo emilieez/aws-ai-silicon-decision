@@ -46,7 +46,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 </tr>
 <tr>
 <td>05 Risk</td>
-<td>Downturn odds · Risk appetite · Both together (winner map)</td>
+<td>Three tabs: Downturn odds · Risk appetite · Both together (winner map)</td>
 </tr>
 <tr>
 <td>06 Real options &amp; information</td>
@@ -54,7 +54,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 </tr>
 <tr>
 <td>07 Decision quality &amp; readiness</td>
-<td>Five-rules stepper · readiness spider with "what the 90 days fixes"</td>
+<td>Five-rules stepper · spider and score table (scores adjustable on demand)</td>
 </tr>
 <tr>
 <td>08 Trade-off synthesis</td>
@@ -78,6 +78,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <li><strong>Glossary tooltips:</strong> the first use of each technical term (GPUs, Trainium, CUDA, NPV, EBITDA, IRR, ROI, payback, hyperscalers, anchor customer, Monte Carlo, certainty equivalent, EVPI, Bayes' rule, TSMC and others) has a dotted underline; hover or tap it for a plain-English definition.</li>
 <li><strong>Consistent colors:</strong> A is always orange, B purple and C blue, in tables, bars, the winner map and the cash-flow chart. A star marks the preferred policy in each live panel.</li>
 <li><strong>Takeaways</strong> ("In short", "Reading the map") sit above the densest blocks.</li>
+<li><strong>Visual rule:</strong> only interactive elements (policy cards, tabs, sliders, toggles, gates) have borders and hover states; static information is plain text, rows or a light tint. A "Run the decision ↓" button appears in the top bar once you scroll past the opening.</li>
 <li><strong>Optional detail is folded:</strong> the five-rules walkthrough and the calculation notes open on click.</li>
 </ul>
 <h2>Opening: the decision in November 2026</h2>
@@ -371,7 +372,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 </tr>
 </tbody>
 </table>
-<p><strong>Order.</strong> The downturn-odds panel now comes first, because the risk-appetite panel uses its value.</p>
+<p><strong>Order.</strong> The three panels sit behind tabs; Downturn odds comes first because Risk appetite uses its value.</p>
 <p><strong>B vs C at your risk appetite.</strong> The risk-appetite panel shows where B overtakes C <em>for the chosen R</em> (about 6.6% at $50B, 8.1% at $100B, 1.1% at $10B, where A leads anyway). The 9.8% in the downturn panel is the risk-neutral crossover; a more cautious committee needs lower downturn odds before B wins.</p>
 <p><strong>Plain-language framing.</strong> The page calls the certainty equivalent a "risk-adjusted value" and explains R as roughly the loss the committee can absorb ($10B cautious, $50B bold).</p>
 <p><strong>Flip points.</strong> The risk-appetite panel uses the chance of Shock set in the downturn-odds panel. Orange markers show every R in $5–100B where the preferred policy changes: at 30%, A gives way to C at about <strong>$33B</strong>; at 5%, A→C at $20B and C→B at $31B.</p>

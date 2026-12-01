@@ -266,7 +266,7 @@ const DQ=[
   ['Commitment to action',55,'90-day stage gates; full funding conditional','A 90-day plan and one-week ask exist, but owners, thresholds and funding are not yet agreed.']
 ];
 const dqVals=DQ.map(d=>d[1]);
-$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}<small class="dq-desc">${d[2]}</small></span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}"><p class="dq-why"><b>Why ${d[1]}:</b> ${d[3]}</p>`).join('');
+$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}<small class="dq-desc">${d[2]}</small></span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}">`).join('');
 function renderSpider(){
   const cx=210,cy=190,r=135,n=6, pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r*v/100,cy+Math.sin(a)*r*v/100]};
   const minV=Math.min(...dqVals), weak=dqVals.map((v,i)=>v===minV?i:-1).filter(i=>i>=0);
@@ -279,6 +279,7 @@ function renderSpider(){
   for(let i=0;i<n;i++){const [x,y]=pt(i,118);const anchor=Math.abs(x-cx)<5?'middle':(x>cx?'start':'end');
     svg+=`<text x="${x}" y="${y+4}" text-anchor="${anchor}" font-size="12" font-weight="${weak.includes(i)?800:600}" fill="${weak.includes(i)?'#a85a00':'#4e596b'}">${short[i]} ${dqVals[i]}</text>`;}
   $('dqSpider').innerHTML=svg;
+  $('dqTable').innerHTML=DQ.map((d,i)=>`<tr class="${weak.includes(i)?'weak':''}"><th>${d[0]}</th><td class="sc">${dqVals[i]}</td><td>${dqVals[i]===d[1]?d[3]:'Adjusted from the team\'s '+d[1]+'.'}</td></tr>`).join('');
   $('dqWeak').textContent=`${weak.map(i=>DQ[i][0]).join(' & ')} · ${minV}/100`;
   const FIX=['Gate 1 re-checks the scope and horizon with the CFO.','Keep A, B and C on the table until gate 3.','Gates 1–2 replace synthetic figures with real costs, contracts and workload data.','Gate 1 records the committee\'s risk tolerance before any capital moves.','Gate 3 recomputes NPV and risk with the validated inputs.','Named owners and a one-week decision; gates set the release rules.'];
   $('dqFix').innerHTML=weak.map(i=>`<li>${FIX[i]}</li>`).join('');
@@ -531,9 +532,25 @@ document.querySelectorAll('table th, table td, .ev-row[data-policy] > span, .pr-
 });
 
 // ---------- Floating "Run the decision" button ----------
-const cta=$('floatCta'), seen={context:true,plan:false};
+const cta=$('topCta'), seen={context:true,plan:false};
 const ctaObs=new IntersectionObserver(entries=>{entries.forEach(e=>{seen[e.target.id]=e.isIntersecting;});cta.hidden=seen.context||seen.plan;},{threshold:0.05});
 ctaObs.observe($('context'));ctaObs.observe($('plan'));
 
 // Keep glossary tooltips on screen
 document.querySelectorAll('.term').forEach(t=>{const f=()=>t.classList.toggle('flip',t.getBoundingClientRect().left>innerWidth-300);t.addEventListener('mouseenter',f);t.addEventListener('focus',f);});
+
+
+// ---------- Risk tabs ----------
+const tabBtns=[...document.querySelectorAll('[data-tab]')], panels=[...document.querySelectorAll('[data-panel]')];
+function showTab(i){
+  tabBtns.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;});
+  panels.forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+tabBtns.forEach((b,i)=>{
+  b.addEventListener('click',()=>showTab(i));
+  b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!k)return; e.preventDefault(); const n=(i+k+tabBtns.length)%tabBtns.length; showTab(n); tabBtns[n].focus();});
+});
+// Links that point into a hidden tab open it first
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+  const t=document.querySelector(a.getAttribute('href')); const p=t&&t.closest('[data-panel]'); if(p)showTab(+p.dataset.panel);
+}));

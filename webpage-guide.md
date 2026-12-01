@@ -13,9 +13,9 @@ This guide explains the exhibit section by section: what each interaction does a
 | 02 Decision frame | Examples of what AWS controls vs what is uncertain · working assumptions |
 | 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
 | 04 Engineering economics | Cash-flow chart (annual / cumulative toggle) · model assumptions, definitions and limitations |
-| 05 Risk | Downturn odds · Risk appetite · Both together (winner map) |
+| 05 Risk | Three tabs: Downturn odds · Risk appetite · Both together (winner map) |
 | 06 Real options & information | Pilot-signal explorer (Bayes) |
-| 07 Decision quality & readiness | Five-rules stepper · readiness spider with "what the 90 days fixes" |
+| 07 Decision quality & readiness | Five-rules stepper · spider and score table (scores adjustable on demand) |
 | 08 Trade-off synthesis | Priority picker |
 | 09 Discussion questions (after the decision) | — |
 | 10 Decision request | Committee simulator (three gates with inputs) · "Your starting point vs the result" |
@@ -28,6 +28,7 @@ This guide explains the exhibit section by section: what each interaction does a
 - **Glossary tooltips:** the first use of each technical term (GPUs, Trainium, CUDA, NPV, EBITDA, IRR, ROI, payback, hyperscalers, anchor customer, Monte Carlo, certainty equivalent, EVPI, Bayes' rule, TSMC and others) has a dotted underline; hover or tap it for a plain-English definition.
 - **Consistent colors:** A is always orange, B purple and C blue, in tables, bars, the winner map and the cash-flow chart. A star marks the preferred policy in each live panel.
 - **Takeaways** ("In short", "Reading the map") sit above the densest blocks.
+- **Visual rule:** only interactive elements (policy cards, tabs, sliders, toggles, gates) have borders and hover states; static information is plain text, rows or a light tint. A "Run the decision ↓" button appears in the top bar once you scroll past the opening.
 - **Optional detail is folded:** the five-rules walkthrough and the calculation notes open on click.
 
 ## Opening: the decision in November 2026
@@ -162,7 +163,7 @@ using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means mo
 | $10B | 4.66 | 3.06 | 4.15 | A |
 | $50B | 5.56 | 5.11 | 5.65 | C |
 
-**Order.** The downturn-odds panel now comes first, because the risk-appetite panel uses its value.
+**Order.** The three panels sit behind tabs; Downturn odds comes first because Risk appetite uses its value.
 
 **B vs C at your risk appetite.** The risk-appetite panel shows where B overtakes C *for the chosen R* (about 6.6% at $50B, 8.1% at $100B, 1.1% at $10B, where A leads anyway). The 9.8% in the downturn panel is the risk-neutral crossover; a more cautious committee needs lower downturn odds before B wins.
 

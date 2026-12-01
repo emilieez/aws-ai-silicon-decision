@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <header class="topbar">
@@ -22,6 +22,7 @@
       <a href="#risk" class="nav-link" data-group="risk option">Risk &amp; options</a>
       <a href="#plan" class="nav-link" data-group="quality tradeoffs plan questions sources">Decide</a>
     </nav>
+    <a class="top-cta" id="topCta" href="#plan" hidden>Run the decision ↓</a>
     <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>STARTING POINT</small><b id="pickChipName">—</b></a>
   </header>
 
@@ -99,7 +100,7 @@
         <li><small>DEC 2025</small><strong>Trainium3</strong><p>3nm Trainium3 UltraServers become available. <a href="https://press.aboutamazon.com/2025/12/trainium3-ultraservers-now-available-enabling-customers-to-train-and-deploy-ai-models-faster-at-lower-cost">Amazon</a></p></li>
         <li class="now"><small>APR 2026</small><strong>&gt;$20B run rate</strong><p>Amazon's chips business passes a $20B annual run rate. <a href="https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-amazon-chips-business-q1-2026-earnings">Amazon</a> · <a href="https://www.theregister.com/2026/04/29/amazon_chips_20b_business/">The Register</a></p></li>
       </ol>
-      <div class="callout">
+      <div class="takeaway callout-plain">
         <small>WHY THE CAPTIVE CUSTOMER MATTERED</small>
         <p>Each chip generation carries a large fixed design and software cost, so volume decides whether it pays off. Anthropic and Project Rainier supplied that volume. Going forward, the same dependence is a risk: losing an anchor customer is part of our "Shock" scenario, the bad-case future defined below.</p>
       </div>
@@ -145,10 +146,10 @@
       </div>
       <p class="section-note inverse-note">Policies are what AWS controls. Futures are what it does not. Each policy faces the same three futures with a different financial response.</p>
       <h3 class="sub-h inverse">The three futures every policy is tested against</h3>
-      <div class="futures">
-        <article><small>SCALE · OPTIMISTIC</small><strong>32%</strong><p>High demand, high utilization, favorable custom adoption.</p></article>
-        <article><small>MIXED · BASE</small><strong>38%</strong><p>Moderate growth, uneven adoption, margin pressure.</p></article>
-        <article class="shock"><small>SHOCK · PESSIMISTIC</small><strong>30%</strong><p>Weak demand and rising costs, including loss of an anchor customer, CUDA lock-in that slows porting, and TSMC supply disruption.</p></article>
+      <div class="futures-row">
+        <div class="fut"><span class="fut-name">Scale <b>32%</b></span><span>High demand, high utilization, customers adopt custom chips.</span></div>
+        <div class="fut"><span class="fut-name">Mixed <b>38%</b></span><span>Moderate growth, uneven adoption, some margin pressure.</span></div>
+        <div class="fut shock"><span class="fut-name">Shock <b>30%</b></span><span>Weak demand and rising costs: an anchor customer lost, CUDA lock-in, TSMC disruption.</span></div>
       </div>
       <p class="micro-note inverse-note"><span class="synth">SYNTHETIC</span> probabilities are our judgments, not forecasts. The Risk section lets you change them.</p>
       <h3 class="sub-h inverse">The three policies <small>click one to see how it does in each future</small></h3>
@@ -205,12 +206,7 @@
         <div><p class="eyebrow">ENGINEERING ECONOMICS</p><h2>Adaptive leads on expected NPV, narrowly</h2></div>
         <p>Same five-year horizon, same futures, 10% discount rate. The return metrics disagree, and that is the decision.</p>
       </div>
-      <ol class="value-chain">
-        <li><small>1</small><strong>Revenue</strong><span>units delivered × price</span></li>
-        <li><small>2</small><strong>EBITDA</strong><span>revenue − cash operating cost</span></li>
-        <li><small>3</small><strong>Free cash flow</strong><span>after-tax operations − capex + residual</span></li>
-        <li><small>4</small><strong>NPV</strong><span>2026–2031 cash flows at 10%</span></li>
-      </ol>
+      <p class="formula-line"><span>How value is computed:</span> <b>Revenue</b> (units × price) → <b>EBITDA</b> (minus cash operating cost) → <b>Free cash flow</b> (after tax, minus capex, plus residual) → <b>NPV</b> (2026–2031 cash flows discounted at 10%)</p>
       <p class="micro-note">Why custom chips can win at all: design cost is fixed per generation, so savings scale with volume. An anchor customer (Project Rainier, about 500,000 chips) is what clears break-even. The modeled portfolio is a ring-fenced AWS-like AI business, <b>not Amazon's AWS segment</b>; ROI is five-year cash ROI, and EBITDA is not cash flow.</p>
 
       <div class="table-wrap">
@@ -283,7 +279,7 @@
         <div><p class="eyebrow">RISK, RISK ATTITUDE &amp; SENSITIVITY</p><h2>C buys expected value with more downside</h2></div>
         <p>A is safest in the tail. Two assumptions decide between them: how risk-averse the committee is, and how likely a Shock is.</p>
       </div>
-      <p class="takeaway"><b>In short:</b> C earns the most on average, but A loses least when things go wrong. Which you prefer depends on how much risk the committee will accept and how likely a downturn is. The three panels below let you test both.</p>
+      <p class="takeaway"><b>In short:</b> C earns the most on average, but A loses least when things go wrong. Which you prefer depends on how much risk the committee will accept and how likely a downturn is. The three tabs below let you test both.</p>
       <p class="section-note"><span class="synth">SYNTHETIC</span> 12,000 simulated runs of the model, each with random good or bad conditions applied to all three policies alike.</p>
       <div class="table-wrap">
         <table class="scorecard">
@@ -297,6 +293,12 @@
         </table>
       </div>
 
+      <div class="tabs" role="tablist" aria-label="Risk panels">
+        <button role="tab" class="active" aria-selected="true" data-tab="0"><b>Downturn odds</b><small>How likely is the Shock future?</small></button>
+        <button role="tab" aria-selected="false" data-tab="1"><b>Risk appetite</b><small>How much downside is acceptable?</small></button>
+        <button role="tab" aria-selected="false" data-tab="2"><b>Both together</b><small>Who wins at each combination?</small></button>
+      </div>
+      <div class="tab-panel active" role="tabpanel" data-panel="0">
       <h3 class="lab-title">Downturn odds <small>How likely is the Shock future?</small></h3>
       <div class="calc-grid lab">
         <aside class="control-panel">
@@ -311,7 +313,7 @@
             <div><small>Mixed</small><b id="mixedOut">38%</b></div>
             <div><small>Shock</small><b id="shockOut2">30%</b></div>
           </div>
-          <p class="panel-note">Scale is held at 32%; the slider shifts probability between Mixed and Shock. The ~9.8% crossover is for a risk-neutral committee; a more cautious one needs even lower odds before B wins (shown in the next panel).</p>
+          <p class="panel-note">Scale is held at 32%; the slider shifts probability between Mixed and Shock. The ~9.8% crossover is for a risk-neutral committee; a more cautious one needs even lower odds before B wins (see the Risk appetite tab).</p>
           <button id="resetShock" class="reset-btn">Reset to 30%</button>
         </aside>
         <div class="chart-panel">
@@ -333,6 +335,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="tab-panel" role="tabpanel" data-panel="1">
       <h3 class="lab-title">Risk appetite <small>How much downside can the committee live with?</small></h3>
       <div class="calc-grid lab">
         <aside class="control-panel">
@@ -346,7 +350,7 @@
             <input id="riskTol" type="range" min="5" max="100" step="1" value="50">
             <div class="ticks" id="rTicks"></div>
           </div>
-          <p class="panel-note"><b>R is the committee's risk tolerance in dollars:</b> roughly the size of loss it can absorb without flinching. $10B is cautious; $50B is bold. The orange marker shows where the preferred policy flips. Uses the downturn odds set above (now <b id="riskShockNow">30%</b>). Illustrative; Amazon's real preference has not been measured.</p>
+          <p class="panel-note"><b>R is the committee's risk tolerance in dollars:</b> roughly the size of loss it can absorb without flinching. $10B is cautious; $50B is bold. The orange marker shows where the preferred policy flips. Uses the downturn odds from the first tab (now <b id="riskShockNow">30%</b>). Illustrative; Amazon's real preference has not been measured.</p>
         </aside>
         <div class="chart-panel">
           <div class="chart-head">
@@ -368,6 +372,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="tab-panel" role="tabpanel" data-panel="2">
       <h3 class="lab-title">Both together <small>Who wins at each combination?</small></h3>
       <div class="map-wrap">
         <div class="map-copy">
@@ -382,6 +388,7 @@
           <div class="map-xlabel">Risk tolerance R ($B) → bolder</div>
           <div class="map-ylabel">Chance of Shock ↓</div>
         </div>
+      </div>
       </div>
       <details class="calculation-note">
         <summary>How the risk numbers are calculated</summary>
@@ -461,14 +468,17 @@
       </details>
 
       <div class="dq-wrap">
-        <div class="dq-controls">
-          <div class="control-title"><span>Our self-assessment</span><span class="live-dot">EDITABLE</span></div><p class="panel-note dq-intro">Six elements of a quality decision, scored by the team. Disagree? Drag a score and see the weakest link move.</p>
-          <div id="dqSliders"></div>
-          <button id="dqReset" class="reset-btn">Reset to team scores</button>
-        </div>
         <div class="dq-chart">
           <svg id="dqSpider" viewBox="-70 0 560 380" role="img" aria-label="Decision quality spider chart"></svg>
           <div class="dq-weak"><small>WEAKEST LINK</small><strong id="dqWeak">—</strong><p>A decision is only as strong as its weakest element.</p><small class="fix-label">WHAT THE 90 DAYS FIXES</small><ul id="dqFix"></ul></div>
+        </div>
+        <div class="dq-side">
+          <table class="dq-table"><thead><tr><th>Element</th><th>Score</th><th>Why</th></tr></thead><tbody id="dqTable"></tbody></table>
+          <details class="dq-adjust">
+            <summary>Disagree? Adjust the scores</summary>
+            <div id="dqSliders"></div>
+            <button id="dqReset" class="reset-btn">Reset to team scores</button>
+          </details>
         </div>
       </div>
     </section>
@@ -622,13 +632,12 @@
     </section>
   </main>
 
-  <a class="float-cta" id="floatCta" href="#plan" hidden>Run the decision ↓</a>
 
   <footer>
     <span>CSCI E-188 · Amazon custom silicon case · classroom simulation</span>
     <span><a href="guide.html">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
