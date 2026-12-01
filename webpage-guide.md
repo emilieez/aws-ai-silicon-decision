@@ -218,7 +218,18 @@ EVPI is a ceiling on the gross value of perfect information, not a pilot budget 
 
 **Five rules stepper.** Steps through probability (32/38/30), order (best +$15.34B, worst −$3.72B), equivalence (needs the committee's risk preference, illustrated with the risk appetite's R), substitution (each policy's CE at the current R) and choice (the highest CE). Steps 4 and 5 update when the risk-appetite panel changes.
 
-**Readiness spider ("Where we're not ready yet").** Six sliders, preset to the team's illustrative self-assessment: frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. A "What the 90 days fixes" list names the gate that addresses each weakest element (for example, information → gates 1–2 replace synthetic figures with real data). "Reset to team scores" restores the defaults.
+**Readiness spider ("Where we're not ready yet").** Six sliders, preset to the team's illustrative self-assessment: frame 85, alternatives 80, information 55, values 70, reasoning 75, commitment 55. The lowest score is flagged as the weakest link, which caps overall decision quality. Each slider shows what the element checks and a one-line reason for the team's score:
+
+| Element | Score | Why |
+|---|---|---|
+| Appropriate frame | 85 | Scope, horizon and controls are explicit, but the baseline against Amazon's current committed capital is unvalidated. |
+| Creative, doable alternatives | 80 | Three distinct, feasible policies including an adaptive one; variants like an AMD second source were not modeled. |
+| Meaningful, reliable information | 55 | Public facts are solid, but costs, contracts, workload eligibility and probabilities are synthetic. |
+| Clear values and trade-offs | 70 | NPV leads and the trade-offs are named, but the committee's risk tolerance has not been measured. |
+| Logically correct reasoning | 75 | One consistent model across futures, simulation and utility, but only C can adapt and probabilities are uncalibrated. |
+| Commitment to action | 55 | A 90-day plan and one-week ask exist, but owners, thresholds and funding are not yet agreed. |
+
+A "What the 90 days fixes" list names the gate that addresses each weakest element (for example, information → gates 1–2 replace synthetic figures with real data). "Reset to team scores" restores the defaults.
 
 ## 08. Trade-off synthesis
 

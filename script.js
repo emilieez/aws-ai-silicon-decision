@@ -237,9 +237,17 @@ $('rulePrev').addEventListener('click',()=>{rule=Math.max(0,rule-1);renderRule()
 $('ruleNext').addEventListener('click',()=>{rule=Math.min(4,rule+1);renderRule()});
 
 // ---------- Decision-quality spider ----------
-const DQ=[['Appropriate frame',85,'What is controllable, over what horizon?'],['Creative, doable alternatives',80,'A / B / C are feasible policy choices'],['Meaningful, reliable information',55,'Public facts strong; unit economics missing'],['Clear values and trade-offs',70,'NPV, liquidity, risk and strategic control'],['Logically correct reasoning',75,'Payoffs, probabilities, utility, option costs'],['Commitment to action',55,'90-day stage gates; full funding conditional']];
+// [element, team score, what it checks, why the team gave that score]
+const DQ=[
+  ['Appropriate frame',85,'What is controllable, over what horizon?','Scope, horizon and controls are explicit, but the baseline against Amazon\'s current committed capital is unvalidated.'],
+  ['Creative, doable alternatives',80,'A / B / C are feasible policy choices','Three distinct, feasible policies including an adaptive one; variants like an AMD second source were not modeled.'],
+  ['Meaningful, reliable information',55,'Public facts strong; unit economics missing','Public facts are solid, but costs, contracts, workload eligibility and probabilities are synthetic.'],
+  ['Clear values and trade-offs',70,'NPV, liquidity, risk and strategic control','NPV leads and the trade-offs are named, but the committee\'s risk tolerance has not been measured.'],
+  ['Logically correct reasoning',75,'Payoffs, probabilities, utility, option costs','One consistent model across futures, simulation and utility, but only C can adapt and probabilities are uncalibrated.'],
+  ['Commitment to action',55,'90-day stage gates; full funding conditional','A 90-day plan and one-week ask exist, but owners, thresholds and funding are not yet agreed.']
+];
 const dqVals=DQ.map(d=>d[1]);
-$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}<small class="dq-desc">${d[2]}</small></span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}">`).join('');
+$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}<small class="dq-desc">${d[2]}</small></span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}"><p class="dq-why"><b>Why ${d[1]}:</b> ${d[3]}</p>`).join('');
 function renderSpider(){
   const cx=210,cy=190,r=135,n=6, pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r*v/100,cy+Math.sin(a)*r*v/100]};
   const minV=Math.min(...dqVals), weak=dqVals.map((v,i)=>v===minV?i:-1).filter(i=>i>=0);
