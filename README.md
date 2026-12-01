@@ -10,9 +10,9 @@ Open `index.html` in a browser, or serve this folder with a local static web ser
 
 ## Contents
 
-- `index.html`: sections in slide order (each tagged with its slides): decision context, history, decision frame, policies and futures, economics, risk labs, real option and pilot signal, decision quality, trade-offs, case questions, 90-day plan, sources
+- `index.html`: decision context, history, decision frame, policies and futures, economics, risk labs, real option and pilot signal, decision quality, trade-offs, case questions, committee simulator, sources
 - `styles.css`: responsive styling
-- `script.js`: your-pick hook, frame chips, policy cards, risk-tolerance and P(Shock) labs, winner map, pilot-signal (Bayes) explorer, five-rules stepper, decision-quality spider, priority picker, sequential gates, your-call verdict
+- `script.js`: your-pick hook, frame chips, policy cards, risk-tolerance and P(Shock) labs, winner map, pilot-signal (Bayes) explorer, five-rules stepper, decision-quality spider, priority picker, committee simulator (three gates with inputs), your-call verdict
 - `webpage-guide.md`: section-by-section explanation and every calculation
 
 ## Data

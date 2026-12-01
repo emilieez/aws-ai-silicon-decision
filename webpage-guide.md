@@ -1,24 +1,24 @@
 # AWS AI Silicon Decision: Webpage Guide
 
-This guide explains the exhibit section by section: what each interaction does and how every displayed number is derived. The page follows the team deck *Amazon_Custom_Silicon_CSuite_Briefing_v2.pptx*, and each section carries a slide tag (for example "SLIDES 11–13") so presenters and the audience can follow along.
+This guide explains the exhibit section by section: what each interaction does and how every displayed number is derived.
 
 **Data disclaimer.** All model figures (policy cash flows, scenario probabilities, NPVs, Monte Carlo results, risk tolerances, decision-quality scores) are synthetic teaching values from the team workbook. They are not Amazon forecasts or Amazon internal data. Facts in the opening section and the history timeline are public and linked on the page.
 
-## Slide map
+## Section map
 
-| Page section | Slides | Interaction |
-|---|---|---|
-| Opening | 1–3 | "Which policy would you fund?" pick (saved in your browser) |
-| 01 How we got here | 4 | — |
-| 02 Decision frame | 5 | Decision-or-uncertainty chips |
-| 03 The choice | 6–7 | Policy cards with NPV-by-future bars; highlights the matrix row |
-| 04 Engineering economics | 8–10 | — (value chain, payoff matrix, scorecard) |
-| 05 Risk | 11–13 | Lab 1 risk tolerance · Lab 2 P(Shock) · Lab 3 winner map |
-| 06 Real options & information | 14–15 | Pilot-signal explorer (Bayes) |
-| 07 Decision quality | 16–17 | Five-rules stepper · decision-quality spider |
-| 08 Trade-off synthesis | 18 | Priority picker |
-| 09 Case questions | 19 | — |
-| 10 Decision request | 20 | Sequential gates · "Your call vs the analysis" |
+| Page section | Interaction |
+|---|---|
+| Opening | "Which policy would you fund?" pick (saved in your browser) |
+| 01 How we got here | — |
+| 02 Decision frame | Decision-or-uncertainty chips |
+| 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
+| 04 Engineering economics | — (value chain, payoff matrix, scorecard) |
+| 05 Risk | Lab 1 risk tolerance · Lab 2 P(Shock) · Lab 3 winner map |
+| 06 Real options & information | Pilot-signal explorer (Bayes) |
+| 07 Decision quality | Five-rules stepper · decision-quality spider |
+| 08 Trade-off synthesis | Priority picker |
+| 09 Case questions | — |
+| 10 Decision request | Committee simulator (three gates with inputs) · "Your call vs the committee" |
 
 ## Opening: the decision in November 2026
 
@@ -49,7 +49,7 @@ The callout explains why the captive customer mattered: each chip generation has
 
 ## 02. Decision frame
 
-Four boxes mirror slide 5: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.
+Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.
 
 ## 03. The choice: three policies, three futures
 
@@ -60,7 +60,7 @@ Clicking a card shows that policy's NPV in each future as bars (★ marks the fu
 
 ## 04. Engineering economics
 
-The value chain mirrors slide 8: revenue → EBITDA → free cash flow → NPV at 10%. A note explains why custom chips need volume (fixed design cost per generation; Rainier ≈ 500,000 chips).
+The value chain shows how value is computed: revenue → EBITDA → free cash flow → NPV at 10%. A note explains why custom chips need volume (fixed design cost per generation; Rainier ≈ 500,000 chips).
 
 ### Payoff matrix (NPV by future, $B, 10% discount rate)
 
@@ -113,7 +113,7 @@ Cash ROI is undiscounted five-year net cash profit divided by total five-year ca
 Trials share macro shocks and differ in policy response. They use made-up distributions and are not empirical AWS loss estimates. C buys expected value but keeps material downside; A is safest in the tail; B has the widest spread.
 
 
-### Lab 1: risk tolerance (slide 12)
+### Lab 1: risk tolerance
 
 With exponential utility \(U(x) = -e^{-x/R}\), the certainty equivalent of each policy is
 
@@ -133,7 +133,7 @@ using the 3 × 3 matrix and probabilities 0.32 / 0.38 / 0.30. Smaller R means mo
 
 **Risk cost** = expected NPV − CE, drawn as a hatched segment after each bar. At R = $50B: C 6.07 − 5.65 ≈ $0.41B, A 5.78 − 5.56 ≈ $0.23B.
 
-### Lab 2: chance of a Shock (slide 13)
+### Lab 2: chance of a Shock
 
 The slider sets s = P(Shock) from 0% to 68%, holding P(Scale) at 32% and P(Mixed) = 0.68 − s:
 
@@ -199,7 +199,7 @@ EVPI is a ceiling on the gross value of perfect information, not a pilot budget 
 
 ## 08. Trade-off synthesis
 
-The priority picker mirrors slide 18:
+The priority picker:
 
 | Priority | Favored | Values (A / B / C) |
 |---|---|---|
@@ -222,18 +222,26 @@ The case's five discussion questions, each answered on the page with a short cla
 
 **Fact-check:** the case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The Q3 answer holds either way.
 
-## 10. Decision request: 90-day plan
+## 10. Decision request: committee simulator
 
-- **Days 0–30, validate the inputs:** CFO and AWS finance reconcile demand, price, capex and contracted commitments.
-- **Days 30–60, test the economics:** matched cost per workload; portability, capacity and switching costs.
-- **Days 60–90, release by gates:** recompute NPV and risk under an agreed risk tolerance; stage spending only if thresholds pass.
+The committee is asked to approve Policy C as a direction, not a $3.48B check. Visitors play the committee through three sequential gates:
 
-Gates must be passed in order: later gates stay locked until earlier ones pass, and un-passing a gate re-locks the ones after it. The status bar moves from "Validation not started · $0 released" to "All gates passed · committee may release capital in stages". Clicking simulates the gate; it verifies no evidence. The gates are proposed case-study criteria, not Amazon policy.
+1. **Gate 1, validate the inputs (days 0–30).** Set the validated chance of a Shock (0–60%) and the committee's risk tolerance R ($5B–$100B). These sliders are linked to Risk Labs 1 and 2, so moving one moves the other. A readout shows the leading policy and all three certainty equivalents. "Sign off inputs" snapshots the values.
+2. **Gate 2, test the economics (days 30–60).** Set the verified saving per workload after porting (threshold 30%) and tick three maturity checks: service levels met, paid outside adoption growing, supply secured without a new single point of failure. Custom-chip economics are "Verified" only if all four pass. "Sign off economics" unlocks gate 3.
+3. **Gate 3, release decision (days 60–90).** Computed from the signed-off values:
 
-**Your call vs the analysis** compares the visitor's opening pick with three tests at their current settings: the expected-NPV winner at their P(Shock) (Lab 2), the certainty-equivalent winner at their R and P(Shock) (Labs 1–2), and the winner for their chosen priority (section 08). It reports how many of the three favor their pick.
+| Leading policy at gate 1 | Gate 2 economics | Decision | Capital released |
+|---|---|---|---|
+| A | either | Fund A · GPU-led (custom stays at 20%) | $3.14B |
+| B or C | verified | Release that policy | B $3.71B · C $3.48B |
+| B or C | not verified | Hold the custom expansion · fund A, re-test next generation | $3.14B |
 
-What would reverse the choice: P(Shock) below about 10% (favors B), a committee more risk-averse than R ≈ $33B (favors A), or validated unit economics that replace the synthetic numbers.
+Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" scans the nearest P(Shock) and R at which the leading policy changes (for example, at 30% and $50B: a P(Shock) of 53% or an R of $32B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.
+
+**Your call vs the committee** compares the visitor's opening pick with the committee's decision, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.
+
+The thresholds are the team's proposed criteria (the same maturity triggers as case question 5), not Amazon policy.
 
 ## Using the exhibit in a presentation
 
-Use the slides for the narrative and the webpage for live what-ifs. In slide order: on slide 12, switch Lab 1 from Bold to Cautious and watch A take over; on slide 13, drag Lab 2 below the 10% marker and watch B overtake C; on slide 14, click "Negative" in the pilot explorer to show Shock jumping to 53%. The winner map (Lab 3) is a good Q&A visual for "what would change your answer?"
+Use the deck for the narrative and the webpage for live what-ifs. Good moments: switch Risk Lab 1 from Bold to Cautious and watch A take over; drag Risk Lab 2 below the 10% marker and watch B overtake C; click "Negative" in the pilot explorer to show Shock jumping to 53%; and run the committee simulator with a 20% verified saving to show the custom expansion being held. The winner map (Lab 3) is a good Q&A visual for "what would change your answer?"

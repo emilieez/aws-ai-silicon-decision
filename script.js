@@ -123,7 +123,7 @@ function updateRisk(){
   badge.textContent=win===evWin?'MATCHES EXPECTED NPV':'RISK AVERSION FLIPS THE CHOICE';
   badge.className=`status ${win===evWin?'positive':'negative'}`;
   rButtons.forEach(b=>b.classList.toggle('active',+b.dataset.r===R));
-  renderMap();renderRule();renderVerdict();
+  renderMap();renderRule();if(typeof renderSim==='function')renderSim();renderVerdict();
 }
 riskTol.addEventListener('input',updateRisk);
 rButtons.forEach(b=>b.addEventListener('click',()=>{riskTol.value=b.dataset.r;updateRisk()}));
@@ -152,7 +152,7 @@ function updateSensitivity(){
   const badge=$('crossBadge'), above=s>=cross;
   badge.textContent=above?'ABOVE CROSSOVER · C LEADS':'BELOW CROSSOVER · B LEADS';
   badge.className=`status ${above?'positive':'negative'}`;
-  renderMap();renderVerdict();
+  renderMap();if(typeof renderSim==='function')renderSim();renderVerdict();
 }
 shock.addEventListener('input',updateSensitivity);
 $('resetShock').addEventListener('click',()=>{shock.value=30;updateSensitivity()});
@@ -266,54 +266,116 @@ function renderPriority(){
 }
 prButtons.forEach(b=>b.addEventListener('click',()=>{state.priority=b.dataset.priority;renderPriority()}));
 
-// ---------- 90-day gates (sequential) ----------
-const gates=[...document.querySelectorAll('.plan-gates article')];
-const STATUS=['Validation not started · $0 released','Inputs validated · economics test under way','Economics tested · release decision pending','All gates passed · committee may release capital in stages'];
-function renderGates(){
-  const passed=gates.filter(g=>g.querySelector('button').classList.contains('checked')).length;
-  gates.forEach((g,i)=>{
-    const btn=g.querySelector('button'), span=g.querySelector(':scope > span');
-    const isPassed=btn.classList.contains('checked'), unlocked=i<=passed;
-    btn.disabled=!unlocked&&!isPassed;
-    g.classList.toggle('locked',!unlocked&&!isPassed);
-    span.textContent=isPassed?'Passed':(unlocked?'Open':'Locked');
-    span.style.color=isPassed?'#63d2a1':'#9aa7ba';
-  });
-  const rs=$('releaseStatus');
-  rs.querySelector('strong').textContent=STATUS[passed];
-  rs.querySelector('i').style.width=`${passed/3*100}%`;
-  rs.classList.toggle('done',passed===3);
+// ---------- Decision request: committee simulator ----------
+const CAPITAL={A:3.14,B:3.71,C:3.48};
+const sim={g1:null,g2:null};  // signed-off snapshots
+const simShock=$('simShock'), simR=$('simR'), simSave=$('simSave');
+const checks=['chkSla','chkAdopt','chkSupply'].map($);
+placeTicks('saveTicks',simSave,[{v:30,label:'threshold 30%',cls:'mark'}]);
+const ceAll=(s,R)=>{const p=probsFor(s);return {A:ce(NPV.A,p,R),B:ce(NPV.B,p,R),C:ce(NPV.C,p,R)};};
+function econStatus(save,chk){
+  const fails=[];
+  if(save<30)fails.push(`saving ${save}% is below the 30% threshold`);
+  if(!chk[0])fails.push('service levels not met');
+  if(!chk[1])fails.push('outside adoption not growing');
+  if(!chk[2])fails.push('supply not secured');
+  return {ok:fails.length===0,fails};
 }
-gates.forEach((g,i)=>g.querySelector('button').addEventListener('click',()=>{
-  const btn=g.querySelector('button');
-  if(btn.classList.contains('checked')){gates.slice(i).forEach(x=>x.querySelector('button').classList.remove('checked'));}
-  else btn.classList.add('checked');
-  renderGates();
-}));
-renderGates();
+function flipText(s,R){
+  const w=best(ceAll(s,R)); let sTxt='', rTxt='';
+  for(let d=1;d<=68&&!sTxt;d++){
+    for(const t of [s*100-d,s*100+d]){ if(t<0||t>68)continue; const w2=best(ceAll(t/100,R)); if(w2!==w){sTxt=`a P(Shock) of ${Math.round(t)}% would favor ${NAMES[w2]}`;break;} }
+  }
+  for(let d=1;d<=95&&!rTxt;d++){
+    for(const t of [R-d,R+d]){ if(t<5||t>100)continue; const w2=best(ceAll(s,t)); if(w2!==w){rTxt=`a risk tolerance of $${t}B would favor ${NAMES[w2]}`;break;} }
+  }
+  const parts=[sTxt,rTxt].filter(Boolean);
+  return parts.length?`At the signed-off inputs, ${parts.join('; ')}.`:'No change in the winner within the tested range of probabilities and risk tolerance.';
+}
+function decide(){
+  if(!sim.g1||!sim.g2)return null;
+  const c=ceAll(sim.g1.s,sim.g1.R), w=best(c), econ=econStatus(sim.g2.save,sim.g2.chk);
+  const why=[`At P(Shock) ${Math.round(sim.g1.s*100)}% and R $${sim.g1.R}B, ${NAMES[w]} has the highest certainty equivalent (${fmtB(c[w])}).`];
+  let policy=w, head, kind;
+  if(w==='A'){head='Fund A · GPU-led';kind='alt';why.push('The committee\'s inputs favor buying GPUs, so custom chips stay at 20% whatever the economics test showed.');}
+  else if(econ.ok){head=`Release ${NAMES[w]}`;kind=w==='C'?'go':'alt';why.push(`Custom-chip economics verified: ${sim.g2.save}% saving per workload after porting, with service levels, outside adoption and supply all passing.`);if(w==='B')why.push('A low chance of Shock makes the full custom commitment worth it; C would be the cautious alternative.');}
+  else{policy='A';head='Hold the custom expansion · fund A';kind='hold';why.push(`Custom-chip economics not verified: ${econ.fails.join(', ')}.`);why.push('Fund the GPU-led path now and re-test with the next Trainium generation.');}
+  return {policy,head,kind,why,amount:CAPITAL[policy]};
+}
+function inputsChanged(){return !!sim.g1&&(Math.round(sim.g1.s*100)!==+simShock.value||sim.g1.R!==+simR.value);}
+function econChanged(){return !!sim.g2&&(sim.g2.save!==+simSave.value||sim.g2.chk.some((v,i)=>v!==checks[i].checked));}
+function setState(el,txt,cls){el.querySelector('.gate-state').textContent=txt;el.classList.remove('locked','passed','stale');if(cls)el.classList.add(cls);}
+function renderSim(){
+  if(!simShock)return;
+  simShock.value=Math.min(60,Math.round(state.shock*100)); simR.value=state.R;
+  $('simShockOut').textContent=`${simShock.value}%`; $('simROut').textContent=`$${simR.value}B`;
+  const c=ceAll(+simShock.value/100,+simR.value), w=best(c);
+  $('simLead').textContent=NAMES[w];
+  $('simLeadCE').textContent=`Certainty equivalents: A ${fmtB(c.A)} · B ${fmtB(c.B)} · C ${fmtB(c.C)}`;
+  $('simSaveOut').textContent=`${simSave.value}%`;
+  const econ=econStatus(+simSave.value,checks.map(x=>x.checked));
+  $('econResult').textContent=econ.ok?'Verified':'Not verified';
+  $('econWhy').textContent=econ.ok?'All four maturity tests pass.':econ.fails.join(' · ');
+  $('econReadout').classList.toggle('bad',!econ.ok);
+  const g1=$('gate1'),g2=$('gate2'),g3=$('gate3');
+  if(sim.g1&&inputsChanged())setState(g1,'Changed · sign off again','stale');
+  else setState(g1,sim.g1?'Signed off':'Open',sim.g1?'passed':'');
+  $('sign1').textContent=sim.g1&&!inputsChanged()?'Signed off ✓':'Sign off inputs';
+  if(!sim.g1)setState(g2,'Locked','locked');
+  else if(sim.g2&&econChanged())setState(g2,'Changed · sign off again','stale');
+  else setState(g2,sim.g2?'Signed off':'Open',sim.g2?'passed':'');
+  $('sign2').disabled=!sim.g1;
+  $('sign2').textContent=sim.g2&&!econChanged()?'Signed off ✓':'Sign off economics';
+  const d=decide(), dec=$('decision');
+  if(!d){
+    setState(g3,'Locked','locked');
+    $('decHead').textContent=sim.g1?'Waiting for gate 2':'Waiting for gates 1 and 2';
+    $('decAmount').textContent='';$('decWhy').innerHTML='';$('decFlip').textContent='—';dec.className='decision';
+  }else{
+    setState(g3,'Decided','passed');
+    $('decHead').textContent=d.head;
+    $('decAmount').textContent=`$${d.amount.toFixed(2)}B initial capital, released in stages`;
+    $('decWhy').innerHTML=d.why.map(x=>`<li>${x}</li>`).join('');
+    $('decFlip').textContent=flipText(sim.g1.s,sim.g1.R);
+    dec.className=`decision ${d.kind}`;
+  }
+  const passed=(sim.g1?1:0)+(sim.g2?1:0)+(d?1:0);
+  const rs=$('releaseStatus');
+  rs.querySelector('strong').textContent=!sim.g1?'Gate 1 open · $0 released':!sim.g2?'Inputs signed off · economics test under way · $0 released':`Decision made · $${d.amount.toFixed(2)}B released in stages to ${NAMES[d.policy]}`;
+  rs.querySelector('i').style.width=`${passed/3*100}%`;
+  rs.classList.toggle('done',!!d);
+}
+simShock.addEventListener('input',()=>{shock.value=simShock.value;updateSensitivity();});
+simR.addEventListener('input',()=>{riskTol.value=simR.value;updateRisk();});
+[simSave,...checks].forEach(el=>el.addEventListener('input',()=>{renderSim();renderVerdict();}));
+$('sign1').addEventListener('click',()=>{sim.g1={s:+simShock.value/100,R:+simR.value};sim.g2=null;renderSim();renderVerdict();});
+$('sign2').addEventListener('click',()=>{if(!sim.g1)return;sim.g2={save:+simSave.value,chk:checks.map(x=>x.checked)};renderSim();renderVerdict();});
+$('simReset').addEventListener('click',()=>{sim.g1=null;sim.g2=null;simSave.value=35;checks.forEach(x=>{x.checked=true;});renderSim();renderVerdict();});
 
-// ---------- Your call vs the analysis ----------
+// ---------- Your call vs the committee ----------
 function renderVerdict(){
   if(!$('vPick'))return;
   const p=probsFor(state.shock);
   const ev={A:expected(NPV.A,p),B:expected(NPV.B,p),C:expected(NPV.C,p)};
-  const c={A:ce(NPV.A,p,state.R),B:ce(NPV.B,p,state.R),C:ce(NPV.C,p,state.R)};
-  const evW=best(ev), ceW=best(c), prW=PRIORITY[state.priority].w;
+  const evW=best(ev), prW=PRIORITY[state.priority].w, d=decide();
   $('vPick').textContent=state.pick?NAMES[state.pick]:'—';
+  $('vDec').textContent=d?NAMES[d.policy]:'Pending: run the gates';
   $('vEv').textContent=`${NAMES[evW]} (${Math.round(state.shock*100)}%)`;
-  $('vCe').textContent=`${NAMES[ceW]} ($${state.R}B)`;
   $('vPr').textContent=`${NAMES[prW]} · ${PRIORITY[state.priority].label.toLowerCase()}`;
   const v=$('verdict');
-  if(!state.pick){$('vText').textContent='Pick a policy at the top of the page to compare your call with the analysis.';v.className='verdict';return;}
-  const agree=[evW,ceW,prW].filter(x=>x===state.pick).length;
-  $('vText').textContent=agree===3?`Your call holds up on all three tests at your settings.`:
-    agree===0?`At your settings none of the three tests favors your pick. Try moving the Risk labs or changing your priority to see when it would.`:
-    `Your call wins ${agree} of 3 tests at your settings. That's the point of this case: the answer depends on the committee's assumptions and priorities.`;
-  v.className=`verdict ${agree===3?'good':agree===0?'bad':'mixed'}`;
+  if(!state.pick){$('vText').textContent='Pick a policy at the top of the page to compare your call with the committee.';v.className='verdict';return;}
+  if(!d){$('vText').textContent='Run the three gates above to get the committee\'s decision, then see whether it matches your call.';v.className='verdict';return;}
+  if(d.policy===state.pick){
+    $('vText').textContent=`The committee landed on your pick, ${NAMES[d.policy]}. `+(d.kind==='hold'?'It got there because custom economics failed, not because GPU-led won outright.':'Try a weaker economics result or different risk inputs to see what would change it.');
+    v.className='verdict good';
+  }else{
+    $('vText').textContent=`The committee chose ${NAMES[d.policy]}, not your ${NAMES[state.pick]}. ${flipText(sim.g1.s,sim.g1.R)}`;
+    v.className='verdict mixed';
+  }
 }
 
 // ---------- Initial render ----------
-updateSensitivity();updateRisk();renderPriority();renderRule();renderPick(false);renderVerdict();
+updateSensitivity();updateRisk();renderPriority();renderRule();renderPick(false);renderSim();renderVerdict();
 
 // ---------- Active nav link ----------
 const sections=[...document.querySelectorAll('main section')];

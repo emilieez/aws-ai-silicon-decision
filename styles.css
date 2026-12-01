@@ -220,3 +220,38 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 @media(max-width:900px){.ev-row{grid-template-columns:118px 1fr 62px}.ev-row.mine>span:after{content:" · you";display:block}}
 @media(max-width:900px){.call-links{flex-direction:column;gap:6px}}
 .qa-grid p+p{margin-top:10px}.qa-grid p b{color:var(--ink)}.qa-grid h3{font-size:15px;line-height:1.35}
+
+/* Committee simulator */
+.sim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.sim-card{display:flex;flex-direction:column;border:1px solid #303d52;border-radius:12px;padding:18px;background:#141f33;transition:opacity .25s,border-color .25s}
+.sim-card header{display:flex;justify-content:space-between;align-items:center}
+.sim-card header small{font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.08em;color:#86aaf0}
+.gate-state{font-size:10px;font-weight:700;color:#9aa7ba}
+.sim-card.passed{border-color:#2f7a5a}.sim-card.passed .gate-state{color:#63d2a1}
+.sim-card.stale{border-color:#7a6326}.sim-card.stale .gate-state{color:#f2c46b}
+.sim-card.locked{opacity:.45}.sim-card.locked input,.sim-card.locked button{pointer-events:none}
+.sim-card h3{margin:8px 0 2px;font-size:18px}
+.sim-q{margin:0 0 6px;font-size:12px;color:#aab5c6}
+.sim-card label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 6px;font-size:11px;font-weight:700;color:#d5dceb}
+.sim-card output{font-family:"DM Mono";color:#7daeff}
+.sim-card .ticks span{color:#9aa7ba}.sim-card .ticks span.mark{color:#ffb36b}
+.checks{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.checks label{justify-content:flex-start;margin:4px 0;font-weight:600;color:#c8d1df;cursor:pointer}
+.checks input{accent-color:#63d2a1;width:15px;height:15px;flex:none}
+.sim-readout{margin-top:14px;padding:12px;border-radius:8px;background:#1b2942;display:flex;flex-direction:column;gap:3px}
+.sim-readout small,.decision small,.flip small{font-family:"DM Mono";font-size:9px;letter-spacing:.08em;color:#86aaf0}
+.sim-readout strong{font-size:17px}.sim-readout span{font-size:10.5px;color:#aab5c6;line-height:1.5}
+#econReadout strong{color:#63d2a1}#econReadout.bad strong{color:#ff8f6b}
+.sim-btn{margin-top:auto;align-self:flex-start;transform:translateY(12px);border:0;border-radius:20px;padding:10px 16px;background:#2474ff;color:white;font:700 12px Manrope,Arial,sans-serif;cursor:pointer}
+.sim-card>.sim-btn{margin-top:auto;transform:none}.sim-card>.sim-readout,.sim-card>.flip{margin-bottom:16px}
+.sim-btn:disabled{background:#2a3850;color:#7f8ba1;cursor:not-allowed}
+.sim-card.passed .sim-btn{background:#1f5a42}
+.sim-btn.ghost{background:transparent;border:1px solid #4a5a75;color:#d5dceb}
+.decision{margin-top:8px;padding:14px;border-radius:10px;background:#1b2942;border:1px solid #2a3850}
+.decision strong{display:block;font-size:19px;margin:6px 0 2px}
+.decision b{display:block;font-family:"DM Mono";font-size:12px;font-weight:500;color:#7daeff}
+.decision ul{margin:10px 0 0;padding-left:16px}.decision li{font-size:11.5px;line-height:1.55;color:#c8d1df;margin-bottom:4px}
+.decision.go{border-color:#2f7a5a;background:#15302a}.decision.go strong{color:#63d2a1}
+.decision.alt{border-color:#4b6aa8}.decision.hold{border-color:#7a6326;background:#2b2618}.decision.hold strong{color:#f2c46b}
+.flip{margin-top:12px}.flip p{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:#c8d1df}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr}}
