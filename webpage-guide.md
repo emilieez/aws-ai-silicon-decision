@@ -10,9 +10,9 @@ This guide explains the exhibit section by section: what each interaction does a
 |---|---|
 | Opening | "Which policy would you fund?" pick (saved in your browser) |
 | 01 How we got here | — |
-| 02 Decision frame | Decision-or-uncertainty chips |
+| 02 Decision frame | Decision-or-uncertainty chips · working assumptions |
 | 03 The choice | Policy cards with NPV-by-future bars; highlights the matrix row |
-| 04 Engineering economics | — (value chain, payoff matrix, scorecard) |
+| 04 Engineering economics | Cash-flow chart (annual / cumulative toggle) · model assumptions, definitions and limitations |
 | 05 Risk | Risk appetite · Downturn odds · Both together (winner map) |
 | 06 Real options & information | Pilot-signal explorer (Bayes) |
 | 07 Decision quality & readiness | Five-rules stepper · readiness spider with "what the 90 days fixes" |
@@ -53,9 +53,11 @@ The callout explains why the captive customer mattered: each chip generation has
 
 Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.
 
+**Working assumptions** (from the team's tasking): find the top three ways to expand AI compute within 12–18 months, judged on price, development time and scalability; vetting covered other hyperscalers' strategies, supply-chain constraints and the 3–5-year demand signal; no internal Amazon data (public data frames the decision, validation supplies unit economics); Amazon takes a high-investment, medium-risk posture relative to other hyperscalers, so the Risk section tests cautious and bold committees.
+
 ## 03. The choice: three policies, three futures
 
-- **A, GPU-led:** 20% custom throughout. **B, Custom-first:** 70% throughout. **C, Adaptive:** 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.
+- **A, GPU-led:** 20% custom throughout; prioritizes commercial accelerators (Nvidia, AMD). **B, Custom-first:** 70% throughout. **C, Adaptive:** 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.
 - **Futures:** Scale 32%, Mixed 38%, Shock 30% (Shock includes loss of an anchor customer, CUDA lock-in and TSMC disruption).
 
 Clicking a card shows that policy's NPV in each future as bars (★ marks the futures it wins; negative values are orange), its strengths and its decision rule, and outlines its row in the payoff matrix. Cards don't change any calculation.
@@ -92,14 +94,31 @@ B wins in Scale; A wins in Mixed and Shock; C wins on expected NPV. C leads A by
 |---|---|---|---|
 | Initial capital | $3.14B | $3.71B | $3.48B |
 | Total 5-year capital | $6.30B | $6.70B | $6.73B |
-| EBITDA | $17.96B | $19.05B | $19.47B |
+| Revenue | $54.49B | $54.20B | $54.45B |
+| EBITDA (margin) | $17.96B (33.0%) | $19.05B (35.1%) | $19.47B (35.8%) |
 | Expected NPV | $5.79B | $5.67B | $6.07B |
 | Five-year cash ROI | 143.1% | 138.7% | 144.7% |
 | IRR (expected cash flows) | 61.2% | 49.1% | 53.9% |
 | Expected payback | 1.7 yrs | 2.1 yrs | 2.0 yrs |
 
-Cash ROI is undiscounted five-year net cash profit divided by total five-year capex. IRR is computed on the probability-weighted cash-flow stream. A high IRR can sit beside a lower NPV because investment size and timing differ. EBITDA is not cash flow.
+Cash ROI is undiscounted five-year net cash profit divided by total five-year capex. IRR is computed on the probability-weighted cash-flow stream. A high IRR can sit beside a lower NPV because investment size and timing differ. EBITDA is not cash flow, and the modeled portfolio is a ring-fenced AWS-like AI business, not Amazon's AWS segment.
 
+
+### Cash-flow timing
+
+Expected annual free cash flow ($B, synthetic), read from the team's chart (about ±$0.05B); the 2026 values equal each policy's initial capital:
+
+| Policy | 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | Sum |
+|---|---|---|---|---|---|---|---|
+| A | −3.14 | 1.90 | 1.88 | 2.18 | 2.62 | 3.57 | 9.01 |
+| B | −3.71 | 1.23 | 2.12 | 2.51 | 3.05 | 4.09 | 9.29 |
+| C | −3.48 | 1.37 | 2.01 | 2.59 | 3.11 | 4.15 | 9.75 |
+
+The cumulative view shows payback of about 1.7 / 2.1 / 2.0 years, matching the scorecard. A small investment and early recovery lift A's IRR; larger later cash flows lift C's NPV.
+
+### Model assumptions, definitions and limitations
+
+A collapsible panel lists the policy levers (custom-chip targets; platform investment $0.15B / $0.90B / $0.55B; 2027 non-recurring engineering $0.15B / $1.10B / $0.65B; pilot expense $0.08B for C), the other assumptions (10% discount rate, 24% cash tax, 35% residual recovery), metric definitions and the model's limitations.
 
 ## 05. Risk, risk attitude and sensitivity
 

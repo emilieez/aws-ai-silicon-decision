@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="topbar">
@@ -114,6 +114,15 @@
           <button data-kind="control">Timing of the investment</button>
         </div>
       </div>
+      <div class="assumptions">
+        <strong>Our working assumptions</strong>
+        <ul>
+          <li><b>Tasking:</b> find the top three ways to expand AI compute within 12–18 months, judged on price, development time and scalability.</li>
+          <li><b>Vetting:</b> other hyperscalers' strategies (Microsoft's Maia, Google's TPU), supply-chain constraints and the 3–5-year compute demand signal.</li>
+          <li><b>Data:</b> no internal Amazon data. Public data is enough to frame the decision; the 90-day validation must supply the unit economics.</li>
+          <li><b>Posture:</b> Amazon takes a high-investment, medium-risk stance relative to other hyperscalers. Because "medium" is not a number, the Risk section tests cautious and bold committees.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="choice" class="section dark section-wrap">
@@ -128,7 +137,7 @@
           <span class="your-badge">YOUR PICK</span>
           <span class="viewing-tag">VIEWING</span>
           <h3>GPU-led</h3>
-          <p class="card-tag">Prioritize commercial accelerators</p>
+          <p class="card-tag">Prioritize commercial accelerators (Nvidia, AMD)</p>
           <div class="share"><small>CUSTOM SHARE</small><div class="share-bar"><i style="width:20%"></i></div><b>20% throughout</b></div>
           <div class="metric"><small>EXPECTED NPV</small><strong>$5.79B</strong></div>
         </button>
@@ -181,7 +190,7 @@
         <li><small>3</small><strong>Free cash flow</strong><span>after-tax operations − capex + residual</span></li>
         <li><small>4</small><strong>NPV</strong><span>2026–2031 cash flows at 10%</span></li>
       </ol>
-      <p class="micro-note">Why custom chips can win at all: design cost is fixed per generation, so savings scale with volume. An anchor customer (Project Rainier, about 500,000 chips) is what clears break-even.</p>
+      <p class="micro-note">Why custom chips can win at all: design cost is fixed per generation, so savings scale with volume. An anchor customer (Project Rainier, about 500,000 chips) is what clears break-even. The modeled portfolio is a ring-fenced AWS-like AI business, <b>not Amazon's AWS segment</b>; ROI is five-year cash ROI, and EBITDA is not cash flow.</p>
 
       <div class="table-wrap">
         <table class="matrix" id="matrix">
@@ -201,7 +210,8 @@
           <tbody>
             <tr><th>Initial capital</th><td class="best">$3.14B</td><td>$3.71B</td><td>$3.48B</td></tr>
             <tr><th>Total 5-year capital</th><td class="best">$6.30B</td><td>$6.70B</td><td>$6.73B</td></tr>
-            <tr><th>EBITDA</th><td>$17.96B</td><td>$19.05B</td><td class="best">$19.47B</td></tr>
+            <tr><th>Revenue</th><td class="best">$54.49B</td><td>$54.20B</td><td>$54.45B</td></tr>
+            <tr><th>EBITDA (margin)</th><td>$17.96B (33.0%)</td><td>$19.05B (35.1%)</td><td class="best">$19.47B (35.8%)</td></tr>
             <tr><th>Expected NPV</th><td>$5.79B</td><td>$5.67B</td><td class="best">$6.07B</td></tr>
             <tr><th>Five-year cash ROI</th><td>143.1%</td><td>138.7%</td><td class="best">144.7%</td></tr>
             <tr><th>IRR (expected cash flows)</th><td class="best">61.2%</td><td>49.1%</td><td>53.9%</td></tr>
@@ -210,6 +220,40 @@
         </table>
       </div>
       <p class="micro-note">A high IRR can sit beside a lower NPV because investment size and timing differ. C's advantage is +$0.28B over A and +$0.40B over B (team workbook): modest against about $6B of expected value.</p>
+
+      <div class="cf-wrap">
+        <div class="cf-head">
+          <div><strong>Cash-flow timing explains why IRR and NPV disagree</strong><p>Expected free cash flow by year ($B, synthetic); 2026 is the initial investment.</p></div>
+          <div class="toggle-row cf-toggle" role="group" aria-label="Cash-flow view">
+            <button data-cf="annual" class="active">Annual</button>
+            <button data-cf="cum">Cumulative</button>
+          </div>
+        </div>
+        <svg id="cfChart" viewBox="0 0 760 300" role="img" aria-label="Expected free cash flow by year for each policy"></svg>
+        <div class="legend cf-legend"><span class="lg A">A · GPU-led</span><span class="lg B">B · Custom-first</span><span class="lg C">C · Adaptive</span></div>
+        <p class="micro-note" id="cfNote">A invests least in 2026 and gets its money back first, which lifts its IRR. B and C invest more but earn more in later years, which is what NPV rewards.</p>
+      </div>
+
+      <details class="calculation-note">
+        <summary>Model assumptions, metric definitions and limitations</summary>
+        <div class="table-wrap appendix-table">
+          <table class="scorecard">
+            <thead><tr><th>Policy lever (synthetic)</th><th>A · GPU-led</th><th>B · Custom-first</th><th>C · Adaptive</th></tr></thead>
+            <tbody>
+              <tr><th>2027 custom-chip target</th><td>20%</td><td>70%</td><td>35%</td></tr>
+              <tr><th>2028+ target after a positive pilot</th><td>20%</td><td>70%</td><td>70%</td></tr>
+              <tr><th>2028+ target after a negative pilot</th><td>20%</td><td>70%</td><td>10%</td></tr>
+              <tr><th>Initial platform investment</th><td>$0.15B</td><td>$0.90B</td><td>$0.55B</td></tr>
+              <tr><th>2027 non-recurring engineering</th><td>$0.15B</td><td>$1.10B</td><td>$0.65B</td></tr>
+              <tr><th>2027 pilot (test) expense</th><td>$0.00B</td><td>$0.00B</td><td>$0.08B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Other assumptions: 10% discount rate, 24% simplified cash tax, 35% residual recovery, investment at the end of 2026, operations 2027–2031.</p>
+        <p><strong>Definitions.</strong> <b>EBITDA</b>: revenue less cash operating costs, expensed development and tests. <b>Free cash flow</b>: after-tax operating profit + depreciation − growth, refresh and switch capital + terminal proceeds. <b>NPV</b>: initial investment plus discounted free cash flows at 10%. <b>Cash ROI</b>: undiscounted five-year net cash profit ÷ total five-year capex. <b>IRR</b>: return on the probability-weighted cash-flow stream. <b>Payback</b>: when cumulative expected free cash flow first recovers the initial investment.</p>
+        <p><strong>Limitations.</strong> No internal Amazon data on chip costs, contracts, margins or migration cost · the 32 / 38 / 30% probabilities are judgments, not calibrated estimates · the 12,000 Monte Carlo draws use made-up distributions · five-year horizon with a stylized 2031 residual and no validated terminal value · A and B are fixed policies while only C adapts · the comparison is not a true AWS incremental baseline. Each limitation maps to a gate in the decision request.</p>
+        <p>Cash-flow values are read from the team's chart (accurate to about ±$0.05B); the 2026 points equal each policy's initial capital.</p>
+      </details>
     </section>
 
     <section id="risk" class="section section-wrap">
@@ -551,6 +595,6 @@
     <span><a href="webpage-guide.md">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

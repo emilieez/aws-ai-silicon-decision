@@ -276,3 +276,19 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .float-cta[hidden]{display:none}
 @media(max-width:900px){.ask{grid-template-columns:1fr}.ask-cta{justify-self:start}.float-cta{right:14px;bottom:14px;font-size:12px}}
 .ticks span.low{top:14px}.slider-wrap:has(.low){padding-bottom:40px}
+
+/* Folder-coverage additions */
+.assumptions{margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe}
+.assumptions strong{font-size:15px}
+.assumptions ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.assumptions li{font-size:12.5px;line-height:1.6;color:#3d4757}.assumptions li b{color:var(--ink)}
+.cf-wrap{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:12px;background:white}
+.cf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.cf-head strong{font-size:16px}.cf-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.cf-toggle{margin-top:0;flex:none;width:220px}
+#cfChart{width:100%;margin-top:10px;font-family:Manrope,Arial,sans-serif}
+.cf-legend{margin:6px 0 0}
+.dq-desc{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}
+.dq-controls label{align-items:flex-start}
+.appendix-table{margin:6px 0 12px}
+@media(max-width:900px){.cf-head{flex-direction:column}.cf-toggle{width:100%}}

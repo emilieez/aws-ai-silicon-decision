@@ -237,9 +237,9 @@ $('rulePrev').addEventListener('click',()=>{rule=Math.max(0,rule-1);renderRule()
 $('ruleNext').addEventListener('click',()=>{rule=Math.min(4,rule+1);renderRule()});
 
 // ---------- Decision-quality spider ----------
-const DQ=[['Appropriate frame',85],['Creative, doable alternatives',80],['Meaningful, reliable information',55],['Clear values and trade-offs',70],['Logically correct reasoning',75],['Commitment to action',55]];
+const DQ=[['Appropriate frame',85,'What is controllable, over what horizon?'],['Creative, doable alternatives',80,'A / B / C are feasible policy choices'],['Meaningful, reliable information',55,'Public facts strong; unit economics missing'],['Clear values and trade-offs',70,'NPV, liquidity, risk and strategic control'],['Logically correct reasoning',75,'Payoffs, probabilities, utility, option costs'],['Commitment to action',55,'90-day stage gates; full funding conditional']];
 const dqVals=DQ.map(d=>d[1]);
-$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}</span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}">`).join('');
+$('dqSliders').innerHTML=DQ.map((d,i)=>`<label for="dq${i}"><span>${d[0]}<small class="dq-desc">${d[2]}</small></span><output id="dqo${i}">${d[1]}</output></label><input id="dq${i}" type="range" min="0" max="100" step="5" value="${d[1]}">`).join('');
 function renderSpider(){
   const cx=210,cy=190,r=135,n=6, pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r*v/100,cy+Math.sin(a)*r*v/100]};
   const minV=Math.min(...dqVals), weak=dqVals.map((v,i)=>v===minV?i:-1).filter(i=>i>=0);
@@ -389,6 +389,40 @@ function renderVerdict(){
     v.className='verdict mixed';
   }
 }
+
+// ---------- Cash-flow timing chart ----------
+// Expected annual free cash flow ($B, synthetic), read from the team's chart; 2026 = initial investment.
+const CF_YEARS=[2026,2027,2028,2029,2030,2031];
+const CF={A:[-3.14,1.90,1.88,2.18,2.62,3.57],B:[-3.71,1.23,2.12,2.51,3.05,4.09],C:[-3.48,1.37,2.01,2.59,3.11,4.15]};
+const CF_COL={A:'#ff8a00',B:'#7c5cff',C:'#2474ff'};
+let cfMode='annual';
+function renderCF(){
+  const svg=$('cfChart'); if(!svg)return;
+  const series={};
+  for(const k of 'ABC'){let c=0;series[k]=CF[k].map(v=>cfMode==='cum'?(c+=v):v);}
+  const all=Object.values(series).flat(), lo=Math.min(-4,Math.floor(Math.min(...all))), hi=Math.max(4,Math.ceil(Math.max(...all)));
+  const X=i=>70+i*(640/5), Y=v=>20+(hi-v)/(hi-lo)*240;
+  const step=hi-lo>10?2:1;
+  let out='';
+  for(let v=lo;v<=hi;v+=step){out+=`<line x1="60" x2="720" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'#9aa7ba':'#e6ebf2'}" stroke-width="${v===0?1.5:1}"/><text x="52" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#697386">${v}</text>`;}
+  CF_YEARS.forEach((yr,i)=>{out+=`<text x="${X(i)}" y="286" text-anchor="middle" font-size="11" fill="#697386">${yr}</text>`;});
+  for(const k of 'ABC'){
+    const pts=series[k].map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+    out+=`<polyline points="${pts}" fill="none" stroke="${CF_COL[k]}" stroke-width="2.5"/>`;
+    series[k].forEach((v,i)=>{out+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${CF_COL[k]}"><title>${NAMES[k]} · ${CF_YEARS[i]}: ${fmtB(v,true)}${cfMode==='cum'?' cumulative':''}</title></circle>`;});
+  }
+  if(cfMode==='cum'){
+    const pay={};
+    for(const k of 'ABC'){let c=0;for(let i=0;i<6;i++){const prev=c;c+=CF[k][i];if(i>0&&prev<0&&c>=0){pay[k]=(i-1)+(-prev)/CF[k][i];break;}}}
+    $('cfNote').textContent=`Cumulative cash turns positive after about ${pay.A.toFixed(1)} years for A, ${pay.B.toFixed(1)} for B and ${pay.C.toFixed(1)} for C, matching the payback row. By 2031, C has generated the most cash (${fmtB(series.C[5])}).`;
+  }else{
+    $('cfNote').textContent='A invests least in 2026 and gets its money back first, which lifts its IRR. B and C invest more but earn more in later years, which is what NPV rewards.';
+  }
+  svg.innerHTML=out;
+  document.querySelectorAll('[data-cf]').forEach(b=>b.classList.toggle('active',b.dataset.cf===cfMode));
+}
+document.querySelectorAll('[data-cf]').forEach(b=>b.addEventListener('click',()=>{cfMode=b.dataset.cf;renderCF();}));
+renderCF();
 
 // ---------- Initial render ----------
 updateSensitivity();updateRisk();renderPriority();renderRule();renderPick(false);renderSim();renderVerdict();
