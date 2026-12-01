@@ -415,15 +415,25 @@
     <section id="questions" class="section section-wrap">
       <div class="section-heading">
         <div><p class="eyebrow">09 · CASE QUESTIONS · <span class="slide-tag">SLIDE 19</span></p><h2>Five questions, short answers</h2></div>
-        <p>Answered from a November 2026 vantage point.</p>
+        <p>The case's five discussion questions, answered from the November 2026 committee's point of view.</p>
       </div>
       <div class="qa-grid">
-        <article><span>Q1</span><h3>How does AWS compare with Microsoft?</h3><p>Same real-options logic. Microsoft partners with OpenAI and builds Maia; AWS buys Nvidia and builds Trainium. Both pay to keep a switch option, which is Policy C. <a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch</a></p></article>
-        <article><span>Q2</span><h3>Why does a captive customer matter?</h3><p>Anthropic and Project Rainier supplied the volume that fixed-cost chip programs need. Going forward, that dependence is also the concentration risk in our Shock future.</p></article>
-        <article><span>Q3</span><h3>What does Meta's choice signal?</h3><p>An outside buyer with its own chip program choosing AWS silicon is stronger evidence than internal use. Amazon using its own chips only shows they work inside Amazon.</p></article>
-        <article><span>Q4</span><h3>Is "half the cost" enough to beat CUDA?</h3><p>No. Porting effort, software maturity and guaranteed capacity matter as much as price. That is why custom adoption is uncertain in all three futures.</p></article>
-        <article><span>Q5</span><h3>When should AWS cut Nvidia?</h3><p>Workload by workload, once validated economics pass the 90-day gates, and never to zero. That is Policy C, not Policy B.</p></article>
-        <article class="fact-check"><span>!</span><h3>Fact-check</h3><p>The case says Meta adopted Trainium. April 2026 reporting describes a deal for Graviton chips, AWS's general-purpose CPU. The Q3 answer holds either way. <a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web</a></p></article>
+        <article><span>Q1</span><h3>How does AWS's dual-track compare with Microsoft's OpenAI-plus-internal approach?</h3>
+          <p><b>Same logic:</b> both pay to keep a switch option instead of depending on one partner. That is Policy C.</p>
+          <p><b>Different layer and maturity:</b> Microsoft hedges AI <em>models</em> (OpenAI plus its own models, and the Maia chip it unveiled in Nov 2023). AWS hedges <em>hardware</em> (Nvidia plus Trainium), has designed chips since buying Annapurna in 2015, and already runs them at Rainier scale. <a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch</a></p></article>
+        <article><span>Q2</span><h3>Why does a captive customer (Alexa, retail, Anthropic) matter so much?</h3>
+          <p><b>Volume:</b> each chip generation carries a large fixed design and software cost. Guaranteed demand spreads it: <a href="https://aws.amazon.com/blogs/aws/majority-of-alexa-now-running-on-faster-more-cost-effective-amazon-ec2-inf1-instances/">most of Alexa moved to Inferentia</a>, and Anthropic's Project Rainier runs about 500,000 Trainium2 chips.</p>
+          <p><b>Learning:</b> real workloads mature the software (Anthropic helps build Neuron). The case contrasts Google's TPU, which had captive demand, with Project Loon, which did not. <b>Risk:</b> relying on one anchor is part of our Shock future.</p></article>
+        <article><span>Q3</span><h3>What does Meta's adoption signal that Amazon's internal use could not?</h3>
+          <p>Amazon can direct its own teams to use its chips. Meta chose AWS silicon while owning an alternative (its MTIA chips), so the choice is an <b>independent test</b> of price-performance and software, evidence other customers can trust.</p>
+          <p>See the fact-check card for what the April 2026 deal covered.</p></article>
+        <article><span>Q4</span><h3>Is "roughly half the cost of Nvidia" enough to beat CUDA? What else would it take?</h3>
+          <p><b>No.</b> AWS's own claim is 30–40% better price-performance, but porting off CUDA costs scarce engineering time and adds risk.</p>
+          <p><b>It also takes:</b> Neuron support for standard PyTorch and JAX code · migration help and credits · guaranteed capacity · reference customers who have already switched. That is why custom adoption is uncertain in all three futures.</p></article>
+        <article><span>Q5</span><h3>At what point, if ever, should AWS significantly cut Nvidia purchases?</h3>
+          <p><b>Once Trainium sustains, for two or more generations:</b> verified savings of 30%+ per completed workload after porting · service-level performance on the main model types · growing paid outside use · secure supply without a new single point of failure.</p>
+          <p>Then shift workload by workload (inference and anchor training first), keep Nvidia for CUDA-dependent and frontier work, and <b>never go to zero</b>: Policy C, not B. <a href="#plan">90-day plan ↓</a></p></article>
+        <article class="fact-check"><span>!</span><h3>Fact-check</h3><p>The case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips, AWS's general-purpose CPU. The Q3 answer holds either way: Meta still chose AWS silicon over alternatives. <a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web</a></p></article>
       </div>
     </section>
 

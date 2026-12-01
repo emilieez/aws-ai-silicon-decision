@@ -219,3 +219,4 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .ev-row{grid-template-columns:160px 1fr 70px}
 @media(max-width:900px){.ev-row{grid-template-columns:118px 1fr 62px}.ev-row.mine>span:after{content:" · you";display:block}}
 @media(max-width:900px){.call-links{flex-direction:column;gap:6px}}
+.qa-grid p+p{margin-top:10px}.qa-grid p b{color:var(--ink)}.qa-grid h3{font-size:15px;line-height:1.35}

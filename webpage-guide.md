@@ -212,14 +212,15 @@ The priority picker mirrors slide 18:
 
 ## 09. Case questions
 
-1. **Microsoft comparison:** same real-options logic. Microsoft partners with OpenAI and builds Maia; AWS buys Nvidia and builds Trainium. Both pay to keep a switch option, which is Policy C.
-2. **Captive customer:** Anthropic and Project Rainier supplied the volume that fixed-cost chip programs need. Going forward, that dependence is the concentration risk in the Shock future.
-3. **Meta signal:** an outside buyer with its own chip program choosing AWS silicon is stronger evidence than internal use.
-4. **"Half the cost" vs CUDA:** not enough alone. Porting effort, software maturity and guaranteed capacity matter as much, which is why custom adoption is uncertain in all three futures.
-5. **When to cut Nvidia:** workload by workload, once validated economics pass the 90-day gates, and never to zero (Policy C, not B).
+The case's five discussion questions, each answered on the page with a short claim and supporting evidence:
 
-**Fact-check:** the case says Meta adopted Trainium. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The answer to Q3 holds either way.
+1. **Microsoft comparison.** *Same logic:* both pay to keep a switch option (Policy C). *Differences:* Microsoft hedges AI models (OpenAI plus in-house models, and the Maia chip unveiled in Nov 2023); AWS hedges hardware (Nvidia plus Trainium), has designed chips since 2015 and runs them at Rainier scale.
+2. **Captive customer.** *Volume* spreads each generation's fixed cost (most of Alexa moved to Inferentia; Rainier runs about 500,000 Trainium2 chips). *Learning:* real workloads mature the Neuron software. The case contrasts Google's TPU (captive demand) with Project Loon (none). *Risk:* one anchor customer is part of the Shock future.
+3. **Meta signal.** Amazon can direct its own teams; Meta chose AWS silicon while owning an alternative (MTIA), so it is an independent test of price-performance and software.
+4. **"Half the cost" vs CUDA.** Not enough: porting costs engineering time and risk. It also takes Neuron support for standard PyTorch and JAX, migration help and credits, guaranteed capacity, and reference customers.
+5. **When to cut Nvidia.** Once Trainium sustains, for two or more generations, verified savings of 30%+ per workload after porting, service-level performance, growing paid outside use and secure supply. Then shift workload by workload and never go to zero (Policy C, not B).
 
+**Fact-check:** the case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The Q3 answer holds either way.
 
 ## 10. Decision request: 90-day plan
 
