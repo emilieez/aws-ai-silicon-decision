@@ -336,3 +336,11 @@ td.best{color:#08784a;font-weight:500;background:#ecf8f2}
 .dark .term:hover::after,.dark .term:focus::after,.outcome-section .term:hover::after,.outcome-section .term:focus::after{background:#fff;color:#0b1220}
 .dark .term,.outcome-section .term{border-bottom-color:#7daeff}
 .term.flip:hover::after,.term.flip:focus::after{left:auto;right:0}
+
+/* Round 3 */
+.summary60{grid-column:1/-1;margin-top:14px;padding:16px 22px;border-radius:10px;background:#eef4ff;border:1px solid #cfe0ff}
+.summary60 ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}.summary60 li{font-size:13px;line-height:1.55;color:#22324a}.summary60 b{color:var(--ink)}
+.owner{margin:2px 0 4px;font-family:"DM Mono",monospace;font-size:10px;color:#9cc0ff}
+.baseline{margin:-4px 0 14px;max-width:900px;font-size:12px!important}
+.sources-section{padding-top:20px;padding-bottom:40px}
+.sources-section .sources{margin-top:0;border-top:0;padding-top:0}

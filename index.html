@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +20,7 @@
       <a href="#history" class="nav-link" data-group="history frame">Context</a>
       <a href="#choice" class="nav-link" data-group="choice value">Analysis</a>
       <a href="#risk" class="nav-link" data-group="risk option">Risk &amp; options</a>
-      <a href="#plan" class="nav-link" data-group="quality tradeoffs questions plan">Decide</a>
+      <a href="#plan" class="nav-link" data-group="quality tradeoffs plan questions sources">Decide</a>
     </nav>
     <a class="pick-chip" id="pickChip" href="#verdict" hidden><small>YOUR PICK</small><b id="pickChipName">—</b></a>
   </header>
@@ -63,9 +63,18 @@
         <ol>
           <li><b>Approve Policy C</b> (adaptive dual-track) as the direction.</li>
           <li><b>Authorize a 90-day validation</b>, owned by the CFO and AWS finance, with three gates.</li>
-          <li><b>Decide within one week.</b> No capital moves until the gates pass.</li>
+          <li><b>Decide within one week of this briefing.</b> No capital moves until the gates pass.</li>
         </ol>
         <a class="ask-cta" href="#plan">Run the decision yourself ↓</a>
+      </div>
+      <div class="summary60">
+        <span class="kicker">THE 60-SECOND VERSION</span>
+        <ul>
+          <li><b>Recommendation:</b> Policy C, buying both kinds of chips and shifting the mix after a 2027 pilot.</li>
+          <li><b>Why:</b> it has the highest expected value ($6.07B), but only $0.28B ahead of A.</li>
+          <li><b>The catch:</b> A loses less in a downturn. A cautious committee (R below about $33B) should prefer A; if a downturn is nearly ruled out, B wins.</li>
+          <li><b>The ask:</b> approve the direction and a 90-day check. No money moves until three gates pass.</li>
+        </ul>
       </div>
     </section>
 
@@ -141,6 +150,7 @@
       </div>
       <p class="micro-note inverse-note"><span class="synth">SYNTHETIC</span> probabilities are our judgments, not forecasts. The Risk section lets you change them.</p>
       <h3 class="sub-h inverse">The three policies <small>click one to see how it does in each future</small></h3>
+      <p class="micro-note inverse-note baseline"><b>What about keeping today's mix?</b> There is no "do nothing": AWS must place the next round of chip orders either way. A (GPU-led) is closest to continuing as today. AWS's exact current mix is not public, so it is not modeled separately.</p>
       <div class="strategy-grid">
         <button class="strategy-card" data-strategy="A">
           <div class="card-num">A</div>
@@ -283,41 +293,6 @@
         </table>
       </div>
 
-      <h3 class="lab-title">Risk appetite <small>How much downside can the committee live with?</small></h3>
-      <div class="calc-grid lab">
-        <aside class="control-panel">
-          <div class="control-title"><span>Risk tolerance</span><span class="live-dot">LIVE</span></div>
-          <div class="toggle-row" role="group" aria-label="Risk tolerance presets">
-            <button data-r="10">Cautious · $10B</button>
-            <button data-r="50" class="active">Bold · $50B</button>
-          </div>
-          <label for="riskTol"><span>Risk tolerance R</span><output id="rOut">$50B</output></label>
-          <div class="slider-wrap">
-            <input id="riskTol" type="range" min="5" max="100" step="1" value="50">
-            <div class="ticks" id="rTicks"></div>
-          </div>
-          <p class="panel-note"><b>R is the committee's risk tolerance in dollars:</b> roughly the size of loss it can absorb without flinching. $10B is cautious; $50B is bold. The orange marker shows where the preferred policy flips. Uses the downturn odds set below (now <b id="riskShockNow">30%</b>). Illustrative; Amazon's real preference has not been measured.</p>
-        </aside>
-        <div class="chart-panel">
-          <div class="chart-head">
-            <div><small>PREFERRED POLICY AT THIS RISK APPETITE</small><strong id="ceWinner">C · Adaptive</strong></div>
-            <div id="ceBadge" class="status positive">MATCHES EXPECTED NPV</div>
-          </div>
-          <p class="lab-explain">Each bar is a policy's <b>risk-adjusted value</b>: the sure amount the committee would accept instead of the gamble (a "certainty equivalent"). The hatched part is the value given up for safety.</p>
-          <div class="ev-chart stacked" id="ceChart">
-            <div class="ev-row" data-policy="A"><span>A · GPU-led</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
-            <div class="ev-row" data-policy="B"><span>B · Custom-first</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
-            <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
-          </div>
-          <p class="micro-note"><span class="key solid"></span> risk-adjusted value <span class="key hatch"></span> value given up for safety</p>
-          <div class="results-row">
-            <div><small id="rFlipLabel">A gives way to C at</small><strong id="rFlip">R ≈ $33B</strong></div>
-            <div><small>Risk cost of C</small><strong id="riskCostC">—</strong></div>
-            <div><small>Risk cost of A</small><strong id="riskCostA">—</strong></div>
-          </div>
-        </div>
-      </div>
-
       <h3 class="lab-title">Downturn odds <small>How likely is the Shock future?</small></h3>
       <div class="calc-grid lab">
         <aside class="control-panel">
@@ -332,7 +307,7 @@
             <div><small>Mixed</small><b id="mixedOut">38%</b></div>
             <div><small>Shock</small><b id="shockOut2">30%</b></div>
           </div>
-          <p class="panel-note">Scale is held at 32%; the slider shifts probability between Mixed and Shock. Markers show the base case and the crossover.</p>
+          <p class="panel-note">Scale is held at 32%; the slider shifts probability between Mixed and Shock. The ~9.8% crossover is for a risk-neutral committee; a more cautious one needs even lower odds before B wins (shown in the next panel).</p>
           <button id="resetShock" class="reset-btn">Reset to 30%</button>
         </aside>
         <div class="chart-panel">
@@ -349,7 +324,42 @@
           <div class="results-row">
             <div><small>C's lead over A</small><strong id="gapCA">+$0.28B</strong></div>
             <div><small>C's lead over B</small><strong id="gapCB">+$0.40B</strong></div>
-            <div><small>B overtakes C below</small><strong id="crossover">≈ 9.8% chance of Shock</strong></div>
+            <div><small>B overtakes C below (expected NPV)</small><strong id="crossover">≈ 9.8% chance of Shock</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="lab-title">Risk appetite <small>How much downside can the committee live with?</small></h3>
+      <div class="calc-grid lab">
+        <aside class="control-panel">
+          <div class="control-title"><span>Risk tolerance</span><span class="live-dot">LIVE</span></div>
+          <div class="toggle-row" role="group" aria-label="Risk tolerance presets">
+            <button data-r="10">Cautious · $10B</button>
+            <button data-r="50" class="active">Bold · $50B</button>
+          </div>
+          <label for="riskTol"><span>Risk tolerance R</span><output id="rOut">$50B</output></label>
+          <div class="slider-wrap">
+            <input id="riskTol" type="range" min="5" max="100" step="1" value="50">
+            <div class="ticks" id="rTicks"></div>
+          </div>
+          <p class="panel-note"><b>R is the committee's risk tolerance in dollars:</b> roughly the size of loss it can absorb without flinching. $10B is cautious; $50B is bold. The orange marker shows where the preferred policy flips. Uses the downturn odds set above (now <b id="riskShockNow">30%</b>). Illustrative; Amazon's real preference has not been measured.</p>
+        </aside>
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div><small>PREFERRED POLICY AT THIS RISK APPETITE</small><strong id="ceWinner">C · Adaptive</strong></div>
+            <div id="ceBadge" class="status positive">MATCHES EXPECTED NPV</div>
+          </div>
+          <p class="lab-explain">Each bar is a policy's <b>risk-adjusted value</b>: the sure amount the committee would accept instead of the gamble (a "certainty equivalent"). The hatched part is the value given up for safety.</p>
+          <div class="ev-chart stacked" id="ceChart">
+            <div class="ev-row" data-policy="A"><span>A · GPU-led</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
+            <div class="ev-row" data-policy="B"><span>B · Custom-first</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
+            <div class="ev-row" data-policy="C"><span>C · Adaptive</span><div class="ev-track"><i></i><em></em></div><b>—</b></div>
+          </div>
+          <p class="micro-note"><span class="key solid"></span> risk-adjusted value <span class="key hatch"></span> value given up for safety</p>
+          <div class="results-row">
+            <div><small id="rFlipLabel">A gives way to C at</small><strong id="rFlip">R ≈ $33B</strong></div>
+            <div><small>Risk cost of C</small><strong id="riskCostC">—</strong></div>
+            <div><small>B overtakes C below (at this R)</small><strong id="ceCross">—</strong></div>
           </div>
         </div>
       </div>
@@ -419,7 +429,7 @@
         <div><small>IF THE FUTURE WERE KNOWN FIRST</small><strong>$7.00B</strong></div>
         <div class="voi-value"><small>VALUE OF PERFECT FORESIGHT (EVPI)</small><strong>$0.93B</strong></div>
       </div>
-      <p class="micro-note">EVPI is an upper bound on the gross value of perfect information, not a pilot budget. Only buy information that can change the action: matched unit economics, workload eligibility, contract exposure, switching cost.</p>
+      <p class="micro-note">The 2027 pilot is worth less than $0.93B because it is imperfect (it can read positive in a downturn), and it costs $0.08B; the model includes its effect in C's value but does not break out its exact worth. EVPI is an upper bound on the gross value of perfect information, not a pilot budget. Only buy information that can change the action: matched unit economics, workload eligibility, contract exposure, switching cost.</p>
       <details class="calculation-note">
         <summary>How the option and information values are calculated</summary>
         <p><strong>P(positive)</strong> = 0.32 × 0.90 + 0.38 × 0.45 + 0.30 × 0.10 = 0.288 + 0.171 + 0.030 = <strong>0.489</strong>.</p>
@@ -479,30 +489,7 @@
       </div>
     </section>
 
-    <section id="questions" class="section section-wrap">
-      <div class="section-heading">
-        <div><p class="eyebrow">CASE QUESTIONS</p><h2>Five questions, short answers</h2></div>
-        <p>The case's five discussion questions, answered from the November 2026 committee's point of view.</p>
-      </div>
-      <div class="qa-grid">
-        <article><span>Q1</span><h3>How does AWS's dual-track compare with Microsoft's OpenAI-plus-internal approach?</h3>
-          <p><b>Same logic:</b> both pay to keep a switch option instead of depending on one partner. That is Policy C.</p>
-          <p><b>Different layer and maturity:</b> Microsoft hedges AI <em>models</em> (OpenAI plus its own models, and the Maia chip it unveiled in Nov 2023). AWS hedges <em>hardware</em> (Nvidia plus Trainium), has designed chips since buying Annapurna in 2015, and already runs them at Rainier scale. <a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch</a></p></article>
-        <article><span>Q2</span><h3>Why does a captive customer (Alexa, retail, Anthropic) matter so much?</h3>
-          <p><b>Volume:</b> each chip generation carries a large fixed design and software cost. Guaranteed demand spreads it: <a href="https://aws.amazon.com/blogs/aws/majority-of-alexa-now-running-on-faster-more-cost-effective-amazon-ec2-inf1-instances/">most of Alexa moved to Inferentia</a>, and Anthropic's Project Rainier runs about 500,000 Trainium2 chips.</p>
-          <p><b>Learning:</b> real workloads mature the software (Anthropic helps build Neuron). The case contrasts Google's TPU, which had captive demand, with Project Loon, which did not. <b>Risk:</b> relying on one anchor is part of our Shock future.</p></article>
-        <article><span>Q3</span><h3>What does Meta's adoption signal that Amazon's internal use could not?</h3>
-          <p>Amazon can direct its own teams to use its chips. Meta chose AWS silicon while owning an alternative (its MTIA chips), so the choice is an <b>independent test</b> of price-performance and software, evidence other customers can trust.</p>
-          <p>See the fact-check card for what the April 2026 deal covered.</p></article>
-        <article><span>Q4</span><h3>Is "roughly half the cost of Nvidia" enough to beat CUDA? What else would it take?</h3>
-          <p><b>No.</b> AWS's own claim is 30–40% better price-performance, but porting off CUDA costs scarce engineering time and adds risk.</p>
-          <p><b>It also takes:</b> Neuron support for standard PyTorch and JAX code · migration help and credits · guaranteed capacity · reference customers who have already switched. That is why custom adoption is uncertain in all three futures.</p></article>
-        <article><span>Q5</span><h3>At what point, if ever, should AWS significantly cut Nvidia purchases?</h3>
-          <p><b>Once Trainium sustains, for two or more generations:</b> verified savings of 30%+ per completed workload after porting · service-level performance on the main model types · growing paid outside use · secure supply without a new single point of failure.</p>
-          <p>Then shift workload by workload (inference and anchor training first), keep Nvidia for CUDA-dependent and frontier work, and <b>never go to zero</b>: Policy C, not B. <a href="#plan">90-day plan ↓</a></p></article>
-        <article class="fact-check"><span>!</span><h3>Fact-check</h3><p>The case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips, AWS's general-purpose CPU. The Q3 answer holds either way: Meta still chose AWS silicon over alternatives. <a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web</a></p></article>
-      </div>
-    </section>
+
 
     <section id="plan" class="section outcome-section section-wrap">
       <div class="section-heading inverse">
@@ -515,6 +502,7 @@
         <article class="sim-card" id="gate1">
           <header><small>GATE 1 · DAYS 0–30</small><span class="gate-state">Open</span></header>
           <h3>Validate the inputs</h3>
+          <p class="owner">Owner: CFO + AWS finance · due day 30</p>
           <p class="sim-q">What did finance's review find?</p>
           <label for="simShock"><span>Validated chance of a Shock (downturn)</span><output id="simShockOut">30%</output></label>
           <input id="simShock" type="range" min="0" max="68" step="1" value="30">
@@ -527,6 +515,7 @@
         <article class="sim-card locked" id="gate2">
           <header><small>GATE 2 · DAYS 30–60</small><span class="gate-state">Locked</span></header>
           <h3>Test the economics</h3>
+          <p class="owner">Owner: AWS finance + Annapurna Labs · due day 60</p>
           <p class="sim-q">What did the workload-by-workload test show?</p>
           <label for="simSave"><span>Verified saving per workload, after porting</span><output id="simSaveOut">35%</output></label>
           <div class="slider-wrap">
@@ -547,6 +536,7 @@
         <article class="sim-card locked" id="gate3">
           <header><small>GATE 3 · DAYS 60–90</small><span class="gate-state">Locked</span></header>
           <h3>Release decision</h3>
+          <p class="owner">Owner: investment committee · due day 90</p>
           <p class="sim-q">Recompute with the signed-off inputs and release capital only if thresholds pass. Funds go out in stages tied to milestones set during validation.</p>
           <div class="decision" id="decision">
             <small>COMMITTEE DECISION</small>
@@ -573,6 +563,35 @@
 
       <blockquote>“Approve the direction, not an unconditional $3.48B check.”</blockquote>
 
+
+    </section>
+
+    <section id="questions" class="section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">LIKELY QUESTIONS</p><h2>Questions you'll likely ask</h2></div>
+        <p>Short answers to five questions the committee is likely to raise about AWS's chip strategy.</p>
+      </div>
+      <div class="qa-grid">
+        <article><span>Q1</span><h3>How does AWS's dual-track compare with Microsoft's OpenAI-plus-internal approach?</h3>
+          <p><b>Same logic:</b> both pay to keep a switch option instead of depending on one partner. That is Policy C.</p>
+          <p><b>Different layer and maturity:</b> Microsoft hedges AI <em>models</em> (OpenAI plus its own models, and the Maia chip it unveiled in Nov 2023). AWS hedges <em>hardware</em> (Nvidia plus Trainium), has designed chips since buying Annapurna in 2015, and already runs them at Rainier scale. <a href="https://techcrunch.com/2023/11/15/microsoft-looks-to-free-itself-from-gpu-shackles-by-designing-custom-ai-chips">TechCrunch</a></p></article>
+        <article><span>Q2</span><h3>Why does a captive customer (Alexa, retail, Anthropic) matter so much?</h3>
+          <p><b>Volume:</b> each chip generation carries a large fixed design and software cost. Guaranteed demand spreads it: <a href="https://aws.amazon.com/blogs/aws/majority-of-alexa-now-running-on-faster-more-cost-effective-amazon-ec2-inf1-instances/">most of Alexa moved to Inferentia</a>, and Anthropic's Project Rainier runs about 500,000 Trainium2 chips.</p>
+          <p><b>Learning:</b> real workloads mature the software (Anthropic helps build Neuron). The case contrasts Google's TPU, which had captive demand, with Project Loon, which did not. <b>Risk:</b> relying on one anchor is part of our Shock future.</p></article>
+        <article><span>Q3</span><h3>What does Meta's adoption signal that Amazon's internal use could not?</h3>
+          <p>Amazon can direct its own teams to use its chips. Meta chose AWS silicon while owning an alternative (its MTIA chips), so the choice is an <b>independent test</b> of price-performance and software, evidence other customers can trust.</p>
+          <p>See the fact-check card for what the April 2026 deal covered.</p></article>
+        <article><span>Q4</span><h3>Is "roughly half the cost of Nvidia" enough to beat CUDA? What else would it take?</h3>
+          <p><b>No.</b> AWS's own claim is 30–40% better price-performance, but porting off CUDA costs scarce engineering time and adds risk.</p>
+          <p><b>It also takes:</b> Neuron support for standard PyTorch and JAX code · migration help and credits · guaranteed capacity · reference customers who have already switched. That is why custom adoption is uncertain in all three futures.</p></article>
+        <article><span>Q5</span><h3>At what point, if ever, should AWS significantly cut Nvidia purchases?</h3>
+          <p><b>Once Trainium sustains, for two or more generations:</b> verified savings of 30%+ per completed workload after porting · service-level performance on the main model types · growing paid outside use · secure supply without a new single point of failure.</p>
+          <p>Then shift workload by workload (inference and anchor training first), keep Nvidia for CUDA-dependent and frontier work, and <b>never go to zero</b>: Policy C, not B. <a href="#plan">90-day plan ↑</a></p></article>
+        <article class="fact-check"><span>!</span><h3>Fact-check</h3><p>The case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips, AWS's general-purpose CPU. The Q3 answer holds either way: Meta still chose AWS silicon over alternatives. <a href="https://thenextweb.com/news/meta-amazon-graviton-chips-agentic-ai">The Next Web</a></p></article>
+      </div>
+    </section>
+
+    <section id="sources" class="section outcome-section section-wrap compact sources-section">
       <div class="sources">
         <small>PUBLIC SOURCES</small>
         <ul>
@@ -606,6 +625,6 @@
     <span><a href="guide.html">Detailed explanation &amp; calculations</a> · Synthetic model values</span>
   </footer>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

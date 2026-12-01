@@ -46,7 +46,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 </tr>
 <tr>
 <td>05 Risk</td>
-<td>Risk appetite · Downturn odds · Both together (winner map)</td>
+<td>Downturn odds · Risk appetite · Both together (winner map)</td>
 </tr>
 <tr>
 <td>06 Real options &amp; information</td>
@@ -61,7 +61,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <td>Priority picker</td>
 </tr>
 <tr>
-<td>09 Case questions</td>
+<td>09 Likely questions (after the decision)</td>
 <td>—</td>
 </tr>
 <tr>
@@ -83,6 +83,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <h2>Opening: the decision in November 2026</h2>
 <p>A simulated AWS investment committee decides how to split new AI-chip capital for 2027–2031 between Nvidia GPUs and Amazon's own chips. Public stakes: AWS Q3 2026 sales $45.98B (+39%), AWS operating income $17.77B, Amazon consolidated trailing free cash flow −$42.4B.</p>
 <p><strong>Recommendation:</strong> approve Policy C (adaptive dual-track) as direction and authorize a 90-day validation. Do not release the full $3.48B now.</p>
+<p><strong>The 60-second version.</strong> A short box under the ask summarizes the recommendation, why, the catch and the ask.</p>
 <p><strong>The ask.</strong> A box under the recommendation lists what the committee is asked to do today: approve Policy C as the direction, authorize the 90-day validation (owned by the CFO and AWS finance), and decide within one week. Its button and a floating "Run the decision ↓" button (shown mid-page) jump to the simulator.</p>
 <p><strong>Your pick.</strong> Visitors choose A, B or C before reading; each button carries a one-line description of the policy. Picking gives immediate feedback: the box turns solid with a check on the chosen option, a one-line take on that policy appears (with links to its numbers and to the verdict), a "Your pick" chip appears in the top bar, and the policy is labelled "you" on its card, in the payoff table and in the risk-appetite and downturn-odds charts. The choice is stored in the browser (localStorage, if available) and compared with the analysis in section 10.</p>
 <h2>01. How we got here (history timeline)</h2>
@@ -138,6 +139,7 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 <p>Four boxes set out the frame: what we control (policy, timing, contract flexibility, stage gates), what we value (expected NPV first; EBITDA, ROI, IRR, payback, downside), what we don't control (demand, price competition, supplier terms, adoption, supply shocks), and non-negotiables (service quality, capacity, compliance, capital discipline). Eight chips reveal on click whether each item is a decision ("We control") or an uncertainty.</p>
 <p><strong>Working assumptions</strong> (from the team's tasking): find the top three ways to expand AI compute within 12–18 months, judged on price, development time and scalability; vetting covered other hyperscalers' strategies, supply-chain constraints and the 3–5-year demand signal; no internal Amazon data (public data frames the decision, validation supplies unit economics); Amazon takes a high-investment, medium-risk posture relative to other hyperscalers, so the Risk section tests cautious and bold committees.</p>
 <h2>03. The choice: three policies, three futures</h2>
+<p>The three futures are defined first, then the policies. A note explains there is no "do nothing" option: AWS must place the next chip orders either way, A is closest to continuing as today, and AWS's exact current mix is not public.</p>
 <ul>
 <li><strong>A, GPU-led:</strong> 20% custom throughout; prioritizes commercial accelerators (Nvidia, AMD). <strong>B, Custom-first:</strong> 70% throughout. <strong>C, Adaptive:</strong> 35% in 2027 with a pilot, then 70% after a positive signal or 10% after a negative one.</li>
 <li><strong>Futures:</strong> Scale 32%, Mixed 38%, Shock 30% (Shock includes loss of an anchor customer, CUDA lock-in and TSMC disruption).</li>
@@ -370,6 +372,8 @@ code{font-family:"DM Mono",monospace;font-size:12px;background:#f3f6fa;padding:1
 </tr>
 </tbody>
 </table>
+<p><strong>Order.</strong> The downturn-odds panel now comes first, because the risk-appetite panel uses its value.</p>
+<p><strong>B vs C at your risk appetite.</strong> The risk-appetite panel shows where B overtakes C <em>for the chosen R</em> (about 6.6% at $50B, 8.1% at $100B, 1.1% at $10B, where A leads anyway). The 9.8% in the downturn panel is the risk-neutral crossover; a more cautious committee needs lower downturn odds before B wins.</p>
 <p><strong>Plain-language framing.</strong> The page calls the certainty equivalent a "risk-adjusted value" and explains R as roughly the loss the committee can absorb ($10B cautious, $50B bold).</p>
 <p><strong>Flip points.</strong> The risk-appetite panel uses the chance of Shock set in the downturn-odds panel. Orange markers show every R in $5–100B where the preferred policy changes: at 30%, A gives way to C at about <strong>$33B</strong>; at 5%, A→C at $20B and C→B at $31B.</p>
 <p><strong>Risk cost</strong> = expected NPV − CE, drawn as a hatched segment after each bar. At R = $50B: C 6.07 − 5.65 ≈ $0.41B, A 5.78 − 5.56 ≈ $0.23B.</p>
@@ -426,7 +430,7 @@ s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 
 </tr>
 </tbody>
 </table>
-<p>This shows why C expands after a positive pilot and cuts back after a negative one. Compared with B, C gives up $0.73B in Scale to reduce the Shock loss by $2.02B.</p>
+<p>This shows why C expands after a positive pilot and cuts back after a negative one. The pilot itself is worth less than the $0.93B ceiling because it is imperfect and costs $0.08B; the model includes its effect in C's value but does not break out its exact worth. Compared with B, C gives up $0.73B in Scale to reduce the Shock loss by $2.02B.</p>
 <p><strong>Expected value of perfect information (EVPI).</strong> If the future were known before choosing, AWS would pick B in Scale, A in Mixed and A in Shock:</p>
 <pre><code>0.32(15.34) + 0.38(5.92) + 0.30(-0.53) = 4.909 + 2.250 - 0.159 = 7.00
 </code></pre>
@@ -533,6 +537,7 @@ s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 
 <p><strong>Fact-check:</strong> the case says Meta adopted Trainium and Inferentia. April 2026 reporting describes a deal for Graviton chips (AWS's general-purpose CPU). The Q3 answer holds either way.</p>
 <h2>10. Decision request: committee simulator</h2>
 <p>The committee is asked to approve Policy C as a direction, not a $3.48B check. Visitors play the committee through three sequential gates:</p>
+<p>Each gate shows an owner and due day: gate 1 CFO + AWS finance (day 30), gate 2 AWS finance + Annapurna Labs (day 60), gate 3 the investment committee (day 90). The committee is asked to decide within one week of the briefing.</p>
 <ol>
 <li><strong>Gate 1, validate the inputs (days 0–30).</strong> Set the validated chance of a Shock (0–60%) and the committee's risk tolerance R ($5B–$100B). These sliders are linked to Risk the risk-appetite and downturn-odds panels, so moving one moves the other. A readout shows the leading policy and all three certainty equivalents. "Sign off inputs" snapshots the values.</li>
 <li><strong>Gate 2, test the economics (days 30–60).</strong> Set the verified saving per workload after porting (threshold 30%) and tick three maturity checks: service levels met, paid outside adoption growing, supply secured without a new single point of failure. Custom-chip economics are "Verified" only if all four pass. This is a pass/fail test: the NPVs already assume the model's savings, and the gate checks that real workloads deliver them. If gate 1 favors A, a note explains that the test can't change the decision. "Sign off economics" unlocks gate 3.</li>
@@ -568,7 +573,7 @@ s = \frac{0.32(0.73) + 0.68(-0.05)}{-0.05 + 2.02} = \frac{0.1996}{1.97} \approx 
 </tr>
 </tbody>
 </table>
-<p>Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" scans the nearest P(Shock) and R at which the leading policy changes (for example, at 30% and $50B: a P(Shock) of 53% or an R of $32B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.</p>
+<p>Amounts are each policy's synthetic initial capital, released in stages. "What would flip it" finds the nearest chance of Shock and risk tolerance at which the leading policy changes, by bisection (for example, at 30% and $50B: a chance of Shock below about 6.6% would favor B; a risk tolerance below about $33B would favor A). Editing an input after sign-off marks the gate "Changed · sign off again". "Start over" resets the gates.</p>
 <p><strong>Your call vs the committee</strong> compares the visitor's opening pick with the committee's decision, the expected-NPV winner at their P(Shock), and the winner for their chosen priority. If the committee chose differently, it explains what would flip the decision.</p>
 <p>The thresholds are the team's proposed criteria (the same maturity triggers as case question 5), not Amazon policy.</p>
 <h2>Using the exhibit in a presentation</h2>

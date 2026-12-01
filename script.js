@@ -127,7 +127,8 @@ function updateRisk(){
   $('rOut').textContent=`$${R}B`;
   $('ceWinner').textContent=NAMES[win];
   $('riskCostC').textContent=fmtB(ev.C-c.C);
-  $('riskCostA').textContent=fmtB(ev.A-c.A);
+  const cx=typeof crossBCat==='function'?crossBCat(R):null;
+  $('ceCross').textContent=cx===null?'B never beats C':`≈ ${(cx*100).toFixed(1)}% chance of Shock${win==='A'?' (A leads here)':''}`;
   $('rFlipLabel').textContent=flips.length===1?`${flips[0].from} gives way to ${flips[0].to} at`:flips.length?'Preference flips at':'Preference flips at';
   $('rFlip').textContent=flips.length===1?`R ≈ $${Math.round(flips[0].R)}B`:flips.length?flips.map(f=>`${f.from}→${f.to} $${Math.round(f.R)}B`).join(' · '):'No flip in $5–100B';
   const badge=$('ceBadge');
@@ -303,16 +304,35 @@ function econStatus(save,chk){
   if(!chk[2])fails.push('supply not secured');
   return {ok:fails.length===0,fails};
 }
+// Find the nearest boundary where the preferred policy changes, by stepping then bisecting.
+function boundary(f,x0,lo,hi,step){
+  const w=f(x0); let best_=null;
+  for(const dir of [-1,1]){
+    for(let x=x0+dir*step;x>=lo-1e-9&&x<=hi+1e-9;x+=dir*step){
+      const w2=f(x); if(w2!==w){
+        let a=x-dir*step,b=x; for(let i=0;i<30;i++){const m=(a+b)/2; if(f(m)===w)a=m;else b=m;}
+        const cand={x:(a+b)/2,dir,to:w2};
+        if(!best_||Math.abs(cand.x-x0)<Math.abs(best_.x-x0))best_=cand;
+        break;
+      }
+    }
+  }
+  return best_;
+}
 function flipText(s,R){
-  const w=best(ceAll(s,R)); let sTxt='', rTxt='';
-  for(let d=1;d<=68&&!sTxt;d++){
-    for(const t of [s*100-d,s*100+d]){ if(t<0||t>68)continue; const w2=best(ceAll(t/100,R)); if(w2!==w){sTxt=`a ${Math.round(t)}% chance of Shock would favor ${NAMES[w2]}`;break;} }
-  }
-  for(let d=1;d<=95&&!rTxt;d++){
-    for(const t of [R-d,R+d]){ if(t<5||t>100)continue; const w2=best(ceAll(s,t)); if(w2!==w){rTxt=`a risk tolerance of $${t}B would favor ${NAMES[w2]}`;break;} }
-  }
-  const parts=[sTxt,rTxt].filter(Boolean);
+  const sB=boundary(x=>best(ceAll(x,R)),s,0,0.68,0.01);
+  const rB=boundary(x=>best(ceAll(s,x)),R,5,100,1);
+  const parts=[];
+  if(sB)parts.push(`a chance of Shock ${sB.dir<0?'below':'above'} about ${(sB.x*100).toFixed(1)}% would favor ${NAMES[sB.to]}`);
+  if(rB)parts.push(`a risk tolerance ${rB.dir<0?'below':'above'} about $${Math.round(rB.x)}B would favor ${NAMES[rB.to]}`);
   return parts.length?`At the signed-off inputs, ${parts.join('; ')}.`:'No change in the winner within the tested range of probabilities and risk tolerance.';
+}
+// B-vs-C crossover in chance of Shock for a given risk tolerance (null if B never beats C)
+function crossBCat(R){
+  const d=s=>{const c=ceAll(s,R);return c.B-c.C;};
+  if(d(0)<=0)return null; if(d(0.68)>0)return 0.68;
+  let a=0,b=0.68; for(let i=0;i<40;i++){const m=(a+b)/2; if(d(m)>0)a=m;else b=m;}
+  return (a+b)/2;
 }
 function decide(){
   if(!sim.g1||!sim.g2)return null;
